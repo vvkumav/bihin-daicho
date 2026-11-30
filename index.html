@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="73d27f5ab7ad"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="3c88837e0dd4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,6 +172,9 @@ input:disabled,select:disabled{opacity:.55}
 .sg-sub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink-2)}
 .sg-file{display:inline-block;padding:0 8px;border-radius:999px;background:var(--sunken);color:var(--ink);font-weight:700}
 .sg-item mark{background:#ffe58f;color:inherit;border-radius:2px;padding:0 1px}
+.sg-via{display:inline-block;padding:0 8px;border-radius:999px;background:#e6f4ea;color:#1e6b34;font-weight:700}
+.search-note{margin:0;padding:6px 12px;border-radius:10px;background:#e6f4ea;color:#1e4d2b;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.search-note[hidden]{display:none}
 .sg-none,.sg-more{padding:8px 10px;font-size:14px;color:var(--ink-2)}
 .sg-more{border-top:1px solid var(--line);margin-top:4px}
 @media (max-width:560px){.suggest{width:calc(100vw - 80px)}}
@@ -913,6 +916,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <label class="sr" for="sort">並び順</label>
           <select id="sort"></select>
         </div>
+        <p class="search-note" id="search-note" role="status" hidden></p>
         <div class="sel-bar" id="sel-bar" hidden>
           <span class="sel-count" id="sel-count" role="status"></span>
           <div class="sel-acts" id="sel-acts">
@@ -1229,7 +1233,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第2.6版　2026年11月27日</p>
+        <p class="m-meta">第2.7版　2026年11月30日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1486,6 +1490,8 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <ul>
             <li><strong>検索</strong>：検索欄に語句を入力すると、文字項目（品名、備考等）にその語句を含む備品のみを表示します。絞り込み中は合計行が「合計（n件）」と表示され、表示中の備品のみを集計します。</li>
             <li><strong>表記の違い</strong>：ひらがな・カタカナ、全角・半角、大文字・小文字、伸ばす音（「プリンター」「プリンタ」）、ハイフン・空白の有無は区別せずに検索します。また、よく使う備品の言い換え（例：「パソコン」と「PC」、「椅子」「いす」「チェア」、「机」「デスク」、「モニター」「ディスプレイ」、「複合機」「コピー機」）も同じものとして検索します。医療・看護の現場でよく使う言い換え（例：「SpO2」「サチュレーション」と「パルスオキシメーター」、「点滴台」「IVスタンド」と「点滴スタンド」、「ステート」と「聴診器」、「アンビュー」と「バッグバルブマスク」、「バルーンカテーテル」と「膀胱留置カテーテル」、「Pトイレ」と「ポータブルトイレ」、「ME機器」と「医療機器」）にも対応しています。</li>
+            <li><strong>商品名</strong>：病棟でよく登録される物は、一般名で検索すると、商品名で登録した備品も表示します（例：「血圧計」でエレマーノ、「SpO2」でパルソックス、「輸液ポンプ」でテルフュージョン）。商品名で一致した備品は、候補に「血圧計の商品名」のように表示され、一覧の上にも「商品名で登録した備品も表示しています」と表示されます。商品名で検索した場合は、その商品のみを表示します。</li>
+            <li><strong>入力の途中</strong>：登録済みの言葉は、読みや漢字の途中まで入力した段階（例：「けつあつ」「血圧」）から、該当する備品と商品名を表示します。</li>
             <li><strong>候補</strong>：入力中は検索欄の下に候補が表示されます。表示中のファイルの備品が先に、ほかのファイルの備品はファイル名付きで表示されます。候補をクリックする（または↑↓キーで選んでEnterキーを押す）と、その備品のファイルを開き、行が色付けされます。</li>
             <li><strong>並べ替え</strong>：並び順から、登録順、新しい順、各項目の昇順・降順を選択できます。</li>
           </ul>
@@ -1964,7 +1970,7 @@ const el = {
   totals: $('#totals'), readonlyNote: $('#readonly-note'), main: $('#main'), fdColors: $('#fd-colors'),
   stage: $('#stage'), sheet: $('#sheet'), pager: $('#pager'), prevFile: $('#prev-file'), nextFile: $('#next-file'),
   prevName: $('#prev-name'), nextName: $('#next-name'), pagerPos: $('#pager-pos'),
-  addBtn: $('#add-btn'), search: $('#search'), sort: $('#sort'),
+  addBtn: $('#add-btn'), search: $('#search'), searchNote: $('#search-note'), sort: $('#sort'),
   tableWrap: $('#table-wrap'), wideHint: $('#wide-hint'), thead: $('#thead'), rows: $('#rows'), tfoot: $('#tfoot'), empty: $('#empty'),
   itemDialog: $('#item-dialog'), itemForm: $('#item-form'), itemTitle: $('#item-dialog-title'), itemFields: $('#item-fields'), itemNote: $('#item-note'),
   itemFile: $('#item-file'), itemError: $('#item-error'), itemSave: $('#item-save'), itemSaveNext: $('#item-save-next'),
@@ -2845,14 +2851,37 @@ function rowEl(row, no, C, titleF) {
   return tr;
 }
 
+// 一般名で探して、商品名で登録した備品も出しているときは、そのことを検索欄の下に示す
+function renderSearchNote(viaHits) {
+  // 一般名ごとにまとめる（例：酸素濃縮器：ハイサンソ・オキシウェル）。商品名は4つまで
+  const byVia = new Map();
+  let n = 0, more = false;
+  for (const x of viaHits) {
+    const list = byVia.get(x.via) || [];
+    if (list.includes(x.product)) continue;
+    if (n === 4) { more = true; continue; }
+    list.push(x.product); byVia.set(x.via, list); n++;
+  }
+  el.searchNote.hidden = !n;
+  if (!n) { el.searchNote.textContent = ''; return; }
+  const names = [...byVia].map(([via, ps]) => `${via}：${ps.join('・')}`).join('／') + (more ? ' など' : '');
+  el.searchNote.textContent = `商品名で登録した備品も表示しています（${names}）`;
+}
 function renderTable(cur, rows, C) {
+  if (!isLoaded() || !cur || !rows.length) renderSearchNote([]);
   if (!isLoaded() || !cur) { el.sheet.classList.remove('has-foot'); el.tableWrap.hidden = true; setEmpty('読み込み中'); return; }
   if (!rows.length) { el.sheet.classList.remove('has-foot'); el.tableWrap.hidden = true; setEmpty(state.canWrite ? 'まだ備品がありません。最初の1件を登録しましょう。' : 'まだ備品がありません。', state.canWrite); return; }
   const numbering = new Map(rows.map((r, i) => [r.it.id, i + 1]));
   const textFields = C.schema.filter((f) => f.kind === 'text');
   const q = state.query.trim();
   const match = makeMatcher(q);
-  const shown = match ? rows.filter((r) => textFields.some((f) => match(cellOf(r, f).text))) : rows;
+  const viaHits = [];
+  const shown = match ? rows.filter((r) => {
+    const m = matchItem(match, textFields, (f) => cellOf(r, f).text);
+    if (m && m.hit.via) viaHits.push(m.hit);
+    return !!m;
+  }) : rows;
+  renderSearchNote(viaHits);
   if (!shown.length) { el.sheet.classList.remove('has-foot'); el.tableWrap.hidden = true; setEmpty('該当する備品がありません。'); return; }
   el.empty.hidden = true;
   el.tableWrap.hidden = false;
@@ -6483,7 +6512,7 @@ const SYNONYMS = [
   ['喉頭鏡', 'こうとうきょう', 'ラリンゴスコープ'],
   ['気管チューブ', '挿管チューブ', '気管内チューブ'],
   ['胃管', 'マーゲンチューブ', 'NGチューブ', '経鼻胃管'],
-  ['膀胱留置カテーテル', 'バルーンカテーテル', '尿道カテーテル'],
+  ['膀胱留置カテーテル', 'バルーンカテーテル', '尿道カテーテル', 'フォーリーカテーテル', 'フォーリー'],
   ['留置針', 'サーフロー', '静脈留置針'],
   ['三方活栓', 'さんぽうかっせん', '三活'],
   ['輸液セット', '輸液ルート', '点滴ルート'],
@@ -6528,6 +6557,28 @@ const SYNONYMS = [
   ['エコー', '超音波診断装置', 'ちょうおんぱ'],
   ['ディスポ', 'ディスポーザブル', '使い捨て'],
   ['医療機器', 'ME機器', 'いりょうきき'],
+  ['経腸栄養ポンプ', 'けいちょうえいようぽんぷ', '栄養ポンプ', 'フィーディングポンプ'],
+  ['酸素濃縮器', 'さんそのうしゅくき', '酸素濃縮装置'],
+  ['ハイフローセラピー', 'ネーザルハイフロー', 'ハイフロー', 'HFNC'],
+  ['人工呼吸器', 'じんこうこきゅうき', 'ベンチレーター', 'ベンチレータ', 'レスピレーター'],
+  ['NPPV', '非侵襲的陽圧換気', 'BiPAP', 'バイパップ'],
+  ['残尿測定器', '残尿計', 'ざんにょうそくていき', '膀胱用超音波画像診断装置', '膀胱用超音波診断装置'],
+  ['加温装置', '温風式加温装置', 'かおんそうち'],
+  ['閉鎖式吸引カテーテル', '閉鎖式吸引', 'へいさしききゅういんかてーてる'],
+  ['栄養カテーテル', '栄養チューブ', '経腸栄養チューブ', 'フィーディングチューブ', 'えいようかてーてる'],
+  ['気管切開チューブ', '気管カニューレ', '気切チューブ', '気切カニューレ', 'トラキオストミーチューブ', 'きかんせっかいちゅーぶ'],
+  ['翼状針', '翼付針', 'トンボ針', 'バタフライ針', 'SVセット', 'よくじょうしん'],
+  ['酸素マスク', 'さんそますく', 'O2マスク'],
+  ['リザーバーマスク', 'リザーバー付きマスク', 'リザーバー付き酸素マスク'],
+  ['フィルムドレッシング', '透明フィルムドレッシング', 'フィルムドレッシング材', 'ポリウレタンフィルム'],
+  ['創傷被覆材', 'ドレッシング材', '被覆材', 'そうしょうひふくざい'],
+  ['皮膚保護剤', '皮膚被膜剤', '被膜剤', 'ひふほござい'],
+  ['消毒薬', '消毒液', '消毒剤', 'しょうどくやく', 'しょうどくえき'],
+  ['手指消毒剤', '手指消毒液', '速乾性手指消毒剤', '手指消毒', 'しゅししょうどく'],
+  ['口腔ケア', 'こうくうけあ', '口腔ケア用品'],
+  ['移乗用具', '移乗補助具', '移乗介助用具', 'いじょうようぐ'],
+  ['スライディングボード', 'トランスファーボード', '移乗ボード'],
+  ['スライディングシート', 'スライドシート', '移乗シート'],
 ];
 const SG_MAX = 8;
 // 1文字ずつの読み替え（カタカナ→ひらがな、大文字→小文字、伸ばす音・ハイフン・空白は消す）
@@ -6567,12 +6618,112 @@ function fold(str) {
   }
   return v;
 }
-const SYN_GROUPS = SYNONYMS.map((g) => [...new Set(g.map((w) => foldMap(w).out).filter(Boolean))]);
-// 検索語の言い換えを作る（例：「のーとぱそこん」→「のとぱそこん」「のとpc」…）
+// 一般名 → 商品名（病棟で登録されることの多い物の商品名・シリーズ名）。
+// 一般名（その言い換え・読み、打ちかけの読みも含む）で探すと、商品名で登録した備品も出す。
+// 商品名で探したときは、その商品だけを出す（同じ一般名のほかの備品までは広げない）。同じ商品の別表記は | で区切る
+const PRODUCT_NAMES = [
+  // 測る
+  ['血圧計', 'エレマーノ|Elemano', 'レジーナ', 'HBP-1300', 'HBP-1320', 'HBP-9020', 'HBP-9030'],
+  ['体温計', 'けんおんくん', 'C205', 'C231', 'C232'],
+  ['パルスオキシメーター', 'パルソックス|PULSOX', 'パルスフィット', 'オキシパル', 'エニィパル', 'ネルコア|Nellcor', 'マシモ|Masimo', 'ラディカル7|Radical-7', 'Rad-97', 'マイティサット|MightySat'],
+  ['血糖測定器', 'メディセーフ|Medisafe', 'フリースタイル|FreeStyle', 'プレシジョンプロ', 'プレシジョンエクシード', 'グルコカード|GLUCOCARD', 'アキュチェック|Accu-Chek', 'ワンタッチベリオ|OneTouch Verio', 'グルテスト'],
+  ['残尿測定器', 'ブラッダースキャン|ブラダースキャン|BladderScan', 'リリアム|Lilium'],
+  ['聴診器', 'リットマン|Littmann'],
+  // モニター・心電図・除細動
+  ['ベッドサイドモニター', 'ライフスコープ|Life Scope', 'ダイナスコープ|Dynascope', 'インテリビュー|IntelliVue', 'ケアスケープ|CARESCAPE'],
+  ['心電図モニター', 'ライフスコープ|Life Scope', 'ダイナスコープ|Dynascope', 'インテリビュー|IntelliVue', 'ケアスケープ|CARESCAPE'],
+  ['心電計', 'カルジオファックス|Cardiofax', 'カーディマックス|Cardimax', 'カーディオスター'],
+  ['AED', 'カルジオライフ|Cardiolife', 'ハートスタート|HeartStart', 'ライフパック|LIFEPAK', 'ZOLL', 'レスキューハート', 'サマリタン'],
+  ['除細動器', 'カルジオライフ|Cardiolife', 'ハートスタート|HeartStart', 'ライフパック|LIFEPAK', 'ZOLL'],
+  // ポンプ
+  ['輸液ポンプ', 'テルフュージョン|Terufusion', 'TE-131', 'TE-161', 'TE-171', 'TE-172', 'TE-261', 'TE-LM702', 'TE-LM800', 'TOP-2300', 'TOP-7100', 'OT-808', 'OT-818', 'OT-888', 'セーフテック|Safetec', 'FP-N11', 'FP-N21', 'FP-1200', 'キャリカ'],
+  ['シリンジポンプ', 'テルフュージョン|Terufusion', 'TE-331', 'TE-332', 'TOP-5300', 'TOP-5500', 'TOP-5530', 'TOP-S500', 'SP-120', 'SP-505', 'SP-520', 'セーフテック|Safetec'],
+  ['経腸栄養ポンプ', 'カンガルーポンプ', 'ジョーイポンプ|Joeyポンプ', 'カンガルージョーイ|カンガルーJoey', 'カンガルーeポンプ|カンガルーePump', 'アミカ|Amika', 'アプリックス|Applix', 'EN-SP50', 'テルフィード栄養ポンプ|テルフィードポンプ', 'ネオフィード'],
+  ['フットポンプ', 'SCDスマートフロー', 'A-Vインパルス', 'フロートロン|Flowtron', 'ベノストリーム'],
+  // 吸引・酸素・呼吸
+  ['吸引器', 'ミニック', 'パワースマイル', 'スマイルケア', 'キャンディポット'],
+  ['低圧持続吸引器', 'サーボドレイン'],
+  ['酸素濃縮器', 'ハイサンソ', 'クリーンサンソ', 'オキシウェル'],
+  ['ネブライザー', 'NE-C28', 'パリボーイ|PARI BOY', 'インスピロン|Inspiron'],
+  ['ハイフローセラピー', 'エアボ|Airvo', 'オプティフロー|Optiflow'],
+  ['人工呼吸器', 'ハミルトン|HAMILTON', 'サーボi|SERVO-i', 'サーボU|SERVO-U', 'サーボベンチレータ', 'ピューリタンベネット|Puritan Bennett', 'PB840', 'PB980', 'トリロジー|Trilogy', 'V60ベンチレータ', 'エビタ|Evita', 'サビーナ|Savina'],
+  ['NPPV', 'トリロジー|Trilogy', 'V60ベンチレータ'],
+  ['喉頭鏡', 'エアウェイスコープ|Airway Scope', 'マックグラス|McGRATH', 'エアトラック|Airtraq'],
+  ['加温装置', 'ベアーハガー|ベアハガー|Bair Hugger'],
+  // ベッドまわり・移動・排泄
+  ['エアマット', 'ネクサス', 'ビッグセル', 'ラグーナ', 'トライセル', 'エアマスター', 'エアドクター', 'オスカー', 'ステージア', 'アドバン'],
+  ['離床センサー', '眠りSCAN|眠りスキャン', '離床CATCH|離床キャッチ'],
+  ['ベッド', '楽匠', 'エスパシア', 'メーティス'],
+  ['歩行器', 'アルコー1', 'アルコー3', 'アルコー9'],
+  ['ポータブルトイレ', '安寿', 'ラップポン|Wrappon'],
+  ['シャワーチェア', '安寿'],
+  // 針・カテーテル・チューブ
+  ['留置針', 'インサイト|Insyte', 'ジェルコ|Jelco', 'スーパーキャス', 'イントロカン', 'セーフレットキャス', 'ベニューラ'],
+  ['翼状針', 'シュアシールドSV', 'セーフタッチPSV', 'スカルプベイン'],
+  ['吸引カテーテル', 'サフィード', 'アーガイル|Argyle', 'トラックケアー|TrachCare', 'エコキャス', 'トラックセーフ'],
+  ['閉鎖式吸引カテーテル', 'トラックケアー|TrachCare', 'エコキャス', 'トラックセーフ'],
+  ['胃管', 'サフィード'],
+  ['栄養カテーテル', 'ニューエンテラルフィーディングチューブ', 'ジェイフィード', 'EDチューブ'],
+  ['膀胱留置カテーテル', 'サフィード', 'バーデックス|Bardex', 'バイオキャス', 'バーディア', 'フォーリートレイ'],
+  ['気管切開チューブ', 'コーケンネオブレス|ネオブレス', 'シャイリー|Shiley', 'クリニー', 'メラソフィット', 'レティナ'],
+  // 酸素
+  ['酸素マスク', 'オキシマスク|OxyMask', 'エコライト', 'インスピロン|Inspiron'],
+  // 皮膚・創傷・テープ
+  ['フィルムドレッシング', 'テガダーム|Tegaderm', 'オプサイト|OpSite', 'パーミロール', 'カテリープラス', 'エアウォール'],
+  ['創傷被覆材', 'デュオアクティブ', 'ハイドロサイト', 'メピレックス|Mepilex', 'アクアセル|Aquacel', 'バイオヘッシブ'],
+  ['サージカルテープ', '優肌絆', 'マイクロポア|Micropore', 'トランスポア|Transpore', 'マルチポア|Multipore', 'スキナゲート', 'シルキーライト', 'デルマポア'],
+  ['包帯', 'シルキーポア', 'シルキーテックス'],
+  ['皮膚保護剤', 'リモイス|Remois', 'キャビロン|Cavilon', 'セキューラ|Secura'],
+  ['スキンケア', 'リモイス|Remois', 'キャビロン|Cavilon', 'セキューラ|Secura'],
+  ['弾性ストッキング', 'T.E.D.|テッド|TEDストッキング', 'コンプリネット', 'アンシルク', 'ジョブスト|JOBST'],
+  // 消毒
+  ['消毒薬', 'イソジン|Isodine', 'ヒビテン|Hibitane', 'ステリクロン', 'ウエルパス|ウェルパス|Welpas', 'ヒビスコール', 'ピューラックス', 'ミルトン|Milton'],
+  ['手指消毒剤', 'ウエルパス|ウェルパス|Welpas', 'ヒビスコール'],
+  // 排泄・口腔・体位・移乗
+  ['おむつ', 'アテント|attento', 'リリーフ', 'ライフリー', 'サルバ', 'TENA'],
+  ['口腔ケア', 'くるリーナブラシ|くるリーナ', 'モアブラシ', 'コンクール|Concool', 'オーラルバランス', 'マウスピュア', 'ハミングッド'],
+  ['体位変換クッション', 'ナーセント', 'ロンボ'],
+  ['移乗用具', 'イージーモーション', 'バイキングボード', 'マキシスライド|MaxiSlide', 'ポジショニンググローブ'],
+  ['スライディングボード', 'イージーモーション', 'バイキングボード'],
+  ['スライディングシート', 'マキシスライド|MaxiSlide'],
+];
+const PRODUCT_GROUPS = PRODUCT_NAMES.map(([name, ...ps]) => ({
+  name, key: foldMap(name).out,
+  products: ps.map((p) => { const sp = p.split('|'); return { label: sp[0], keys: [...new Set(sp.map((w) => foldMap(w).out).filter((k) => k.length >= 2))] }; }),
+}));
+// 商品名が、ほかの商品名の一部になっているとき（ミルトン ⊂ ハミルトン）は、その長いほうの中では一致させない
+const PRODUCT_KEYS = [...new Set(PRODUCT_GROUPS.flatMap((G) => G.products.flatMap((p) => p.keys)))];
+const PRODUCT_BLOCKERS = new Map(PRODUCT_KEYS.map((k) => [k, PRODUCT_KEYS.filter((b) => b !== k && b.includes(k) && !PRODUCT_GROUPS.some((G) => G.products.some((p) => p.keys.includes(k) && p.keys.includes(b))))]));
+function findProduct(out, key) {
+  const blockers = PRODUCT_BLOCKERS.get(key) || [];
+  for (let k = out.indexOf(key); k >= 0; k = out.indexOf(key, k + 1)) {
+    const inside = blockers.some((b) => { for (let j = out.indexOf(b); j >= 0; j = out.indexOf(b, j + 1)) if (j <= k && k + key.length <= j + b.length) return true; return false; });
+    if (!inside) return k;
+  }
+  return -1;
+}
+// 同じ商品の別表記（例：パルソックス＝PULSOX）は、言い換えと同じく互いに探せるようにする
+const SYN_GROUPS = [...SYNONYMS, ...PRODUCT_NAMES.flatMap(([, ...ps]) => ps.filter((p) => p.includes('|')).map((p) => p.split('|')))]
+  .map((g) => [...new Set(g.map((w) => foldMap(w).out).filter(Boolean))]);
+for (const G of PRODUCT_GROUPS) {
+  const own = SYN_GROUPS.find((g) => g.includes(G.key));
+  G.aliases = own ? own : [G.key];   // 一般名の言い換え・読み（例：血圧計＝けつあつけい＝BP計）
+}
+// 言葉として登録してある語（これを打ち終えたら、打ちかけの読みとしては扱わない。例：「ベッド」→「ベッドサイドモニター」に広げない）
+const KNOWN_WORDS = new Set([...SYN_GROUPS.flat(), ...PRODUCT_GROUPS.map((G) => G.key)]);
+// 打ちかけの読みとして扱う長さ：かな・英数字は3文字から、漢字は2文字から（「けつあつ」「血圧」）
+function partialOk(base) {
+  return !KNOWN_WORDS.has(base) && (base.length >= 3 || (base.length === 2 && /^[㐀-鿿豈-﫿々]{2}$/.test(base)));
+}
+// 検索語の言い換えを作る（例：「のーとぱそこん」→「のとぱそこん」「のとpc」…、打ちかけ「けつあつ」→「血圧計」…）
 function queryVariants(q) {
   const base = foldMap(q).out;
   if (!base) return [];
   const out = new Set([base]);
+  if (partialOk(base)) {
+    for (const g of SYN_GROUPS) if (g.some((m) => m.length > base.length && m.startsWith(base))) g.forEach((m) => out.add(m));
+    for (const G of PRODUCT_GROUPS) if (G.key.length > base.length && G.key.startsWith(base)) out.add(G.key);
+  }
   for (const g of SYN_GROUPS) {
     for (const v of [...out]) {
       for (const m of g) {
@@ -6584,18 +6735,54 @@ function queryVariants(q) {
   }
   return [...out];
 }
-// 検索語から「一致するか」を調べる関数を作る。一致したら元の文字列での位置 { start, end } を返す
+// 検索語が一般名（の言い換え・打ちかけの読み、「電子血圧計」のように一般名で終わる語）なら、その商品名も探す
+function productVariants(q, vars) {
+  const base = foldMap(q).out;
+  const partial = partialOk(base);
+  const seen = new Set(vars);
+  const out = [];
+  // 一致の強い一般名を先に（「手指消毒剤」は、語尾の「消毒剤」＝消毒薬より、手指消毒剤の商品名として示す）
+  const score = (G) => G.aliases.reduce((best, a) => Math.max(best,
+    vars.some((v) => v === a) ? 3 : vars.some((v) => a.length >= 2 && v.endsWith(a)) ? 2 + a.length / 1000 : partial && a.length > base.length && a.startsWith(base) ? 1 : 0), 0);
+  const hits = PRODUCT_GROUPS.map((G) => [G, score(G)]).filter(([, sc]) => sc > 0).sort((x, y) => y[1] - x[1]);
+  for (const [G] of hits) {
+    for (const p of G.products) for (const key of p.keys) if (!seen.has(key)) { seen.add(key); out.push({ key, via: G.name, label: p.label }); }
+  }
+  return out;
+}
+// 検索語から「一致するか」を調べる関数を作る。一致したら元の文字列での位置 { start, end } を返す。
+// 商品名で一致したときは { via: 一般名, product: 商品名 } も付ける（候補と一覧で「血圧計の商品名」と示すため）
 function makeMatcher(query) {
-  const vars = queryVariants(String(query || '').trim());
+  const q = String(query || '').trim();
+  const vars = queryVariants(q);
   if (!vars.length) return null;
-  return (text) => {
+  const prods = productVariants(q, vars);
+  const match = (text) => {
     const { out, map } = fold(text);
     for (const v of vars) {
       const k = out.indexOf(v);
       if (k >= 0) return { start: map[k], end: map[k + v.length - 1] + 1 };
     }
+    for (const p of prods) {
+      const k = findProduct(out, p.key);
+      if (k >= 0) return { start: map[k], end: map[k + p.key.length - 1] + 1, via: p.via, product: p.label };
+    }
     return null;
   };
+  match.products = prods;
+  return match;
+}
+// 備品のどの文字項目で一致したか（商品名だけで一致したときは via 付き。ほかの項目にそのまま一致すれば、そちらを優先）
+function matchItem(match, fields, textOf) {
+  let first = null;
+  for (const f of fields) {
+    const text = textOf(f);
+    const hit = text && match(text);
+    if (!hit) continue;
+    if (!hit.via) return { field: f, text, hit };
+    if (!first) first = { field: f, text, hit };
+  }
+  return first;
 }
 
 const sg = { box: $('#suggest'), list: [], index: -1, more: false, hideTimer: 0 };
@@ -6623,14 +6810,10 @@ function collectSuggestions(query) {
     if (!file) continue;
     const items = itemsOf(file.id).slice().sort((a, b) => a.createdAt - b.createdAt);
     for (const it of items) {
-      for (const f of fields) {
-        const text = String(it.values[f.id] ?? '');
-        const hit = text && match(text);
-        if (!hit) continue;
-        if (list.length === SG_MAX) return { list, more: true };
-        list.push({ it, file, field: f, text, hit, name: tf ? String(it.values[tf.id] ?? '') : '', isTitle: !!tf && f.id === tf.id, here: file === cur });
-        break;
-      }
+      const m = matchItem(match, fields, (f) => String(it.values[f.id] ?? ''));
+      if (!m) continue;
+      if (list.length === SG_MAX) return { list, more: true };
+      list.push({ it, file, field: m.field, text: m.text, hit: m.hit, name: tf ? String(it.values[tf.id] ?? '') : '', isTitle: !!tf && m.field.id === tf.id, here: file === cur });
     }
   }
   return { list, more: false };
@@ -6648,7 +6831,8 @@ function updateSuggest() {
   sg.list = list; sg.more = more; sg.index = -1;
   const nodes = list.map((s, k) => h('li', { class: 'sg-item', role: 'option', id: 'sg-' + k, 'data-k': String(k), 'aria-selected': 'false' },
     h('span', { class: 'sg-name' }, s.isTitle ? marked(s.text, s.hit) : (s.name || '（品名なし）')),
-    (!s.isTitle || !s.here) ? h('span', { class: 'sg-sub' },
+    (!s.isTitle || !s.here || s.hit.via) ? h('span', { class: 'sg-sub' },
+      s.hit.via ? h('span', { class: 'sg-via', text: `${s.hit.via}の商品名` }) : null,
       !s.isTitle ? h('span', null, `${s.field.label}：`, snippet(s.text, s.hit)) : null,
       !s.here ? h('span', { class: 'sg-file', text: s.file.name }) : null) : null));
   if (!list.length) nodes.push(h('li', { class: 'sg-none', role: 'presentation', text: '該当する備品がありません' }));
