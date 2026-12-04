@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="3c88837e0dd4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="396ba86fe195"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,7 +108,7 @@ input:disabled,select:disabled{opacity:.55}
 .file-btn:hover{background:var(--sunken)}
 .file-btn[aria-current="true"]{background:var(--surface);font-weight:700;box-shadow:0 0 0 1px var(--line),inset 4px 0 0 var(--fc)}
 .fl-icon{flex:none;color:var(--fc)}
-.fl-name{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
+.fl-name{flex:1 1 auto;min-width:0;word-break:normal;overflow-wrap:anywhere;line-height:1.4}
 .fl-count{flex:none;font-size:13px;font-weight:700;color:var(--fc-ink);background:var(--fc-soft);border-radius:999px;padding:1px 9px;min-width:2.2em;text-align:center;font-variant-numeric:tabular-nums}
 #new-file-btn{margin-top:10px;width:100%;border-style:dashed;background:transparent;color:var(--ink-2)}
 #new-file-btn:hover:not(:disabled){background:var(--sunken);color:var(--ink)}
@@ -307,9 +307,9 @@ dialog.modal::backdrop{background:var(--scrim)}
   .side-title{display:none}
   .file-list{flex-direction:row;overflow-x:auto;flex:1 1 0;min-width:0;scrollbar-width:thin;padding:2px}
   .file-list li{flex:none}
-  .file-btn{white-space:nowrap}
-  .file-btn[aria-current="true"]{box-shadow:0 0 0 1px var(--line),inset 0 -3px 0 var(--fc)}
-  .fl-name{overflow-wrap:normal}
+  .side .file-btn{white-space:nowrap}
+  .side .file-btn[aria-current="true"]{box-shadow:0 0 0 1px var(--line),inset 0 -3px 0 var(--fc)}
+  .side .fl-name{overflow-wrap:normal}
   #new-file-btn{margin-top:0;width:auto;flex:none}
   .main{padding-left:clamp(16px,2vw,24px)}
 }
@@ -368,7 +368,7 @@ body{background-color:var(--fc-btn);background-image:url("data:image/svg+xml,%3C
 .save-state[data-state="readonly"]{color:#ffffff;font-weight:700;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
 .topbar .btn{background:#ffffff;border-color:transparent;color:#1f2a33;box-shadow:0 1px 3px rgba(0,0,0,.28)}
 .topbar .btn:hover:not(:disabled){background:#f1f3f4}
-.body{grid-template-columns:204px minmax(0,1fr);padding:4px 0 28px}
+.body{grid-template-columns:clamp(224px,15vw,280px) minmax(0,1fr);padding:4px 0 28px}
 .side{align-self:start;margin:10px 0 0 16px;padding:14px 8px 16px;background:rgba(0,0,0,.17);border-radius:14px;box-shadow:inset 0 2px 7px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.14)}
 .side-title{color:rgba(255,255,255,.94);margin:0 6px 10px}
 .file-list{gap:6px}
@@ -391,9 +391,57 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
   .body{grid-template-columns:minmax(0,1fr);padding-top:0;align-content:start}
   .side{margin:4px 12px 8px;padding:8px;border-bottom:0;background:rgba(0,0,0,.17);border-radius:12px}
   .file-btn:hover{transform:none}
-  .file-btn[aria-current="true"]{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 -4px 0 var(--fc)}
+  .side .file-btn[aria-current="true"]{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 -4px 0 var(--fc)}
   .main{padding:8px 12px 32px}
   .stage::before,.stage::after{display:none}
+}
+/* Many files: count in the heading, a find box, two-line names, and on phones a button that lists every file */
+.side-count{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;vertical-align:2px;background:rgba(255,255,255,.22);color:#ffffff}
+.side-count:empty{display:none}
+.file-find{position:relative;display:flex;margin:0 2px 8px}
+.file-find[hidden]{display:none}
+.file-find svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
+.side .file-find input{padding-left:32px;border-radius:999px;min-height:36px;font-size:15px;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.file-none{margin:2px 6px 6px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.94)}
+.file-none[hidden]{display:none}
+.file-all-btn{display:none}
+.nf-short{display:none}
+.fa-count{margin-left:2px;padding:0 7px;border-radius:999px;background:var(--fc-soft);color:var(--fc-ink);font-size:12px;font-weight:700;line-height:1.6}
+.side .fl-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.35;line-break:strict}
+.side.many .file-list{gap:4px}
+.side.many .file-btn{padding:6px 8px;font-size:14.5px}
+.side.many #new-file-btn{margin-top:8px}
+.side.fade-t .file-list{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24px);mask-image:linear-gradient(180deg,transparent,#000 24px)}
+.side.fade-b .file-list{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent)}
+.side.fade-t.fade-b .file-list{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.files-body{gap:12px}
+.files-body .file-find{position:sticky;top:-18px;z-index:2;margin:-6px 0 0;padding:6px 0 8px;background:var(--surface)}
+.files-body .file-find input{padding-left:34px;border-radius:999px}
+.files-body .file-none{color:var(--ink-2);margin:0}
+.files-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.files-grid .file-btn{min-height:50px;padding:10px 12px;gap:10px;font-size:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:inset 5px 0 0 var(--fc);transform:none}
+.files-grid .file-btn:hover{background:var(--sunken);transform:none}
+.files-grid .file-btn[aria-current="true"]{background:var(--fc-soft);border-color:var(--fc);font-weight:700;box-shadow:inset 7px 0 0 var(--fc);transform:none}
+.files-grid .file-btn:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.files-grid .fl-name{line-break:strict}
+@media (max-width:860px){
+  .side .fl-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+  .side .file-list{scrollbar-width:none}
+  .side .file-list::-webkit-scrollbar{display:none}
+  .side-count,.side .file-find,.side .file-none{display:none!important}
+  .file-all-btn{display:inline-flex;flex:none;background:#ffffff;border-color:transparent;color:#1f2a33;box-shadow:0 1px 2px rgba(0,0,0,.28)}
+  .file-all-btn[hidden]{display:none}
+  .side.fade-l .file-list{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}
+  .side.fade-r .file-list{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+  .side.fade-l.fade-r .file-list{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+}
+@media (max-width:560px){
+  .side{gap:6px}
+  .nf-long{display:none}
+  .nf-short{display:inline}
+  #new-file-btn,.file-all-btn{padding-inline:10px;gap:4px}
+  .side .fl-name{max-width:8.5em}
+  .files-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){body,.file-btn{transition:none}}
 
@@ -613,7 +661,8 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
 @media (min-width:861px) and (min-height:600px){
   .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
   .body{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);padding-bottom:14px}
-  .side{max-height:calc(100% - 10px);overflow-y:auto;scrollbar-width:thin}
+  .side{max-height:calc(100% - 10px);overflow:hidden;min-height:0}
+  .side .file-list{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:3px 12px 8px 1px}
   .main{display:flex;flex-direction:column;min-height:0;padding-bottom:10px}
   .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .sheet:not(.ghost){flex:1 1 auto;min-height:0}
@@ -864,11 +913,21 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
 
   <div class="body">
     <nav class="side" aria-labelledby="side-title">
-      <h2 class="side-title" id="side-title">ファイル</h2>
+      <h2 class="side-title" id="side-title">ファイル<span class="side-count" id="side-count"></span></h2>
+      <div class="file-find" id="file-find" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="file-q">ファイルを探す</label>
+        <input type="search" id="file-q" placeholder="ファイルを探す" autocomplete="off" spellcheck="false" aria-controls="file-list">
+      </div>
       <ul class="file-list" id="file-list"></ul>
-      <button type="button" class="btn" id="new-file-btn" disabled>
+      <p class="file-none" id="file-none" role="status" hidden>該当するファイルがありません</p>
+      <button type="button" class="btn file-all-btn" id="file-all-btn" aria-haspopup="dialog" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        一覧<span class="fa-count" id="file-all-count"></span>
+      </button>
+      <button type="button" class="btn" id="new-file-btn" disabled aria-label="新しいファイル">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        新しいファイル
+        <span class="nf-long">新しいファイル</span><span class="nf-short" aria-hidden="true">新規</span>
       </button>
     </nav>
 
@@ -1233,7 +1292,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第2.7版　2026年11月30日</p>
+        <p class="m-meta">第2.8版　2026年12月4日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1387,7 +1446,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <h3 id="m-file" tabindex="-1"><span class="m-num">3</span>ファイルの管理</h3>
           <h4>3.1　ファイルの作成</h4>
           <ol class="m-steps">
-            <li>ファイル一覧の下にある<span class="ui">新しいファイル</span>をクリックします。</li>
+            <li>ファイル一覧の下にある<span class="ui">新しいファイル</span>をクリックします（スマートフォンでは<span class="ui">＋ 新規</span>）。</li>
             <li><span class="ui">ファイル名</span>を入力します（必須）。</li>
             <li><span class="ui">色</span>を選択します。初期状態では、直前のファイルと判別しやすい色（色相環上で反対側にある色）が選択されています。</li>
             <li><span class="ui">作成</span>をクリックします。作成したファイルが表示されます。</li>
@@ -1395,6 +1454,12 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <p class="m-note"><span class="m-note-label">補足</span>帳票のタイトル、会社名・部署名、押印欄の設定は、作成時に表示していたファイルの設定を引き継ぎます。</p>
           <h4>3.2　ファイルの切り替え</h4>
           <p>ファイル一覧で目的のファイルをクリックするか、画面下部のページ送り（‹ ›）をクリックします。</p>
+          <p>ファイルが多い場合は、次の方法で探せます。</p>
+          <ul>
+            <li><strong>パソコン</strong>：ファイルが7つ以上になると、ファイル一覧の上に<span class="ui">ファイルを探す</span>欄が表示されます。ファイル名の一部（例：「病棟」）を入力すると、該当するファイルのみを表示します。Enterキーで先頭のファイルを開き、Escキーで入力を消します。ファイル一覧はその中だけがスクロールし、<span class="ui">新しいファイル</span>は常に表示されます。長いファイル名は2行までを表示します（全文はマウスポインターを合わせると表示されます）。</li>
+            <li><strong>スマートフォン・タブレット</strong>：ファイルの並びの右にある<span class="ui">一覧</span>をタップすると、すべてのファイルが一覧で表示されます。目的のファイルをタップすると開きます。ファイルが7つ以上ある場合は、ファイル名で探すこともできます。</li>
+            <li>開いているファイルは、ファイルの並びの見える位置に自動で移動します。並びの端がぼかされている場合は、その先にもファイルがあります。</li>
+          </ul>
           <h4 id="m-filesettings" tabindex="-1">3.3　ファイル設定の変更</h4>
           <p><span class="ui">ファイル設定</span>をクリックし、次の項目を変更して<span class="ui">保存</span>をクリックします。</p>
           <table class="m-table">
@@ -1825,6 +1890,32 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
   </div>
 </dialog>
 
+<dialog class="modal" id="files-dialog" aria-labelledby="files-title">
+  <div class="modal-form">
+    <div class="modal-head">
+      <h2 id="files-title">ファイル一覧</h2>
+      <button type="button" class="icon-btn" data-close aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body files-body">
+      <div class="file-find" id="files-find" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="files-q">ファイルを探す</label>
+        <input type="search" id="files-q" placeholder="ファイル名で探す" autocomplete="off" spellcheck="false" aria-controls="files-grid">
+      </div>
+      <ul class="files-grid" id="files-grid"></ul>
+      <p class="file-none" id="files-none" role="status" hidden>該当するファイルがありません</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="files-new">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新しいファイル
+      </button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" data-close>閉じる</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="modal" id="inst-dialog" aria-labelledby="inst-title">
   <div class="modal-form">
     <div class="modal-head">
@@ -1965,7 +2056,9 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
 const $ = (s) => document.querySelector(s);
 const el = {
   saveState: $('#save-state'), schemaBtn: $('#schema-btn'),
-  fileList: $('#file-list'), newFileBtn: $('#new-file-btn'),
+  fileList: $('#file-list'), newFileBtn: $('#new-file-btn'), side: $('.side'), sideCount: $('#side-count'), fileFind: $('#file-find'), fileQ: $('#file-q'), fileNone: $('#file-none'),
+  fileAll: $('#file-all-btn'), fileAllCount: $('#file-all-count'), filesDialog: $('#files-dialog'), filesTitle: $('#files-title'), filesFind: $('#files-find'), filesQ: $('#files-q'),
+  filesGrid: $('#files-grid'), filesNone: $('#files-none'), filesNew: $('#files-new'),
   fileTitle: $('#file-title'), fileSettingsBtn: $('#file-settings-btn'), pdf: $('#pdf-btn'), pdfLabel: $('#pdf-label'),
   totals: $('#totals'), readonlyNote: $('#readonly-note'), main: $('#main'), fdColors: $('#fd-colors'),
   stage: $('#stage'), sheet: $('#sheet'), pager: $('#pager'), prevFile: $('#prev-file'), nextFile: $('#next-file'),
@@ -2746,20 +2839,119 @@ function renderSaveState() {
   el.saveState.textContent = text;
 }
 
-function renderFiles(list, cur) {
-  if (!isLoaded()) { el.fileList.replaceChildren(); return; }
+// ファイルが多いとき：PCでは「ファイルを探す」欄を出し、一覧だけをスクロール。スマートフォンでは「一覧」から全ファイルを選べる
+const FILE_FIND_MIN = 7;
+let fileQuery = '';
+let revealedFile = null;
+function fileCounts() {
   const ids = realIds();
   const counts = new Map();
   for (const it of state.items) { const k = fileIdOf(it, ids); counts.set(k, (counts.get(k) || 0) + 1); }
-  el.fileList.replaceChildren(...list.map((f) => {
-    const n = counts.get(f.id) || 0;
-    return h('li', null,
-      h('button', { type: 'button', class: `file-btn fc-${colorOf(f)}`, 'data-file': f.id, 'aria-current': cur && f.id === cur.id ? 'true' : 'false', title: f.name },
-        h('span', { class: 'fl-icon' }, ico('folder', 20)),
-        h('span', { class: 'fl-name', text: f.name }),
-        h('span', { class: 'fl-count', text: String(n), 'aria-label': `${n}件` })));
-  }));
+  return counts;
 }
+function fileBtnEl(f, n, cur) {
+  return h('li', null,
+    h('button', { type: 'button', class: `file-btn fc-${colorOf(f)}`, 'data-file': f.id, 'aria-current': cur && f.id === cur.id ? 'true' : 'false', title: f.name },
+      h('span', { class: 'fl-icon' }, ico('folder', 20)),
+      h('span', { class: 'fl-name', text: f.name }),
+      h('span', { class: 'fl-count', text: String(n), 'aria-label': `${n}件` })));
+}
+// ファイル名で絞り込む（備品の検索と同じく、ひらがな・カタカナ・全角半角などの違いは区別しない）
+function filterFiles(list, q) {
+  const match = q.trim() ? makeMatcher(q) : null;
+  return match ? list.filter((f) => { const m = match(f.name); return m && !m.via; }) : list;
+}
+function renderFiles(list, cur) {
+  if (!isLoaded()) { el.fileList.replaceChildren(); return; }
+  const counts = fileCounts();
+  const many = list.length >= FILE_FIND_MIN;
+  el.side.classList.toggle('many', list.length >= 8);
+  el.sideCount.textContent = list.length > 1 ? String(list.length) : '';
+  el.fileFind.hidden = !many;
+  if (!many && fileQuery) { fileQuery = ''; el.fileQ.value = ''; }
+  const shown = filterFiles(list, fileQuery);
+  el.fileNone.hidden = shown.length > 0;
+  el.fileAll.hidden = list.length < 4;   // 3つまでなら並びで足りる
+  el.fileAllCount.textContent = String(list.length);
+  el.fileAll.setAttribute('aria-label', `ファイル一覧（${list.length}件）`);
+  el.fileList.replaceChildren(...shown.map((f) => fileBtnEl(f, counts.get(f.id) || 0, cur)));
+  // 開いているファイルが変わったら（読み込み直後・切り替え・ページ送り）、その見出しを見える位置へ
+  if (cur && cur.id !== revealedFile) { revealedFile = cur.id; requestAnimationFrame(revealCurrentFile); }
+  else updateFileFade();
+  if (el.filesDialog.open) renderFilesDialog();
+}
+function revealCurrentFile() {
+  const b = el.fileList.querySelector('.file-btn[aria-current="true"]');
+  const box = el.fileList;
+  if (b) {
+    const br = b.getBoundingClientRect(), xr = box.getBoundingClientRect();
+    if (box.scrollWidth > box.clientWidth + 1 && (br.left < xr.left + 4 || br.right > xr.right - 4)) box.scrollLeft += br.left - xr.left - (xr.width - br.width) / 2;
+    if (box.scrollHeight > box.clientHeight + 1 && (br.top < xr.top + 4 || br.bottom > xr.bottom - 4)) box.scrollTop += br.top - xr.top - (xr.height - br.height) / 2;
+  }
+  updateFileFade();
+}
+// 一覧の端の先にもファイルが続くときは、その端をぼかして示す
+function updateFileFade() {
+  const box = el.fileList;
+  const horiz = box.scrollWidth > box.clientWidth + 1;
+  const vert = box.scrollHeight > box.clientHeight + 1;
+  el.side.classList.toggle('fade-l', horiz && box.scrollLeft > 2);
+  el.side.classList.toggle('fade-r', horiz && box.scrollLeft + box.clientWidth < box.scrollWidth - 2);
+  el.side.classList.toggle('fade-t', vert && box.scrollTop > 2);
+  el.side.classList.toggle('fade-b', vert && box.scrollTop + box.clientHeight < box.scrollHeight - 2);
+}
+el.fileList.addEventListener('scroll', updateFileFade, { passive: true });
+if (window.ResizeObserver) new ResizeObserver(() => updateFileFade()).observe(el.fileList);
+el.fileQ.addEventListener('input', () => { fileQuery = el.fileQ.value; render(); });
+el.fileQ.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const b = el.fileList.querySelector('.file-btn');
+    if (b) flipTo(b.dataset.file);
+  } else if (e.key === 'Escape' && el.fileQ.value) {
+    e.preventDefault(); e.stopPropagation();
+    el.fileQ.value = ''; fileQuery = ''; render();
+  } else if (e.key === 'ArrowDown') {
+    const b = el.fileList.querySelector('.file-btn');
+    if (b) { e.preventDefault(); b.focus(); }
+  }
+});
+// スマートフォン・タブレット：すべてのファイルを一覧で表示して選ぶ
+function renderFilesDialog() {
+  const list = fileList();
+  const cur = currentFile(list);
+  const counts = fileCounts();
+  el.filesTitle.textContent = `ファイル一覧（${list.length}件）`;
+  el.filesFind.hidden = list.length < FILE_FIND_MIN;
+  const shown = filterFiles(list, el.filesFind.hidden ? '' : el.filesQ.value);
+  el.filesGrid.replaceChildren(...shown.map((f) => fileBtnEl(f, counts.get(f.id) || 0, cur)));
+  el.filesNone.hidden = shown.length > 0;
+}
+el.fileAll.addEventListener('click', () => {
+  el.filesQ.value = '';
+  renderFilesDialog();
+  openDialog(el.filesDialog);
+  const b = el.filesGrid.querySelector('.file-btn[aria-current="true"]');
+  const box = el.filesGrid.closest('.modal-body');
+  if (b && box) {   // 開いているファイルを一覧の中ほどに（画面全体はスクロールしない）
+    const br = b.getBoundingClientRect(), xr = box.getBoundingClientRect();
+    if (br.bottom > xr.bottom || br.top < xr.top) box.scrollTop += br.top - xr.top - (xr.height - br.height) / 2;
+  }
+});
+el.filesQ.addEventListener('input', renderFilesDialog);
+el.filesQ.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const b = el.filesGrid.querySelector('.file-btn');
+  if (b) b.click();
+});
+el.filesGrid.addEventListener('click', (e) => {
+  const b = e.target.closest('.file-btn');
+  if (!b) return;
+  closeDialog(el.filesDialog);
+  flipTo(b.dataset.file);
+});
+el.filesNew.addEventListener('click', () => { closeDialog(el.filesDialog); openFileDialog('new'); });
 
 function pdfFields(C) { const f = C.schema.filter((x) => x.pdf); return f.length ? f : C.schema.slice(0, 1); }
 // 向きの選択（auto / portrait / landscape）を実際の向きにする。自動は列が7つ以上なら横
@@ -2996,13 +3188,7 @@ function selectFile(id) {
   render();
   el.tableWrap.scrollTop = 0;
   updateToTop();
-  const b = el.fileList.querySelector('.file-btn[aria-current="true"]');
-  if (b) {
-    const box = el.fileList;
-    const l = b.offsetLeft - box.offsetLeft, t = b.offsetTop - box.offsetTop;
-    if (l < box.scrollLeft || l + b.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 8;
-    if (t < box.scrollTop || t + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = t - 8;
-  }
+  revealCurrentFile();
 }
 function flipTo(id) {
   const list = fileList();
