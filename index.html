@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="396ba86fe195"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="635f3f5cfe3a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,6 +495,21 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
 .sh-qr-msg{margin:0;max-width:30em;text-align:center;color:var(--ink-2)}
 .sh-qr-msg:empty{display:none}
 .sh-zoom-btn{align-self:center}
+.sh-qr-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sh-qr-acts .btn{flex:1 1 140px;max-width:220px}
+.sh-qr-acts .btn[hidden]{display:none}
+.sh-img-msg{margin:0;text-align:center;font-size:14px;font-weight:700;color:var(--fc-ink)}
+.sh-img-msg:empty{display:none}
+.sh-img-msg.warn{color:var(--danger-text)}
+.sh-read-note{margin:0;font-size:14px;color:var(--ink-2)}
+.sh-read-note[hidden]{display:none}
+.pc-only{display:none}
+@media (hover:hover) and (pointer:fine){.pc-only{display:inline}}
+#share-dialog .modal-form{position:relative}
+.sh-drop,.drop-hint{display:none}
+.dropping .drop-hint{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:var(--scrim);pointer-events:none}
+.dropping-sh .sh-drop{position:absolute;inset:6px;z-index:6;display:grid;place-items:center;padding:16px;border:3px dashed var(--fc-btn);border-radius:12px;background:rgba(255,255,255,.92);pointer-events:none}
+.sh-drop p,.drop-hint p{margin:0;padding:18px 24px;border-radius:12px;background:#ffffff;color:var(--fc-ink);font-family:var(--round);font-size:18px;font-weight:700;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .sh-zoom-btn[hidden]{display:none}
 .sh-zoom-view{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#ffffff}
 .sh-zoom-view[hidden]{display:none}
@@ -1187,6 +1202,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
 
 <dialog class="modal" id="share-dialog" aria-labelledby="share-title">
   <div class="modal-form">
+    <div class="sh-drop" aria-hidden="true"><p>ここに画像を離すと、QRコードを読み取ります</p></div>
     <div class="modal-head">
       <h2 id="share-title">データ共有</h2>
       <button type="button" class="icon-btn" data-close aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1216,10 +1232,21 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <button type="button" class="btn" id="sh-next" aria-label="次のQRコード">次へ ›</button>
           <label class="sh-auto"><input type="checkbox" id="sh-auto" checked>自動で切り替える</label>
         </div>
-        <button type="button" class="btn sh-zoom-btn" id="sh-zoom" hidden>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-          大きく表示
-        </button>
+        <div class="sh-qr-acts">
+          <button type="button" class="btn sh-zoom-btn" id="sh-zoom" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            大きく表示
+          </button>
+          <button type="button" class="btn" id="sh-img-save" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            画像で保存
+          </button>
+          <button type="button" class="btn" id="sh-img-send" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M12 15V4M7 9l5-5 5 5"/></svg>
+            画像を送る
+          </button>
+        </div>
+        <p class="sh-img-msg" id="sh-img-msg" role="status"></p>
         <p class="ex-note" id="sh-qr-note">受け取るスマートフォンの<b>標準のカメラ</b>でこのQRコードを読み取り、表示されたリンクを開いてください。公開版のアプリが開き、取り込みの確認画面が表示されます。読み取りにくい場合は「大きく表示」を押してください。</p>
         <div class="sh-link" id="sh-link-box" hidden>
           <h3 class="sh-sub">リンクで送る</h3>
@@ -1247,6 +1274,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <button type="button" class="btn" id="sh-file-btn">画像から読み取る</button>
           <input type="file" id="sh-file" accept="image/*" multiple hidden>
         </div>
+        <p class="sh-read-note" id="sh-read-note">「画像から読み取る」では、送る側が<b>画像で保存</b>したQRコードの画像や、QRコードを写した写真・スクリーンショットを選びます。QRコードが何枚も並んだ画像も、1枚で読み取れます。<span class="pc-only">パソコンでは、画像をこの画面にドラッグするか、コピーした画像を貼り付けて（Ctrl＋V）も読み取れます。</span></p>
         <div class="sh-paste" id="sh-paste">
           <label for="sh-paste-in">受け取ったリンクを貼り付けて読み込む</label>
           <div class="sh-link-row">
@@ -1283,6 +1311,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
   </div>
 </dialog>
+<div class="drop-hint" aria-hidden="true"><p>画像を離すと、データ共有のQRコードを読み取ります</p></div>
 
 <dialog class="modal manual" id="manual-dialog" aria-labelledby="manual-title">
   <div class="modal-form">
@@ -1292,7 +1321,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第2.8版　2026年12月4日</p>
+        <p class="m-meta">第2.9版　2026年12月11日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1727,6 +1756,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>画面右上の<span class="ui">データ共有</span>をクリックします。<span class="ui">送る</span>に、この端末のデータのQRコードと、共有用のリンクが表示されます。</li>
             <li>データを送らず、アプリだけを紹介する場合は、<span class="ui">送る内容</span>で<span class="ui">アプリだけ</span>を選択します。データを含まない公開版のQRコードとリンクに切り替わります。</li>
             <li>QRコードで送る場合は、受け取る側の端末で、表示されたQRコードを読み取ってもらいます。読み取りにくい場合は<span class="ui">大きく表示</span>をクリックし、画面いっぱいに表示してください。</li>
+            <li>離れた人に送る場合は、<span class="ui">画像で保存</span>をクリックしてQRコードを画像（PNG）で保存し、メールやチャットで送ります。スマートフォンでは、<span class="ui">画像を送る</span>からメール・LINE等を選んで直接送ることもできます。QRコードが複数枚に分かれる場合も、1枚の画像にまとめて保存されます。</li>
             <li>リンクで送る場合は、<span class="ui">リンクをコピー</span>をクリックし、メールやチャットに貼り付けて送ります。スマートフォンでは、<span class="ui">ほかのアプリで送る</span>から、メール・LINE等を選んで送ることもできます。</li>
           </ol>
           <p class="m-note"><span class="m-note-label">補足</span><span class="ui">アプリだけ</span>のQRコード・リンクを初めて開いた端末では、データのない状態からアプリを使い始められます。すでにアプリを使っている端末で開いた場合は、その端末のデータがそのまま表示されます（削除されることはありません）。</p>
@@ -1737,7 +1767,8 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>読み取ったデータの内容と、取り込んだ場合に上書き・削除される内容を確認し、<span class="ui">取り込み方法</span>を選択します。</li>
             <li><span class="ui">取り込む</span>をクリックします。</li>
           </ol>
-          <p class="m-note"><span class="m-note-label">補足</span>本アプリの<span class="ui">データ共有</span>→<span class="ui">受け取る</span>からも受け取れます（アプリ内のカメラ、QRコードを撮影した画像、またはリンクの貼り付け）。リンクから開いた場合、データはその端末の公開版に取り込まれます。</p>
+          <p class="m-note"><span class="m-note-label">補足</span>本アプリの<span class="ui">データ共有</span>→<span class="ui">受け取る</span>からも受け取れます（アプリ内のカメラ、QRコードの画像、またはリンクの貼り付け）。リンクから開いた場合、データはその端末の公開版に取り込まれます。</p>
+          <p class="m-note"><span class="m-note-label">補足</span>QRコードの画像を受け取った場合は、<span class="ui">データ共有</span>→<span class="ui">受け取る</span>→<span class="ui">画像から読み取る</span>で、その画像を選択します。送る側が<span class="ui">画像で保存</span>した画像のほか、QRコードを写した写真やスクリーンショットも読み取れます。複数のQRコードが並んだ画像も、1枚で読み取れます。パソコンでは、画像をアプリの画面にドラッグするか、コピーした画像を貼り付けて（Ctrl＋V）も読み取れます。</p>
           <p class="m-note"><span class="m-note-label">補足</span>LINE等のアプリ内でリンクを開くと、そのアプリ内のブラウザにデータが取り込まれ、普段使うブラウザとは別になります。普段のブラウザに取り込む場合は、メニューの「ブラウザで開く」を選択するか、リンクをコピーし、<span class="ui">受け取る</span>の<span class="ui">受け取ったリンクを貼り付けて読み込む</span>に貼り付けてください。</p>
           <h4>10.3　取り込み方法</h4>
           <table class="m-table">
@@ -1750,10 +1781,11 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <p class="m-note"><span class="m-note-label">補足</span>「項目と計算式」も受け取った内容に合わせます。「受け取った内容で更新」の場合、この端末にのみ存在する項目は残ります。</p>
           <h4>10.4　留意事項</h4>
           <ul>
-            <li>QRコードおよびリンクには、公開版のURLと登録内容そのものが含まれます。リンクを知っている人は誰でも内容を見られるため、関係者以外に見せたり、送ったりしないでください。なお、データの部分（URLの「#」以降）はインターネット上のサーバーには送信されません。</li>
+            <li>QRコード（保存した画像を含む）およびリンクには、公開版のURLと登録内容そのものが含まれます。リンクを知っている人は誰でも内容を見られるため、関係者以外に見せたり、送ったりしないでください。なお、データの部分（URLの「#」以降）はインターネット上のサーバーには送信されません。</li>
             <li>リンクが途中で切れると読み込めません。その場合は、リンクをもう一度送ってもらうか、QRコードを使用してください。</li>
             <li>共有されるのは、その時点の内容です。共有後の変更は、改めて共有するまで相手の端末には反映されません。</li>
             <li>備品の件数が多いほどQRコードが細かくなり、読み取りにくくなります。<span class="ui">大きく表示</span>を使用し、カメラを近づけて写してください。</li>
+            <li>QRコードの画像は、メールやチャットで送る際に大きく縮小されると、読み取れなくなる場合があります。その場合は、高画質（オリジナル）で送り直すか、リンクを使用してください。QRコードが16枚を超えるほどデータが多い場合は、画像にできません。リンクを使用してください。</li>
             <li>アプリ内のカメラの使用には、ブラウザでの許可が必要です。カメラを使用できない環境では、スマートフォンの標準のカメラ、または<span class="ui">画像から読み取る</span>を使用してください。</li>
           </ul>
           <a class="m-back" href="#m-top" data-jump="m-top">目次へ戻る</a>
@@ -1814,6 +1846,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td>新しいファイルの色が自動で設定される</td><td>判別しやすい色を自動で選択する仕様</td><td><span class="ui">ファイル設定</span>で任意の色に変更できます。</td></tr>
               <tr><td>カメラが起動しない</td><td>ブラウザでカメラの使用が許可されていない、またはカメラを使用できない環境</td><td>ブラウザの設定でカメラを許可してください。許可できない場合は、QRコードを撮影した画像を<span class="ui">画像から読み取る</span>で読み取ってください。</td></tr>
               <tr><td>QRコードが読み取れない・スマートフォンが反応しない</td><td>画面の明るさ・距離・反射、またはQRコードが細かい</td><td>送る側で<span class="ui">大きく表示</span>をクリックし、画面を明るくして、QRコード全体が画面に収まる距離で写してください。スマートフォンの標準のカメラで読み取ると、リンクが表示されます。</td></tr>
+              <tr><td>QRコードの画像を読み取れない</td><td>送る途中で画像が大きく縮小された、またはQRコードの一部が欠けている</td><td>送る側で<span class="ui">画像で保存</span>した画像を、高画質（オリジナル）で送ってもらってください。読み取れない場合は、リンクを使用してください。</td></tr>
               <tr><td>「このアプリのQRコードではありません」と表示される</td><td>本アプリ以外で作成されたQRコードを読み取った</td><td>送る側の<span class="ui">データ共有</span>で表示したQRコードを読み取ってください。</td></tr>
               <tr><td>画面下部に「アプリの新しい版が公開されました」と表示される</td><td>公開版が更新された</td><td><span class="ui">再読み込み</span>をクリックしてください。登録内容はそのまま残ります。</td></tr>
               <tr><td>数量の欄に入力した値が元に戻る</td><td>数値・計算式として読めない文字、0での割り算、または負の数を入力した</td><td>0以上の数値、または「＋」「−」「×」「÷」「（ ）」を使った計算式を入力してください。全角でも入力できます。</td></tr>
@@ -2880,7 +2913,9 @@ function renderFiles(list, cur) {
   else updateFileFade();
   if (el.filesDialog.open) renderFilesDialog();
 }
+let revealAt = 0;
 function revealCurrentFile() {
+  revealAt = Date.now();
   const b = el.fileList.querySelector('.file-btn[aria-current="true"]');
   const box = el.fileList;
   if (b) {
@@ -2901,6 +2936,12 @@ function updateFileFade() {
   el.side.classList.toggle('fade-b', vert && box.scrollTop + box.clientHeight < box.scrollHeight - 2);
 }
 el.fileList.addEventListener('scroll', updateFileFade, { passive: true });
+// 文字（Webフォント）の読み込みが終わるとファイル名の幅が変わり、開いているファイルが端で切れることがある。表示した直後なら位置を合わせ直す
+if (document.fonts && document.fonts.addEventListener) {
+  const again = () => { if (Date.now() - revealAt < 8000) requestAnimationFrame(revealCurrentFile); };
+  document.fonts.addEventListener('loadingdone', again);
+  document.fonts.ready.then(again);
+}
 if (window.ResizeObserver) new ResizeObserver(() => updateFileFade()).observe(el.fileList);
 el.fileQ.addEventListener('input', () => { fileQuery = el.fileQ.value; render(); });
 el.fileQ.addEventListener('keydown', (e) => {
@@ -4446,18 +4487,19 @@ const sh = {
   linkBox: $('#sh-link-box'), link: $('#sh-link'), copy: $('#sh-copy'), send: $('#sh-send'), linkMsg: $('#sh-link-msg'),
   paste: $('#sh-paste'), pasteIn: $('#sh-paste-in'), pasteBtn: $('#sh-paste-btn'),
   what: $('#sh-what'), qrNote: $('#sh-qr-note'), linkDesc: $('#sh-link-desc'), pwaNote: $('#sh-pwa-note'),
+  imgSave: $('#sh-img-save'), imgSend: $('#sh-img-send'), imgMsg: $('#sh-img-msg'), readNote: $('#sh-read-note'),
 };
-const share = { tab: 'show', what: 'data', link: '', parts: [], index: 0, qr: null, timer: 0, gen: 0, stream: null, scanTimer: 0, scanTick: 0, detector: undefined, got: null, finishing: false, payload: null, busy: false, hintTimer: 0 };
+const share = { tab: 'show', what: 'data', link: '', parts: [], index: 0, qr: null, timer: 0, gen: 0, stream: null, scanTimer: 0, scanTick: 0, detector: undefined, got: null, finishing: false, payload: null, busy: false, hintTimer: 0, info: '', imgKey: '', imgP: null, imgDone: null, imgBusy: false };
 class ShareError extends Error {}
 // 送る内容ごとの説明。「アプリだけ」は公開版のURLそのもの（データなし）を送る
 const SHOW_TEXT = {
   data: {
-    note: '受け取るスマートフォンの<b>標準のカメラ</b>でこのQRコードを読み取り、表示されたリンクを開いてください。公開版のアプリが開き、取り込みの確認画面が表示されます。読み取りにくい場合は「大きく表示」を押してください。iPhoneのホーム画面に追加したアプリで受け取る場合は、そのアプリの「データ共有」→「受け取る」で読み取ってもらってください。',
+    note: '受け取るスマートフォンの<b>標準のカメラ</b>でこのQRコードを読み取り、表示されたリンクを開いてください。公開版のアプリが開き、取り込みの確認画面が表示されます。読み取りにくい場合は「大きく表示」を押してください。離れた人には、<b>画像で保存</b>したQRコードの画像をメールやチャットで送り、アプリの「データ共有」→「受け取る」→「画像から読み取る」で読み取ってもらえます。iPhoneのホーム画面に追加したアプリで受け取る場合は、そのアプリの「データ共有」→「受け取る」で読み取ってもらってください。',
     link: 'リンクをメールやチャットで送ります。受け取った人がリンクを開くと、公開版のアプリで取り込みの確認画面が表示されます。リンクを知っている人は誰でも内容を見られるため、送り先に注意してください。',
     qr: '共有用のQRコード',
   },
   app: {
-    note: '受け取るスマートフォンの<b>標準のカメラ</b>でこのQRコードを読み取り、表示されたリンクを開いてください。公開版のアプリが開きます。読み取りにくい場合は「大きく表示」を押してください。',
+    note: '受け取るスマートフォンの<b>標準のカメラ</b>でこのQRコードを読み取り、表示されたリンクを開いてください。公開版のアプリが開きます。読み取りにくい場合は「大きく表示」を押してください。<b>画像で保存</b>すると、このQRコードを画像にして配れます。',
     link: 'リンクをメールやチャットで送ります。受け取った人がリンクを開くと、公開版のアプリが開きます。データは含まれません。',
     qr: 'アプリを開くQRコード',
   },
@@ -4929,9 +4971,12 @@ async function prepareShow() {
   const gen = ++share.gen;
   stopCycle();
   share.parts = []; share.qr = null; share.link = '';
+  share.imgP = null; share.imgDone = null; share.imgKey = '';
   sh.canvas.hidden = true;
   sh.pager.hidden = true;
   sh.zoom.hidden = true;
+  sh.imgSave.hidden = sh.imgSend.hidden = true;
+  setImgMsg('');
   sh.linkBox.hidden = true;
   sh.linkMsg.textContent = '';
   setBoxMsg('QRコードを作成しています…');
@@ -4951,10 +4996,12 @@ async function prepareShow() {
     sh.canvas.hidden = false;
     sh.zoom.hidden = false;
     showPart(0);
+    prepImage();
     return;
   }
   const { data, fileCount, itemCount } = sharePayload();
-  const what = `この端末のデータ（ファイル ${fileCount}件・備品 ${itemCount}件）`;
+  share.info = `ファイル ${fileCount}件・備品 ${itemCount}件`;
+  const what = `この端末のデータ（${share.info}）`;
   sh.summary.textContent = `${what}を送ります`;
   let parts, packed;
   try {
@@ -4980,6 +5027,7 @@ async function prepareShow() {
   sh.zoom.hidden = false;
   showPart(0);
   startCycle();
+  prepImage();
 }
 
 function showLink() {
@@ -5018,6 +5066,166 @@ async function sendLink() {
   }
 }
 
+/* QR code as an image */
+// QRコードを1枚の画像（PNG）にして保存・送信する。受け取る側は「画像から読み取る」で読む。
+// 複数枚に分かれるときも1枚の画像に並べる（読み取りは1枚の画像からすべて読める）
+const IMG_MAX_PARTS = 16;
+function setImgMsg(text, warn = false) { sh.imgMsg.textContent = text; sh.imgMsg.classList.toggle('warn', !!warn); }
+// 画像をほかのアプリへ直接送れるか（スマートフォンなど）。claude.ai の画面の中では送れない
+let canSendFilesV;
+function canSendFiles() {
+  if (canSendFilesV !== undefined) return canSendFilesV;
+  canSendFilesV = false;
+  try {
+    canSendFilesV = window.top === window && typeof navigator.share === 'function' && !!navigator.canShare
+      && navigator.canShare({ files: [new File([new Uint8Array(8)], 'qr.png', { type: 'image/png' })] });
+  } catch (e) { canSendFilesV = false; }
+  return canSendFilesV;
+}
+function wrapCanvasText(g, text, maxW) {
+  const lines = [];
+  let line = '';
+  for (const ch of text) {
+    if (line && g.measureText(line + ch).width > maxW && !/^[、。」）・]$/.test(ch)) { lines.push(line); line = ch; }
+    else line += ch;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+async function buildShareImage() {
+  const parts = share.parts, n = parts.length;
+  if (!n || n > IMG_MAX_PARTS || !window.qrcode) return null;
+  const app = share.what === 'app';
+  const qrs = parts.map(makeQr);
+  const size = Math.max(...qrs.map((q) => q.getModuleCount())) + 8;    // 余白（4目ずつ）を含む1辺の目の数
+  // 1目の大きさ。メールやチャットで多少縮小されても読めるように、大きめにする
+  const px = n === 1 ? Math.max(6, Math.min(12, Math.floor(900 / size))) : 5;
+  const cell = size * px;
+  const cols = n === 1 ? 1 : Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const margin = 44, gap = 36, labelH = n > 1 ? 40 : 0;
+  const gridW = cols * cell + (cols - 1) * gap;
+  const W = Math.max(760, margin * 2 + gridW);
+  const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  const d = new Date();
+  const title = app ? '備品台帳　アプリのQRコード' : '備品台帳　データ共有';
+  const sub = app ? 'データは含まれていません' : `${share.info}　${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${pad(d.getMinutes())} 作成`;
+  const how = app ? 'スマートフォンの標準のカメラでQRコードを読み取ると、備品台帳が開きます。'
+    : '受け取り方：備品台帳の「データ共有」→「受け取る」→「画像から読み取る」で、この画像を選んでください。'
+      + (n > 1 ? `QRコードは${n}枚に分かれていますが、この画像1枚ですべて読み取れます。` : 'スマートフォンの標準のカメラでQRコードを読み取っても受け取れます。');
+  const caution = app ? '' : '※ 備品の登録内容が含まれます。関係者以外に送らないでください。';
+  const c = document.createElement('canvas');
+  c.width = W; c.height = 10;
+  let g = c.getContext('2d');
+  g.font = `400 22px ${font}`;
+  const howLines = wrapCanvasText(g, how, W - margin * 2);
+  g.font = `400 20px ${font}`;
+  const cautionLines = caution ? wrapCanvasText(g, caution, W - margin * 2) : [];
+  const head = margin + 50 + 36 + howLines.length * 34 + cautionLines.length * 30 + 28;
+  c.height = head + rows * (labelH + cell) + (rows - 1) * gap + margin;
+  g = c.getContext('2d');
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, c.width, c.height);
+  g.textBaseline = 'top';
+  let y = margin;
+  g.fillStyle = '#1d4f8f'; g.font = `700 34px ${font}`; g.fillText(title, margin, y); y += 50;
+  g.fillStyle = '#3c4650'; g.font = `400 22px ${font}`; g.fillText(sub, margin, y); y += 36;
+  g.fillStyle = '#1f2a33';
+  for (const line of howLines) { g.fillText(line, margin, y); y += 34; }
+  g.fillStyle = '#a8231b'; g.font = `400 20px ${font}`;
+  for (const line of cautionLines) { g.fillText(line, margin, y); y += 30; }
+  const x0 = Math.round((W - gridW) / 2), y0 = head;
+  qrs.forEach((q, i) => {
+    const cx = x0 + (i % cols) * (cell + gap), cy = y0 + Math.floor(i / cols) * (labelH + cell + gap);
+    if (n > 1) {
+      g.fillStyle = '#1d4f8f'; g.font = `700 24px ${font}`; g.textAlign = 'center';
+      g.fillText(`${i + 1} / ${n}`, cx + cell / 2, cy);
+      g.textAlign = 'left';
+    }
+    const m = q.getModuleCount(), off = Math.floor((size - m) / 2) * px;   // 小さいQRコード（最後の1枚など）は中央に
+    g.fillStyle = '#000000';
+    for (let r = 0; r < m; r++) for (let k = 0; k < m; k++) if (q.isDark(r, k)) g.fillRect(cx + off + k * px, cy + labelH + off + r * px, px, px);
+  });
+  const blob = await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('image'))), 'image/png'));
+  const name = app ? '備品台帳_アプリのQRコード.png'
+    : `備品台帳_データ共有_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.png`;
+  return { blob, name, file: new File([blob], name, { type: 'image/png' }), width: c.width, height: c.height, count: n };
+}
+// 同じ内容の画像は1回だけ作る（「画像を送る」はボタンを押した直後に送る必要があるため、先に作っておく）
+function shareImage() {
+  const key = `${share.gen}:${share.what}`;
+  if (!share.imgP || share.imgKey !== key) {
+    share.imgKey = key;
+    const pr = buildShareImage();
+    share.imgP = pr;
+    pr.then((img) => { if (share.imgP === pr && img) share.imgDone = { key, img }; }, () => { if (share.imgP === pr) share.imgP = null; });
+  }
+  return share.imgP;
+}
+function prepImage() {
+  const n = share.parts.length, fits = n > 0 && n <= IMG_MAX_PARTS;
+  sh.imgSave.hidden = !fits;
+  sh.imgSend.hidden = !fits || !canSendFiles();
+  if (n > IMG_MAX_PARTS) setImgMsg('データが多いため、QRコードを画像にできません。リンクで送ってください', true);
+  if (!sh.imgSend.hidden) {
+    const gen = share.gen;
+    setTimeout(() => { if (gen === share.gen && sh.dialog.open) shareImage().catch(() => {}); }, 300);
+  }
+}
+async function saveShareImage() {
+  if (share.imgBusy) return;
+  share.imgBusy = true;
+  sh.imgSave.disabled = true;
+  setImgMsg('画像を作成しています…');
+  try {
+    const img = await shareImage();
+    if (!img) throw new Error('image');
+    const r = await saveExport(img.blob, img.name);
+    if (r === 'saved') setImgMsg(share.what === 'app' ? '画像を保存しました' : '画像を保存しました。メールやチャットで送り、アプリの「データ共有」→「受け取る」→「画像から読み取る」で読み取ってもらってください');
+    else if (r === 'declined') setImgMsg('保存をキャンセルしました');
+    else if (r === 'busy') setImgMsg('保存の確認画面が開いています', true);
+    else setImgMsg('この画面では画像を保存できません。「リンクをコピー」を使ってください', true);
+  } catch (e) {
+    setImgMsg('画像を作成できませんでした。もう一度お試しください', true);
+  } finally {
+    share.imgBusy = false;
+    sh.imgSave.disabled = false;
+  }
+}
+async function shareImageNow(img) {
+  share.imgBusy = true;
+  sh.imgSend.disabled = true;
+  try {
+    await navigator.share({ files: [img.file] });
+    setImgMsg(share.what === 'app' ? '' : '受け取った人に、アプリの「データ共有」→「受け取る」→「画像から読み取る」で読み取ってもらってください');
+  } catch (e) {
+    if (e && e.name === 'AbortError') setImgMsg('');
+    else if (e && e.name === 'NotAllowedError') setImgMsg('画像の準備ができました。もう一度「画像を送る」を押してください');
+    else setImgMsg('この画面では画像を送れません。「画像で保存」を使ってください', true);
+  } finally {
+    share.imgBusy = false;
+    sh.imgSend.disabled = false;
+  }
+}
+function sendShareImage() {
+  if (share.imgBusy || !canSendFiles()) return;
+  const key = `${share.gen}:${share.what}`;
+  if (share.imgDone && share.imgDone.key === key) { shareImageNow(share.imgDone.img); return; }   // 押した直後に送る
+  share.imgBusy = true;
+  sh.imgSend.disabled = true;
+  setImgMsg('画像を作成しています…');
+  shareImage().then((img) => {
+    share.imgBusy = false;
+    sh.imgSend.disabled = false;
+    if (!img) throw new Error('image');
+    setImgMsg('');
+    return shareImageNow(img);
+  }).catch(() => {
+    share.imgBusy = false;
+    sh.imgSend.disabled = false;
+    setImgMsg('画像を作成できませんでした。もう一度お試しください', true);
+  });
+}
+
 /* read */
 function setCamMsg(text) { sh.camMsg.textContent = text; sh.camMsg.hidden = !text; }
 function flashHint(text) {
@@ -5027,7 +5235,7 @@ function flashHint(text) {
 }
 function renderCamBtn() {
   sh.camBtn.textContent = share.stream ? 'カメラを止める' : 'カメラで読み取る';
-  sh.camBtn.hidden = sh.fileBtn.hidden = sh.cam.hidden = sh.paste.hidden = !!share.payload;
+  sh.camBtn.hidden = sh.fileBtn.hidden = sh.cam.hidden = sh.paste.hidden = sh.readNote.hidden = !!share.payload;
 }
 function renderProgress() {
   const g = share.got;
@@ -5106,6 +5314,97 @@ async function detectText(src) {
   const codes = await det.detect(src);
   const hit = codes.find((c) => SHARE_RE.test(c.rawValue || '')) || codes[0];
   return hit ? hit.rawValue : null;
+}
+async function detectAll(src) {
+  const det = share.detector;
+  if (!det) return [];
+  return (await det.detect(src)).map((c) => c.rawValue || '').filter(Boolean);
+}
+// 画像の中の、QRコードらしい四角いかたまり（白い余白で区切られた範囲）を探す。
+// 「画像で保存」した画像のように1枚に何枚も並んでいるときは、jsQR が1枚ずつしか読めないため、切り分けて読む
+function qrRegions(src) {
+  const W0 = src.width, H0 = src.height, s = Math.min(1, 720 / Math.max(W0, H0));
+  const w = Math.max(1, Math.round(W0 * s)), ht = Math.max(1, Math.round(H0 * s));
+  scanCanvas.width = w; scanCanvas.height = ht;
+  const ctx = scanCanvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0, w, ht);
+  const px = ctx.getImageData(0, 0, w, ht).data;
+  const dark = new Uint8Array(w * ht);
+  for (let i = 0, j = 0; j < dark.length; i += 4, j++) dark[j] = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114 < 150 ? 1 : 0;
+  const GAP = 3;   // これより広い空白で区切る
+  const runs = (a, b, has) => {
+    const out = [];
+    let start = -1, last = -1;
+    for (let i = a; i < b; i++) {
+      if (!has(i)) continue;
+      if (start < 0) start = i;
+      else if (i - last > GAP) { out.push([start, last + 1]); start = i; }
+      last = i;
+    }
+    if (start >= 0) out.push([start, last + 1]);
+    return out;
+  };
+  const found = [];
+  const cut = (x0, y0, x1, y1, depth) => {
+    const rs = runs(y0, y1, (y) => { for (let x = x0, o = y * w; x < x1; x++) if (dark[o + x]) return true; return false; });
+    if (!rs.length) return;
+    y0 = rs[0][0]; y1 = rs[rs.length - 1][1];
+    const cs = runs(x0, x1, (x) => { for (let y = y0; y < y1; y++) if (dark[y * w + x]) return true; return false; });
+    if (!cs.length) return;
+    x0 = cs[0][0]; x1 = cs[cs.length - 1][1];
+    if (depth < 8 && rs.length > 1) { rs.forEach(([a, b]) => cut(x0, a, x1, b, depth + 1)); return; }
+    if (depth < 8 && cs.length > 1) { cs.forEach(([a, b]) => cut(a, y0, b, y1, depth + 1)); return; }
+    const bw = x1 - x0, bh = y1 - y0;
+    if (Math.min(bw, bh) >= 36 && bw < bh * 1.6 && bh < bw * 1.6) found.push({ x: x0 / s, y: y0 / s, w: bw / s, h: bh / s });
+  };
+  cut(0, 0, w, ht, 0);
+  return found;
+}
+// 範囲（少し余白を足す）を切り出し、大きさを変えながら読む
+function decodeRegion(src, r) {
+  const m = Math.round(Math.max(r.w, r.h) * 0.08);
+  const sx = Math.max(0, Math.floor(r.x - m)), sy = Math.max(0, Math.floor(r.y - m));
+  const sw = Math.min(src.width, Math.ceil(r.x + r.w + m)) - sx, sHt = Math.min(src.height, Math.ceil(r.y + r.h + m)) - sy;
+  const side = Math.max(sw, sHt);
+  const sizes = [...new Set([Math.min(side, 1200), 800, 560, Math.min(1400, Math.round(side * 1.6))])].filter((o) => o >= 120);
+  for (const out of sizes) {
+    const k = out / side;
+    try {
+      const t = decodeFrom(src, Math.max(1, Math.round(sw * k)), Math.max(1, Math.round(sHt * k)), true, sx, sy, sw, sHt);
+      if (t) return t;
+    } catch (e) { /* 次の大きさで */ }
+  }
+  return null;
+}
+const yieldUi = () => new Promise((r) => setTimeout(r, 0));
+// 1枚の画像の中のQRコードをすべて読む
+async function textsInImage(src) {
+  let texts = [];
+  try { texts = await detectAll(src); } catch (e) { texts = []; }
+  if (texts.length) return [...new Set(texts)];
+  if (!window.jsQR) { try { await loadScript(QR_READ_URL); } catch (e) { return []; } }
+  const regions = qrRegions(src);
+  if (regions.length > 1) {
+    for (const r of regions) {
+      await yieldUi();
+      const t = decodeRegion(src, r);
+      if (t) texts.push(t);
+    }
+    if (texts.length) return [...new Set(texts)];
+  }
+  // 全体を読む。縮める具合によって読めたり読めなかったりするため、読めなければ大きさを変えて何度か試す
+  const w0 = src.width, h0 = src.height, big = Math.max(w0, h0);
+  const scales = [...new Set([1000, 1800, 2600, 4000].map((max) => Math.min(1, max / big)))];
+  scales.push(...[0.75, 0.5, 1.5].map((k) => k * scales[0]).filter((x) => big * x >= 200 && big * x <= 4000));
+  for (const x of scales) {
+    await yieldUi();
+    let t = null;
+    try { t = decodeFrom(src, Math.max(1, Math.round(w0 * x)), Math.max(1, Math.round(h0 * x)), true); } catch (e) { t = null; }
+    if (t) return [t];
+  }
+  // 画面のスクリーンショットなど：QRコードらしい範囲だけを切り出して読む
+  if (regions.length === 1) { const t = decodeRegion(src, regions[0]); if (t) return [t]; }
+  return [];
 }
 async function scanFrame() {
   if (!share.stream) return;
@@ -5299,31 +5598,68 @@ async function readImages(files) {
   sh.error.textContent = '';
   try { if (!(await getDetector())) await loadScript(QR_READ_URL); } catch (e) { sh.error.textContent = '読み取り機能を読み込めませんでした。インターネット接続を確認してください'; return; }
   setCamMsg('画像を読み取っています…');
-  let found = 0, other = 0;
+  let found = 0, other = 0, bad = 0;
   for (const f of files) {
     if (share.payload || share.finishing) break;
     let src;
-    try { src = await loadImageSource(f); } catch (e) { continue; }
-    let text = null;
-    try { text = await detectText(src); } catch (e) {}
-    if (!text && !window.jsQR) { try { await loadScript(QR_READ_URL); } catch (e) {} }
-    const w0 = src.width, h0 = src.height, big = Math.max(w0, h0);
-    // 縮める具合によって読めたり読めなかったりするため、読めなければ大きさを変えて何度か試す
-    const scales = [...new Set([1000, 1800, 2600, 4000].map((max) => Math.min(1, max / big)))];
-    scales.push(...[0.75, 0.5, 1.5].map((k) => k * scales[0]).filter((s) => big * s >= 200 && big * s <= 4000));
-    for (const s of scales) {
-      if (text || !window.jsQR) break;
-      try { text = decodeFrom(src, Math.max(1, Math.round(w0 * s)), Math.max(1, Math.round(h0 * s)), true); } catch (e) {}
+    try { src = await loadImageSource(f); } catch (e) { bad++; continue; }
+    let texts = [];
+    try { texts = await textsInImage(src); } catch (e) { texts = []; }
+    for (const t of texts) {
+      if (share.payload || share.finishing) break;
+      if (takeText(t)) found++; else other++;
     }
-    if (text) { if (takeText(text)) found++; else other++; }
     if (src.close) src.close();
   }
   if (!share.payload && !share.finishing) {
     setCamMsg('');
-    if (!found && !sh.error.textContent) sh.error.textContent = other ? 'このアプリのQRコードではありません' : '画像からQRコードを読み取れませんでした。QRコード全体がはっきり写った画像を選んでください';
-    else if (share.got && share.got.count < share.got.total) flashHint(`あと ${share.got.total - share.got.count}枚です。残りのQRコードも読み取ってください`);
+    if (!found && !sh.error.textContent) {
+      sh.error.textContent = other ? 'このアプリのQRコードではありません'
+        : bad === files.length ? '画像を開けませんでした。PNGまたはJPEGの画像を選んでください'
+          : '画像からQRコードを読み取れませんでした。QRコード全体がはっきり写った画像を選んでください。メールやチャットで縮小された画像は読み取れないことがあります';
+    } else if (share.got && share.got.count < share.got.total) flashHint(`あと ${share.got.total - share.got.count}枚です。残りのQRコードも読み取ってください`);
   }
 }
+
+/* paste / drag an image (PCs) */
+// 受け取った画像を、貼り付け（Ctrl＋V）やドラッグでも読み取る。「データ共有」→「受け取る」を開いて読む
+const imageFiles = (list) => [...(list || [])].filter((f) => f && /^image\//.test(f.type || ''));
+const otherDialogOpen = () => [...document.querySelectorAll('dialog[open]')].some((d) => d !== sh.dialog);
+function readImagesFromOutside(files) {
+  if (!files.length || !isLoaded() || otherDialogOpen() || share.busy) return false;
+  if (!sh.dialog.open) openShareDialog('read', false);
+  else if (share.tab !== 'read') setTab('read', false);
+  if (!share.payload) readImages(files);
+  return true;
+}
+document.addEventListener('paste', (e) => {
+  const files = imageFiles(e.clipboardData && e.clipboardData.files);
+  if (files.length && readImagesFromOutside(files)) e.preventDefault();
+});
+let dropTimer = 0;
+const dragHasFiles = (e) => !!e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+function setDropping(on) {
+  document.documentElement.classList.toggle('dropping', on && !sh.dialog.open);
+  document.documentElement.classList.toggle('dropping-sh', on && sh.dialog.open);
+}
+document.addEventListener('dragover', (e) => {
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();   // ファイルを離したときに、ブラウザがそのファイルを開いてアプリの画面から離れないように
+  const can = isLoaded() && !otherDialogOpen() && !share.busy;
+  e.dataTransfer.dropEffect = can ? 'copy' : 'none';
+  setDropping(can);
+  clearTimeout(dropTimer);
+  dropTimer = setTimeout(() => setDropping(false), 250);
+});
+document.addEventListener('drop', (e) => {
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();
+  clearTimeout(dropTimer);
+  setDropping(false);
+  const all = [...e.dataTransfer.files], files = imageFiles(all);
+  if (files.length) readImagesFromOutside(files);
+  else if (all.length && sh.dialog.open && share.tab === 'read' && !share.payload) sh.error.textContent = 'QRコードの画像（PNG・JPEGなど）をドラッグしてください';
+});
 
 function setTab(tab, cam = true) {
   share.tab = tab;
@@ -5416,6 +5752,8 @@ sh.prev.addEventListener('click', () => { showPart(share.index - 1); startCycle(
 sh.next.addEventListener('click', () => { showPart(share.index + 1); startCycle(); });
 sh.auto.addEventListener('change', startCycle);
 sh.zoom.addEventListener('click', () => setZoom(true));
+sh.imgSave.addEventListener('click', saveShareImage);
+sh.imgSend.addEventListener('click', sendShareImage);
 sh.zoomClose.addEventListener('click', () => setZoom(false));
 sh.zoomView.addEventListener('click', (e) => { if (e.target === sh.zoomView || e.target === sh.big) setZoom(false); });
 window.addEventListener('resize', paintBig);
