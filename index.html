@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="882d68f8ba6c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="8ad658bd710e"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,11 +224,31 @@ input:disabled,select:disabled{opacity:.55}
 .filter-note[hidden]{display:none}
 .fn-text{flex:1 1 16em;min-width:0}
 .fn-acts{display:inline-flex;gap:6px}
-/* 種類ごとの見出し */
-.ledger tbody tr.grp-row th{position:static;padding:12px 10px 6px;background:var(--surface);border-bottom:2px solid var(--fc);white-space:normal;text-align:left;vertical-align:bottom}
-.grp-in{position:sticky;left:10px;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.grp-name{font-family:var(--round);font-size:16px;font-weight:700;color:var(--fc-ink)}
-.grp-meta{font-family:var(--font);font-size:13px;font-weight:400;color:var(--ink-2)}
+/* 種類ごとの表示：見出しの帯・小計の行・上の帯 */
+.ledger tbody tr.grp-row th{position:static;padding:18px 0 0;background:var(--surface);border:0;white-space:normal;text-align:left;vertical-align:bottom;font-weight:400}
+.ledger tbody tr.grp-row:first-child th{padding-top:0}
+.ledger tbody tr.grp-row:hover th{background:var(--surface)}
+.grp-in{background:var(--fc-soft);border-left:5px solid var(--fc-btn);border-bottom:2px solid var(--fc);border-radius:8px 8px 0 0}
+.grp-row.is-closed .grp-in{border-bottom-color:var(--line-strong)}
+.grp-lead{position:sticky;left:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;width:max-content;max-width:min(100%,920px);padding:6px 14px 6px 6px}
+.grp-toggle{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:2px 10px 2px 6px;border:0;border-radius:8px;background:none;color:var(--fc-ink);font:inherit;cursor:pointer;text-align:left}
+.grp-toggle:hover{background:rgba(255,255,255,.6)}
+.grp-toggle:focus-visible{outline:3px solid var(--fc);outline-offset:1px}
+.grp-toggle.is-static{cursor:default;padding-left:10px}
+.grp-toggle svg{flex:none;transition:transform .15s}
+.grp-toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.grp-name{font-family:var(--round);font-size:17px;font-weight:700;color:var(--fc-ink)}
+.grp-count{display:inline-grid;place-items:center;min-width:2.6em;height:24px;padding:0 8px;border-radius:999px;background:var(--fc-btn);color:var(--on-color);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.grp-kinds{font-size:13px;color:var(--ink-2);min-width:0}
+.grp-meta{display:none;font-size:13px;color:var(--ink-2)}
+.ledger tbody tr.grp-sum td,.ledger tbody tr.grp-sum:hover td{background:var(--surface);border-top:1px solid var(--fc);border-bottom:0;padding-top:6px;padding-bottom:6px;font-weight:700;color:var(--ink)}
+.ledger tbody tr.grp-sum .ft-label{font-family:var(--round);font-size:14px;color:var(--fc-ink)}
+.ledger tbody tr.grp-sum.is-closed td{border-top:0}
+.group-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:14px}
+.group-bar[hidden]{display:none}
+.gb-text{flex:1 1 16em;min-width:0;color:var(--ink-2);font-weight:700}
+.gb-acts{display:inline-flex;gap:6px}
+.gb-acts[hidden]{display:none}
 .ex-filter{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--fc);border-radius:8px;background:var(--fc-soft);font-size:14px;font-weight:700;color:var(--fc-ink);cursor:pointer}
 .ex-filter[hidden]{display:none}
 .ex-filter input{width:20px;height:20px;margin:0;accent-color:var(--fc-btn);flex:none}
@@ -781,6 +801,7 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   .table-wrap.is-wide.title-first .c-title,.table-wrap.is-wide.title-first .th-title{position:sticky;left:52px;z-index:1;box-shadow:inset -1px 0 0 var(--line)}
   .table-wrap.is-wide thead .c-no,.table-wrap.is-wide.title-first thead .th-title{z-index:4}
   .table-wrap.is-wide.title-first tfoot .ft-label{position:sticky;left:0;z-index:4;box-shadow:inset -1px 0 0 var(--line)}
+  .table-wrap.is-wide.title-first .grp-sum .ft-label{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 var(--line)}
   .table-wrap.more-right .c-act{box-shadow:inset 1px 0 0 var(--line),-12px 0 12px -8px rgba(20,30,40,.22)}
   .wide-hint{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--fc-ink);white-space:nowrap}
 }
@@ -825,10 +846,16 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
 }
 @media (max-width:680px){
   .ledger tbody tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:2px;padding:8px 8px 8px 12px;margin-bottom:8px}
-  .ledger tbody tr.grp-row{display:block;margin:14px 0 8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .ledger tbody tr.grp-row{display:block;margin:18px 0 8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
   .ledger tbody tr.grp-row:first-child{margin-top:6px}
-  .ledger tbody tr.grp-row th{display:block;padding:0 2px 4px;background:none}
-  .grp-in{position:static}
+  .ledger tbody tr.grp-row th{display:block;padding:0;background:none}
+  .grp-in{border-radius:10px;border-bottom:0}
+  .grp-row.is-closed .grp-in{opacity:.9}
+  .grp-lead{position:static;width:auto;max-width:none;padding:4px 12px 8px 4px;row-gap:0}
+  .grp-toggle{flex:1 1 100%}
+  .grp-kinds,.grp-meta{display:block;flex:1 1 100%;padding-left:32px}
+  .grp-toggle.is-static+.grp-kinds,.grp-toggle.is-static~.grp-meta{padding-left:10px}
+  .ledger tbody tr.grp-sum{display:none}
   .ledger tbody td{display:inline-flex;align-items:baseline;gap:4px;padding:1px 0;font-size:15px;text-align:left}
   .ledger tbody td[data-label]::before{font-size:12px}
   .ledger td[data-unit]::after{content:attr(data-unit);font-size:12px;font-weight:400;color:var(--ink-2)}
@@ -1082,7 +1109,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <span class="fp-label" id="fp-kind-label">種類</span>
             <div class="fp-body">
               <div class="fp-kinds" id="fp-kinds" role="group" aria-labelledby="fp-kind-label"></div>
-              <p class="fp-hint">種類は品名から自動で判定しています（例：エレマーノ → 血圧計、車いす 2号 → 車椅子）。複数選ぶと、そのどれかに当てはまる備品を表示します。</p>
+              <p class="fp-hint">種類は、品名からどのような物かを判定し、大まかに分けています（例：エレマーノ・体温計 →「測定・診察」、車いす・ストレッチャー →「移動・移乗」）。複数選ぶと、そのどれかに当てはまる備品を表示します。</p>
             </div>
           </div>
           <div class="fp-row" id="fp-field-row">
@@ -1100,6 +1127,13 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <span class="fn-acts">
             <button type="button" class="btn btn-sm" id="fn-edit">条件を変える</button>
             <button type="button" class="btn btn-sm" id="fn-clear">解除</button>
+          </span>
+        </div>
+        <div class="group-bar" id="group-bar" hidden>
+          <span class="gb-text" id="gb-text" role="status"></span>
+          <span class="gb-acts" id="gb-acts">
+            <button type="button" class="btn btn-sm" id="gb-close">すべてたたむ</button>
+            <button type="button" class="btn btn-sm" id="gb-open">すべて開く</button>
           </span>
         </div>
         <p class="search-note" id="search-note" role="status" hidden></p>
@@ -1444,7 +1478,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第3.0版　2026年12月11日</p>
+        <p class="m-meta">第3.1版　2026年12月12日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1715,18 +1749,20 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <h4>6.1　種類ごとに並べる</h4>
           <p>並び順の右の<span class="ui">種類ごと</span>をクリックすると、同じ種類の備品をまとめて表示します。もう一度クリックすると元の表示に戻ります。設定は端末ごとに記憶されます。</p>
           <ul>
-            <li>種類は品名から自動で判定します。商品名・番号・かっこ書きが付いた品名も、同じ種類にまとめます（例：「エレマーノ」「上腕式血圧計 HBP-1320」「血圧計（手首式）」→ 血圧計、「車いす 1号」「車椅子（自走式）」→ 車椅子、「シュレッダー 2台目」→ シュレッダー）。</li>
-            <li>種類ごとに見出しが表示され、件数と合計対象項目の合計（例：「3件・数量 5・合計金額 135,600円」）が分かります。</li>
-            <li>種類の中は、選択中の並び順で並びます。種類の順は、各種類で並び順が最も先の備品の順です（例：単価の大きい順では、最も高い備品を含む種類が先頭）。</li>
-            <li>出力（PDF・Excel・CSV・画像）も同じ順になります。</li>
+            <li>種類は、品名からどのような物かを判定し、用途で大まかに分けたものです。商品名・番号・かっこ書きが付いた品名も判定します（例：「エレマーノ」「電子体温計」「聴診器」→ 測定・診察、「車いす 1号」「ストレッチャー」→ 移動・移乗、「シュレッダー」「ノートPC」→ パソコン・事務機器）。</li>
+            <li>種類は次の順で表示します：測定・診察／生体情報モニター／輸液・注射／呼吸・酸素・吸引／救急・蘇生／移動・移乗／ベッド周り／排泄・清潔ケア／処置用品・衛生材料／感染対策／その他の医療用品／パソコン・事務機器／文具・事務用品／家具・収納／家電・生活用品／防災・安全／その他。備品がない種類は表示しません。</li>
+            <li>種類ごとに見出しの帯が表示されます。帯には種類名・件数と、その種類に含まれる物（例：「血圧計・パルスオキシメーター・体温計・聴診器 ほか2種類」）が表示されます。</li>
+            <li>種類の最後に<strong>小計</strong>の行が表示され、合計対象項目（数量・合計金額など）の種類ごとの合計を、その列の下で確認できます。スマートフォンでは、見出しの帯に小計が表示されます。</li>
+            <li>見出しの帯をクリックすると、その種類の備品を<strong>たたんで</strong>隠します（小計は残ります）。もう一度クリックすると開きます。一覧の上の<span class="ui">すべてたたむ</span>で種類と小計だけの一覧に、<span class="ui">すべて開く</span>で元に戻ります。たたんだ状態はファイルごとに、アプリを閉じるまで保たれます。検索中・まとめて操作中は、すべて開いて表示します。</li>
+            <li>種類の中は、選択中の並び順で並びます。出力（PDF・Excel・CSV・画像）も同じ順になります。</li>
           </ul>
-          <p class="m-note"><span class="m-note-label">補足</span>種類を自分で決めたい場合は、<span class="ui">項目と計算式</span>で「種類」「分類」「区分」などの名前の文字項目を追加し、種類を入力してください。入力した備品は、その値を種類として扱います（空欄の備品は品名から判定）。</p>
+          <p class="m-note"><span class="m-note-label">補足</span>種類を自分で決めたい場合は、<span class="ui">項目と計算式</span>で「種類」「分類」「区分」などの名前の文字項目を追加し、種類を入力してください。入力した備品は、その値で分けます（上の種類名や「血圧計」などの物の名前を入力すると、その種類に入ります。空欄の備品は品名から判定）。</p>
           <h4>6.2　絞り込み</h4>
           <ol class="m-steps">
             <li><span class="ui">絞り込み</span>をクリックします。条件の欄が開きます。</li>
-            <li><span class="ui">種類</span>から表示する種類をクリックします。複数選ぶと、そのいずれかに当てはまる備品を表示します。種類は件数の多い順に表示され、15種類を超える分は<span class="ui">ほか n種類を表示</span>で表示できます。</li>
+            <li><span class="ui">種類</span>から表示する種類（測定・診察、移動・移乗など。<a href="#m-find" data-jump="m-find">6.1</a>と同じ分け方）をクリックします。複数選ぶと、そのいずれかに当てはまる備品を表示します。</li>
             <li>必要に応じて、<span class="ui">項目</span>の条件を指定します。数値・計算式の項目は「以上」「以下」に数値を入力し、文字の項目は「入力あり」「空欄」を選択します（例：単価 30,000円以上、備考が入力あり）。</li>
-            <li><span class="ui">閉じる</span>をクリックします（Escキーでも閉じます）。一覧の上に「絞り込み中：…（28件中 4件を表示）」と条件が表示されます。</li>
+            <li><span class="ui">閉じる</span>をクリックします（Escキーでも閉じます）。一覧の上に「絞り込み中：…（28件中 9件を表示）」と条件が表示されます。</li>
           </ol>
           <ul>
             <li>条件を指定すると、<span class="ui">絞り込み</span>に条件の数が表示されます。<span class="ui">条件を変える</span>で条件の欄を開き直し、<span class="ui">解除</span>（条件の欄では<span class="ui">条件をすべて解除</span>）ですべての備品の表示に戻ります。</li>
@@ -1993,7 +2029,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td>変更履歴に「このあと変更あり」と表示され、取り消せない</td><td>同じ備品・ファイル等を、その後にも変更している</td><td>新しい変更から順に取り消してください。</td></tr>
               <tr><td>新しいファイルの色が自動で設定される</td><td>判別しやすい色を自動で選択する仕様</td><td><span class="ui">ファイル設定</span>で任意の色に変更できます。</td></tr>
               <tr><td>カメラが起動しない</td><td>以前にカメラの確認で「許可しない」を選んだ、またはカメラを使用できない環境</td><td><span class="ui">カメラで読み取る</span>をクリックすると表示される<span class="ui">カメラを許可する方法</span>の手順で、ブラウザの設定のカメラを「許可」に変えてください。iPhoneでは「ぁあ」（または「AA」）→「Webサイトの設定」→「カメラ」、または「設定」アプリ →「アプリ」→「Safari」→「カメラ」から変更できます。許可できない場合は、QRコードを撮影した画像を<span class="ui">画像から読み取る</span>で読み取ってください。</td></tr>
-              <tr><td>種類ごとの表示で、別の種類に分かれる</td><td>品名から種類を判定できない（辞書にない商品名など）</td><td>「種類」「分類」などの文字項目を追加し、種類を入力してください（<a href="#m-find" data-jump="m-find">6.1</a>）。入力した値で分類されます。</td></tr>
+              <tr><td>種類ごとの表示で、備品が思った種類に入らない（「その他」に入る）</td><td>品名からどのような物かを判定できない（辞書にない商品名など）</td><td>「種類」「分類」などの文字項目を追加し、種類名（例：測定・診察）か物の名前（例：血圧計）を入力してください（<a href="#m-find" data-jump="m-find">6.1</a>）。入力した値で分けられます。</td></tr>
               <tr><td>QRコードが読み取れない・スマートフォンが反応しない</td><td>画面の明るさ・距離・反射、またはQRコードが細かい</td><td>送る側で<span class="ui">大きく表示</span>をクリックし、画面を明るくして、QRコード全体が画面に収まる距離で写してください。スマートフォンの標準のカメラで読み取ると、リンクが表示されます。</td></tr>
               <tr><td>QRコードの画像を読み取れない</td><td>送る途中で画像が大きく縮小された、またはQRコードの一部が欠けている</td><td>送る側で<span class="ui">画像で保存</span>した画像を、高画質（オリジナル）で送ってもらってください。読み取れない場合は、リンクを使用してください。</td></tr>
               <tr><td>「このアプリのQRコードではありません」と表示される</td><td>本アプリ以外で作成されたQRコードを読み取った</td><td>送る側の<span class="ui">データ共有</span>で表示したQRコードを読み取ってください。</td></tr>
@@ -2249,6 +2285,7 @@ const el = {
   groupBtn: $('#group-btn'), filterBtn: $('#filter-btn'), filterCount: $('#filter-count'), filterPanel: $('#filter-panel'), fpResult: $('#fp-result'),
   fpKinds: $('#fp-kinds'), fpFieldRow: $('#fp-field-row'), fpFields: $('#fp-fields'), fpClear: $('#fp-clear'), fpClose: $('#fp-close'),
   filterNote: $('#filter-note'), fnText: $('#fn-text'), fnEdit: $('#fn-edit'), fnClear: $('#fn-clear'),
+  groupBar: $('#group-bar'), gbText: $('#gb-text'), gbActs: $('#gb-acts'), gbClose: $('#gb-close'), gbOpen: $('#gb-open'),
   exFilterRow: $('#ex-filter-row'), exFilter: $('#ex-filter'), exFilterText: $('#ex-filter-text'),
   tableWrap: $('#table-wrap'), wideHint: $('#wide-hint'), thead: $('#thead'), rows: $('#rows'), tfoot: $('#tfoot'), empty: $('#empty'),
   itemDialog: $('#item-dialog'), itemForm: $('#item-form'), itemTitle: $('#item-dialog-title'), itemFields: $('#item-fields'), itemNote: $('#item-note'),
@@ -2998,15 +3035,16 @@ function sortRows(rows, C) {
   });
   return state.group ? groupRows(sorted, C) : sorted;
 }
-// 種類ごとにまとめる。種類の並びは、それぞれの種類で並び順がいちばん先の備品の順。種類の中は並び順のとおり
+// 種類ごとにまとめる。種類の順は決まった順（医療の分類 → 事務・家具など → 自分で入力した種類 → その他）、種類の中は並び順のとおり
 function groupRows(rows, C) {
   const by = new Map();
   for (const r of rows) {
-    const k = kindOfRow(r, C).key;
-    if (!by.has(k)) by.set(k, []);
-    by.get(k).push(r);
+    const c = catOfRow(r, C);
+    let g = by.get(c.key);
+    if (!g) { g = { c, rows: [] }; by.set(c.key, g); }
+    g.rows.push(r);
   }
-  return [...by.values()].flat();
+  return [...by.values()].sort((a, b) => a.c.order - b.c.order || a.c.label.localeCompare(b.c.label, 'ja')).flatMap((g) => g.rows);
 }
 
 let sortSig = '';
@@ -3196,7 +3234,7 @@ function renderTotals(rows, C) {
 function setEmpty(text, withButton) {
   el.wideHint.hidden = true;
   el.empty.replaceChildren(
-    withButton ? ico('box', 76) : null,
+    ...(withButton ? [ico('box', 76)] : []),
     h('div', { class: 'empty-body' }, h('p', { text }),
       withButton ? h('button', { type: 'button', class: 'btn btn-primary', 'data-act': 'add-first' }, ico('plus', 16), '備品を追加') : null));
   el.empty.hidden = false;
@@ -3275,6 +3313,7 @@ function renderTable(cur, rows, C) {
   const q = state.query.trim();
   const match = makeMatcher(q);
   const viaHits = [];
+  groupInfo = null;
   const filtered = applyFilter(rows, C, cur);
   if (!filtered.length) { renderSearchNote([]); el.sheet.classList.remove('has-foot'); el.tableWrap.hidden = true; setEmpty('絞り込みの条件に当てはまる備品がありません。'); return; }
   const shown = match ? filtered.filter((r) => {
@@ -3298,7 +3337,9 @@ function renderTable(cur, rows, C) {
   const keepQty = ae && ae.classList && ae.classList.contains('qty-in') && el.rows.contains(ae)
     ? { id: ae.dataset.id, value: ae.value, s: ae.selectionStart, e: ae.selectionEnd } : null;
   const cols = (selOn ? 1 : 0) + 2 + C.schema.length;
-  el.rows.replaceChildren(...(state.group ? withGroupHeads(shown, C, cols) : shown).map((r) => r.grp || rowEl(r, numbering.get(r.it.id), C, titleF)));
+  // 検索中・まとめて操作中は、たたんだ種類も開いて表示する（見つけた備品・選ぶ備品が隠れないように）
+  const grouped = state.group ? withGroupHeads(shown, C, cols, { fileId: cur.id, selOn, titleF, canFold: !match && !selOn, why: selOn ? 'まとめて操作中' : '検索中' }) : shown;
+  el.rows.replaceChildren(...grouped.map((r) => r.grp || rowEl(r, numbering.get(r.it.id), C, titleF)));
   if (keepQty) {
     const n = el.rows.querySelector(`.qty-in[data-id="${CSS.escape(keepQty.id)}"]`);
     if (n) { n.value = keepQty.value; n.focus({ preventScroll: true }); try { n.setSelectionRange(keepQty.s, keepQty.e); } catch (e) {} }
@@ -3308,22 +3349,9 @@ function renderTable(cur, rows, C) {
   el.sheet.classList.toggle('has-foot', firstIdx >= 0);
   el.tableWrap.classList.toggle('title-first', !!titleF && C.schema[0] === titleF);
   el.tableWrap.classList.toggle('dense', C.schema.length >= 8);   // PC では上部の合計の帯の代わりになる
-  if (firstIdx < 0) {
-    el.tfoot.replaceChildren();
-  } else {
-    // 品名が先頭なら、「合計」はNo.と品名の上だけに置く（横にスクロールしても品名と一緒に左に残る）
-    const titleFirst = !!titleF && C.schema[0] === titleF;
-    const labelSpan = (titleFirst ? 2 : firstIdx + 1) + (selOn ? 1 : 0);
-    const tr = h('tr', null, h('td', { class: 'ft-label', colspan: String(labelSpan), text: `合計（${shown.length}件）` }),
-      titleFirst && firstIdx > 1 ? h('td', { class: 'ft-blank', colspan: String(firstIdx - 1) }) : null);
-    C.schema.slice(firstIdx).forEach((f) => {
-      const t = totals.get(f.id);
-      const bad = t && t.bad ? `計算できない行 ${t.bad}件を除いた合計です` : null;
-      tr.append(t ? h('td', { class: 'num', 'data-label': f.label, 'data-unit': f.unit || null, title: bad }, fmtNum(t.sum, f) || '0', bad ? h('span', { class: 'ft-warn', 'aria-label': bad, text: '※' }) : null) : h('td', { class: 'ft-blank' }));
-    });
-    tr.append(h('td', { class: 'ft-blank' }));
-    el.tfoot.replaceChildren(tr);
-  }
+  // 品名が先頭なら、「合計」はNo.と品名の上だけに置く（横にスクロールしても品名と一緒に左に残る）
+  const foot = firstIdx < 0 ? null : sumRow(shown, C, selOn, titleF, `合計（${shown.length}件）`);
+  if (foot) el.tfoot.replaceChildren(foot); else el.tfoot.replaceChildren();
   // 登録した備品の行を見える位置まで送り、少しのあいだ色を付ける
   if (reveal) {
     const row = el.rows.querySelector(`tr[data-id="${CSS.escape(reveal.id)}"]`);
@@ -3338,21 +3366,58 @@ function renderTable(cur, rows, C) {
   syncSelAll();
   updateWide();
 }
-// 種類ごとの見出しの行（種類の名前・件数・合計する項目の合計）を、その種類の備品の前に入れる
-function withGroupHeads(shown, C, cols) {
-  const out = [];
+// 種類ごとの表示：種類の見出しの帯（名前・件数・中にある物）→ 備品 → 小計の行（合計する項目の列にそろえる）。
+// 見出しを押すと、その種類をたたむ（小計の行は残す）。たたんだ種類はファイルごと・画面を開いている間だけ覚える
+const grpFold = new Map();
+let groupInfo = null;   // 表示中の種類の数など（種類ごとの帯に出す）
+function foldOf(fileId) { let s = grpFold.get(fileId); if (!s) { s = new Set(); grpFold.set(fileId, s); } return s; }
+const CHEVRON = 'M6 9l6 6 6-6';
+function withGroupHeads(shown, C, cols, o) {
+  const fold = foldOf(o.fileId), out = [];
+  let groups = 0, closedN = 0;
   for (let i = 0; i < shown.length;) {
-    const k = kindOfRow(shown[i], C);
+    const c = catOfRow(shown[i], C);
     let j = i + 1;
-    while (j < shown.length && kindOfRow(shown[j], C).key === k.key) j++;
+    while (j < shown.length && catOfRow(shown[j], C).key === c.key) j++;
     const part = shown.slice(i, j);
+    if (reveal && part.some((r) => r.it.id === reveal.id)) fold.delete(c.key);   // 登録した備品が見えるように開く
+    const closed = o.canFold && fold.has(c.key);
+    groups++; if (closed) closedN++;
     const totals = totalsOf(part, C);
-    const sums = C.schema.filter((f) => totals.has(f.id)).map((f) => `${f.label} ${fmtNum(totals.get(f.id).sum, f) || '0'}${f.unit || ''}`);
-    out.push({ grp: h('tr', { class: 'grp-row', 'data-kind': k.key }, h('th', { scope: 'rowgroup', colspan: String(cols), class: 'grp-cell' },
-      h('span', { class: 'grp-in' }, h('span', { class: 'grp-name', text: k.label }), h('span', { class: 'grp-meta', text: [`${part.length}件`, ...sums].join('・') })))) }, ...part);
+    const sums = C.schema.filter((f) => totals.has(f.id)).map((f) => `${f.label} ${fmtNum(totals.get(f.id).sum, f) || '0'}${f.unit || ''}`).join('・');
+    const title = [h('span', { class: 'grp-name', text: c.label }), h('span', { class: 'grp-count', text: `${part.length}件` })];
+    const lead = o.canFold
+      ? h('button', { type: 'button', class: 'grp-toggle', 'data-grp': c.key, 'aria-expanded': String(!closed), title: closed ? 'この種類の備品を表示します' : 'この種類をたたみます（小計は残ります）' }, icon(CHEVRON, 18), ...title)
+      : h('span', { class: 'grp-toggle is-static' }, ...title);
+    out.push({ grp: h('tr', { class: 'grp-row' + (closed ? ' is-closed' : ''), 'data-cat': c.key },
+      h('th', { scope: 'rowgroup', colspan: String(cols), class: 'grp-cell' },
+        h('div', { class: 'grp-in' }, h('div', { class: 'grp-lead' }, lead,
+          h('span', { class: 'grp-kinds', text: kindsInside(part, C) }),
+          sums ? h('span', { class: 'grp-meta', text: sums }) : null)))) });
+    if (!closed) out.push(...part);
+    const sum = sumRow(part, C, o.selOn, o.titleF, `小計（${part.length}件）`, 'grp-sum' + (closed ? ' is-closed' : ''));
+    if (sum) { sum.dataset.cat = c.key; out.push({ grp: sum }); }
     i = j;
   }
+  groupInfo = { groups, closed: closedN, items: shown.length, canFold: o.canFold, why: o.why };
   return out;
+}
+// 合計の行（表の合計・種類ごとの小計）。「合計」は品名が先頭ならNo.と品名の上、合計する項目の列にそろえて値
+function sumRow(rows, C, selOn, titleF, label, cls) {
+  const totals = totalsOf(rows, C);
+  const firstIdx = C.schema.findIndex((f) => totals.has(f.id));
+  if (firstIdx < 0) return null;
+  const titleFirst = !!titleF && C.schema[0] === titleF;
+  const labelSpan = (titleFirst ? 2 : firstIdx + 1) + (selOn ? 1 : 0);
+  const tr = h('tr', { class: cls || null }, h('td', { class: 'ft-label', colspan: String(labelSpan), text: label }),
+    titleFirst && firstIdx > 1 ? h('td', { class: 'ft-blank', colspan: String(firstIdx - 1) }) : null);
+  C.schema.slice(firstIdx).forEach((f) => {
+    const t = totals.get(f.id);
+    const bad = t && t.bad ? `計算できない行 ${t.bad}件を除いた合計です` : null;
+    tr.append(t ? h('td', { class: 'num', 'data-label': f.label, 'data-unit': f.unit || null, title: bad }, fmtNum(t.sum, f) || '0', bad ? h('span', { class: 'ft-warn', 'aria-label': bad, text: '※' }) : null) : h('td', { class: 'ft-blank' }));
+  });
+  tr.append(h('td', { class: 'ft-blank' }));
+  return tr;
 }
 // 表が横に収まらないとき（項目が多いときなど）：品名を左に固定し、右に続きがあることを影と案内で示す
 function updateWide() {
@@ -3432,7 +3497,7 @@ function filterOn(F, C) {
 }
 function filterCount(F, C) { const P = filterParts(F, C); return (P.kinds.size ? 1 : 0) + P.num.length + P.text.length; }
 function passFilter(row, P, C) {
-  if (P.kinds.size && !P.kinds.has(kindOfRow(row, C).key)) return false;
+  if (P.kinds.size && !P.kinds.has(catOfRow(row, C).key)) return false;
   for (const { f, min, max } of P.num) {
     const c = cellOf(row, f);
     if (c.err || c.num == null || (min != null && c.num < min) || (max != null && c.num > max)) return false;
@@ -3451,7 +3516,7 @@ function applyFilter(rows, C, file) {
 }
 function filterSummary(F, C) {
   const P = filterParts(F, C), out = [];
-  if (P.kinds.size) out.push(`種類（${[...P.kinds.values()].join('・')}）`);
+  if (P.kinds.size) out.push(`種類：${[...P.kinds.values()].map((l) => `「${l}」`).join('')}`);
   for (const { f, min, max } of P.num) {
     const v = (n) => `${fmtNum(n, f) || '0'}${f.unit || ''}`;
     out.push(min != null && max != null ? (min === max ? `${f.label} ${v(min)}` : `${f.label} ${v(min)}〜${v(max)}`) : min != null ? `${f.label} ${v(min)}以上` : `${f.label} ${v(max)}以下`);
@@ -3459,10 +3524,20 @@ function filterSummary(F, C) {
   for (const { f, mode } of P.text) out.push(`${f.label}：${mode === 'filled' ? '入力あり' : '空欄'}`);
   return out.join('、');
 }
+function renderGroupBar() {
+  const g = state.group && groupInfo;
+  el.groupBar.hidden = !g;
+  if (!g) return;
+  el.gbText.textContent = `種類ごとに表示中：${g.groups}種類・${g.items}件` + (g.closed ? `（${g.closed}種類をたたんでいます）` : '') + (g.canFold ? '' : `（${g.why}は、すべて開いて表示）`);
+  el.gbActs.hidden = !g.canFold || g.groups < 2;
+  el.gbClose.disabled = g.closed === g.groups;
+  el.gbOpen.disabled = g.closed === 0;
+}
 function renderFilter(cur, rows, C) {
   const ready = isLoaded() && !!cur;
   el.filterBtn.disabled = !ready;
   el.groupBtn.setAttribute('aria-pressed', String(state.group));
+  renderGroupBar();
   if (!ready) { el.filterPanel.hidden = true; el.filterNote.hidden = true; el.filterBtn.setAttribute('aria-expanded', 'false'); return; }
   const F = filterOf(cur.id), on = filterOn(F, C);
   const n = on ? applyFilter(rows, C, cur).length : rows.length;
@@ -3482,17 +3557,18 @@ function renderFilter(cur, rows, C) {
 function renderKindChips(F, rows, C) {
   const counts = new Map();
   for (const r of rows) {
-    const k = kindOfRow(r, C), e = counts.get(k.key);
-    if (e) e.n++; else counts.set(k.key, { key: k.key, label: k.label, n: 1 });
+    const k = catOfRow(r, C), e = counts.get(k.key);
+    if (e) e.n++; else counts.set(k.key, { key: k.key, label: k.label, order: k.order, n: 1 });
   }
-  for (const [key, label] of F.kinds) if (!counts.has(key)) counts.set(key, { key, label, n: 0 });
-  const list = [...counts.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'ja'));
-  const LIMIT = 15;
+  for (const [key, label] of F.kinds) if (!counts.has(key)) counts.set(key, { key, label, order: 998, n: 0 });
+  // 種類ごとの表示と同じ順
+  const list = [...counts.values()].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'ja'));
+  const LIMIT = 20;   // 決まった種類（17）は常にすべて出す。自分で入力した種類が多いときは「ほか…」
   const shownK = list.length > LIMIT && !fpAllKinds ? list.filter((x, i) => i < LIMIT || F.kinds.has(x.key)) : list;
   const ae = document.activeElement, focusK = ae && el.fpKinds.contains(ae) ? (ae.dataset.k || (ae.dataset.more ? '#more' : null)) : null;
   el.fpKinds.replaceChildren(...(list.length ? shownK.map((x) => h('button', { type: 'button', class: 'fp-kind', 'aria-pressed': String(F.kinds.has(x.key)), 'data-k': x.key, title: x.label.length > 12 ? x.label : null },
     h('span', { class: 'fp-kname', text: x.label }), h('span', { class: 'fp-n', text: String(x.n), 'aria-label': `${x.n}件` }))) : [h('span', { class: 'fp-none', text: '備品がありません' })]),
-  list.length > LIMIT ? h('button', { type: 'button', class: 'fp-more', 'data-more': '1', 'aria-expanded': String(fpAllKinds), text: fpAllKinds ? '少なく表示' : `ほか${list.length - shownK.length}種類を表示` }) : null);
+  ...(list.length > LIMIT ? [h('button', { type: 'button', class: 'fp-more', 'data-more': '1', 'aria-expanded': String(fpAllKinds), text: fpAllKinds ? '少なく表示' : `ほか${list.length - shownK.length}種類を表示` })] : []));
   if (focusK) {
     const b = focusK === '#more' ? el.fpKinds.querySelector('.fp-more') : [...el.fpKinds.querySelectorAll('.fp-kind')].find((x) => x.dataset.k === focusK);
     if (b) b.focus();
@@ -3541,6 +3617,25 @@ function clearFilter() {
   fpSig = '';
   render();
 }
+// 種類の見出しを押すと、たたむ・開く
+el.rows.addEventListener('click', (e) => {
+  const b = e.target.closest('button.grp-toggle');
+  const cur = currentFile();
+  if (!b || !cur) return;
+  const fold = foldOf(cur.id), k = b.dataset.grp;
+  if (fold.has(k)) fold.delete(k); else fold.add(k);
+  render();
+  const again = [...el.rows.querySelectorAll('button.grp-toggle')].find((x) => x.dataset.grp === k);
+  if (again) again.focus({ preventScroll: true });
+});
+el.gbClose.addEventListener('click', () => {
+  const cur = currentFile();
+  if (!cur) return;
+  const fold = foldOf(cur.id);
+  el.rows.querySelectorAll('tr.grp-row').forEach((tr) => fold.add(tr.dataset.cat));
+  render();
+});
+el.gbOpen.addEventListener('click', () => { const cur = currentFile(); if (cur) foldOf(cur.id).clear(); render(); });
 el.groupBtn.addEventListener('click', () => {
   state.group = !state.group;
   try { localStorage.setItem(LS_GROUP, state.group ? '1' : '0'); } catch (e) {}
@@ -7732,7 +7827,7 @@ function partialOk(base) {
 // 同じ種類の備品をまとめて並べる・絞り込むための「種類」。言い換えと商品名の辞書から一般名を判定する
 // （エレマーノ → 血圧計、車いす 2号 → 車椅子、上腕式血圧計 → 血圧計）。辞書にない品名は、かっこ書き・番号・寸法などを除いた品名（シュレッダー 2台目 → シュレッダー）。
 // 項目に「種類」「分類」「区分」などの名前の文字の項目があり、入力されていれば、その値を種類にする
-const KIND_SKIP = new Set(['点滴', '会議', '事務', 'ディスポ', '医療機器']);   // 物の種類ではない言い換え
+const KIND_SKIP = new Set(['点滴', '会議', '事務', 'ディスポ', '医療機器', 'ナースステーション']);   // 物の種類ではない言い換え
 const KIND_FIELD_RE = /^(種類|分類|区分|種別|品目|カテゴリー?)$/;
 // 種類としての呼び名（言い換えの辞書の代表の言葉より、ふだんの呼び方で見せる）
 const KIND_LABEL = { 白板: 'ホワイトボード', 書庫: 'キャビネット', 電話: '電話機' };
@@ -7825,6 +7920,101 @@ function kindOfRow(row, C) {
   }
   const tf = titleFieldOf(C);
   return kindOfName(tf ? cellOf(row, tf).text : '');
+}
+
+/* ---------- 種類（大まかな分類） ---------- */
+// 並び替え・絞り込みでまとめる「種類」は、品名から判定した物の名前（血圧計・車椅子…）を、
+// どのような物か・何に使う物かで大まかに分けた分類（測定・診察、移動・移乗…）。
+// kinds：その分類に入る物の名前（言い換え・商品名の辞書の一般名）、words：辞書にない品名を分ける手がかりの言葉
+const KIND_CATS = [
+  { id: 'measure', label: '測定・診察', kinds: ['血圧計', '体温計', 'パルスオキシメーター', '血糖測定器', '残尿測定器', '聴診器', '心電計', 'ペンライト', '体重計', '身長計', 'エコー', '舌圧子'],
+    words: ['測定', '計測', '検査', 'メーター', 'メータ', 'スケール', '温度計', '湿度計', '打腱器', '診察', '視力', '聴力', '血圧', '体温', 'SpO2'] },
+  { id: 'monitor', label: '生体情報モニター', kinds: ['ベッドサイドモニター', '心電図モニター', 'セントラルモニター'],
+    words: ['生体', 'バイタル', '心電図', 'テレメータ', 'テレメーター', 'セントラル', '送信機', '患者モニター'] },
+  { id: 'iv', label: '輸液・注射', kinds: ['輸液ポンプ', 'シリンジポンプ', '経腸栄養ポンプ', '点滴スタンド', '輸液セット', '延長チューブ', '三方活栓', '留置針', '翼状針', '注射器', '注射針', '駆血帯'],
+    words: ['輸液', '点滴', '注射', 'シリンジ', 'ポンプ', '針', '活栓', '輸注', 'ルート', '輸血', '採血'] },
+  { id: 'resp', label: '呼吸・酸素・吸引', kinds: ['酸素ボンベ', '酸素流量計', '酸素濃縮器', '酸素マスク', 'リザーバーマスク', 'ネブライザー', '吸引器', '低圧持続吸引器', '吸引カテーテル', '閉鎖式吸引カテーテル', '人工呼吸器', 'NPPV', 'ハイフローセラピー', '気管チューブ', '気管切開チューブ'],
+    words: ['酸素', 'O2', '吸引', '吸入', '呼吸', 'ネブライザ', 'ボンベ', 'カニューラ', 'カニューレ', 'ハイフロー', '加湿瓶', '気管', '換気'] },
+  { id: 'emerg', label: '救急・蘇生', kinds: ['AED', '除細動器', '救急カート', 'アンビューバッグ', '喉頭鏡'],
+    words: ['救急', '蘇生', '除細動', '挿管', 'バッグバルブ', '急変'] },
+  { id: 'move', label: '移動・移乗', kinds: ['車椅子', 'ストレッチャー', '歩行器', '杖', '移乗用具', 'スライディングボード', 'スライディングシート'],
+    words: ['歩行', '移乗', '移送', '搬送', 'スロープ', 'リフト', 'ストレッチャ', '担架', 'ウォーカー'] },
+  { id: 'bed', label: 'ベッド周り', kinds: ['ベッド', 'エアマット', '体位変換クッション', '離床センサー', 'ナースコール', 'オーバーテーブル', '床頭台', '防水シーツ', '氷枕'],
+    words: ['ベッド', 'マットレス', 'マット', '枕', 'クッション', 'シーツ', '布団', '毛布', 'ベッド柵', 'サイドレール', '床頭', '体位', '除圧', '褥瘡'] },
+  { id: 'care', label: '排泄・清潔ケア', kinds: ['ポータブルトイレ', '尿器', '便器', 'おむつ', '陰部洗浄ボトル', 'ガーグルベースン', '吸い飲み', '口腔ケア', 'シャワーチェア', 'スキンケア'],
+    words: ['トイレ', '尿', '便器', '便座', '排泄', 'おむつ', 'オムツ', 'パッド', '清拭', '洗浄', '入浴', '浴槽', '沐浴', 'シャワー', 'タオル', '歯ブラシ', '口腔', '爪切り', 'シャンプー', '保湿', '清潔'] },
+  { id: 'proc', label: '処置用品・衛生材料', kinds: ['鑷子', '鉗子', 'はさみ', '膿盆', '包帯', 'サージカルテープ', 'フィルムドレッシング', '創傷被覆材', '皮膚保護剤', '胃管', '栄養カテーテル', '膀胱留置カテーテル'],
+    words: ['ガーゼ', '綿球', '綿棒', '脱脂綿', 'コットン', 'ドレッシング', 'カテーテル', 'チューブ', '鉗子', '摂子', '剪刀', '縫合', '抜糸', '滅菌', '処置', '包交', '包帯', '絆創膏', '被覆', 'ドレーン', '導尿'] },
+  { id: 'infect', label: '感染対策', kinds: ['手袋', 'ガウン', '消毒薬', '手指消毒剤', 'アルコール綿'],
+    words: ['手袋', 'グローブ', 'ガウン', 'エプロン', 'マスク', 'キャップ', 'ゴーグル', 'フェイスシールド', '消毒', '除菌', '感染', 'アルコール', '次亜塩素', '針捨て', '医療廃棄物', 'ハザード'] },
+  { id: 'medother', label: 'その他の医療用品', kinds: ['フットポンプ', '加温装置', '弾性ストッキング'],
+    words: ['医療', '治療', '電極', 'プローブ', '低周波', '温罨法', '冷罨法', 'ストッキング'] },
+  { id: 'oa', label: 'パソコン・事務機器', kinds: ['パソコン', 'プリンター', '複合機', 'モニター', '電話機', 'スマートフォン', 'USBメモリ', 'ケーブル'],
+    words: ['パソコン', 'PC', 'ノートPC', 'プリンタ', '複合機', 'コピー機', 'スキャナ', 'シュレッダー', 'シュレッダ', '電話', 'スマホ', '携帯', 'タブレット', 'iPad', 'モニタ', 'ディスプレイ', 'キーボード', 'マウス', 'ケーブル', 'コード', 'USB', 'HDMI', 'LAN', 'ルーター', 'ハブ', '充電', 'バッテリー', 'ヘッドセット', 'イヤホン', 'カメラ', 'スピーカー', 'マイク', 'プロジェクター', 'トナー', 'インク', 'HDD', 'SSD', 'メモリ', '電子カルテ', '端末', 'PHS', 'インカム', 'ラベルプリンター', 'ラミネーター', 'FAX', 'ファクス'] },
+  { id: 'stationery', label: '文具・事務用品', kinds: ['ホッチキス', 'セロテープ'],
+    words: ['ファイル', 'バインダー', 'トレー', 'ペン', 'マーカー', '鉛筆', '消しゴム', 'ホッチキス', 'クリップ', 'のり', 'テープ', '電卓', '印鑑', 'スタンプ', '付箋', 'ノート', '封筒', '名札', 'ラベル', 'ブックスタンド', '書類', '用紙', '文具', '文房具', 'カッター', '定規', 'パンチ', '朱肉', '便箋'] },
+  { id: 'furn', label: '家具・収納', kinds: ['椅子', '机', '棚', 'キャビネット', 'ホワイトボード', 'パーテーション', 'テーブル', 'カート', '傘立て'],
+    words: ['机', 'デスク', '椅子', 'いす', 'チェア', 'スツール', 'ソファ', 'ベンチ', '棚', 'ラック', 'シェルフ', 'キャビネット', 'ロッカー', '書庫', '引き出し', '収納', 'テーブル', 'ボード', 'パーテーション', '衝立', 'カーテン', '掲示板', 'スリッパラック', 'ワゴン', 'カート', '台車', '踏み台', '脚立', 'ハンガー', '鏡', 'コルクボード'] },
+  { id: 'home', label: '家電・生活用品', kinds: ['冷蔵庫', '電子レンジ', '掃除機', '加湿器', '空気清浄機', '扇風機', '照明', '時計', 'エアコン', 'テレビ', 'ポット', 'ごみ箱'],
+    words: ['冷蔵', '冷凍', 'レンジ', 'ポット', 'ケトル', '炊飯', 'コーヒー', 'トースター', '掃除機', '加湿', '除湿', '清浄機', '扇風機', 'サーキュレーター', 'ヒーター', 'ストーブ', 'エアコン', '照明', 'ライト', '電球', '時計', 'テレビ', 'TV', 'ラジオ', '洗濯', '乾燥機', 'ドライヤー', '製氷', '給湯', '食器', 'ごみ箱', 'ゴミ箱', '傘'] },
+  { id: 'safety', label: '防災・安全', kinds: ['消火器', '救急箱'],
+    words: ['消火', '防災', '非常', '懐中電灯', 'ヘルメット', '避難', '誘導灯', '防犯'] },
+  { id: 'other', label: 'その他', kinds: [], words: [] },
+];
+let catIndex = null;
+function buildCatIndex() {
+  const byKind = new Map(), byLabel = new Map(), words = [];
+  KIND_CATS.forEach((c, i) => {
+    c.order = c.id === 'other' ? 999 : i;
+    byLabel.set(foldMap(c.label).out, c);
+    for (const k of c.kinds) byKind.set(k, c);
+    for (const w of c.words) { const f = foldMap(w).out; if (f) words.push({ f, c }); }
+  });
+  // 長い言葉を優先。同じ長さなら先に書いた分類（医療の分類が先）
+  words.sort((a, b) => b.f.length - a.f.length || a.c.order - b.c.order);
+  return { byKind, byLabel, words };
+}
+const catKey = (c) => ({ key: 'c:' + c.id, label: c.label, order: c.order });
+const catCache = new Map();
+function catOfName(name) {
+  const raw = String(name || '').trim();
+  let v = catCache.get(raw);
+  if (v) return v;
+  if (!catIndex) catIndex = buildCatIndex();
+  const k = kindOfName(raw);
+  let c = k.key.startsWith('k:') ? catIndex.byKind.get(k.label) : null;
+  if (!c && raw) {
+    const full = foldMap(raw).out;
+    const hit = catIndex.words.find((w) => full.includes(w.f));
+    if (hit) c = hit.c;
+  }
+  v = catKey(c || KIND_CATS[KIND_CATS.length - 1]);
+  if (catCache.size > 5000) catCache.clear();
+  catCache.set(raw, v);
+  return v;
+}
+// 「種類」「分類」などの項目に入力があれば、その値で分ける（分類の名前や物の名前なら、その分類へ）
+function catOfRow(row, C) {
+  const kf = kindFieldOf(C);
+  if (kf) {
+    const t = cellOf(row, kf).text.trim();
+    if (t) {
+      if (!catIndex) catIndex = buildCatIndex();
+      if (!kindIndex) kindIndex = buildKindIndex();
+      const f = foldMap(t).out;
+      const K = kindIndex.byKey.get(f);
+      const c = catIndex.byLabel.get(f) || (K && catIndex.byKind.get(K.label));
+      return c ? catKey(c) : { key: 'u:' + f, label: t, order: 500 };
+    }
+  }
+  const tf = titleFieldOf(C);
+  return catOfName(tf ? cellOf(row, tf).text : '');
+}
+// 分類の中にある物の名前（見出しに「血圧計・体温計 ほか2種類」と出す）
+function kindsInside(rows, C) {
+  const tf = titleFieldOf(C), seen = [];
+  for (const r of rows) { const l = kindOfName(tf ? cellOf(r, tf).text : '').label; if (!seen.includes(l)) seen.push(l); }
+  return seen.length > 4 ? `${seen.slice(0, 4).join('・')} ほか${seen.length - 4}種類` : seen.join('・');
 }
 
 // 検索語の言い換えを作る（例：「のーとぱそこん」→「のとぱそこん」「のとpc」…、打ちかけ「けつあつ」→「血圧計」…）
