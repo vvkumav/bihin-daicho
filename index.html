@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="4f26d96a7032"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="87528c7046e0"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -312,6 +312,9 @@ dialog.modal::backdrop{background:var(--scrim)}
 .num-eval{margin:0;font-family:var(--round);font-size:15px;font-weight:700;color:var(--fc-ink);text-align:right}
 .num-eval:empty{display:none}
 .num-eval.is-err{font-family:var(--font);font-size:13px;font-weight:400;color:var(--danger-text);text-align:left}
+.note-out .check{min-height:36px;font-size:14px}
+.note-out-hint{margin:0;font-size:13px;color:var(--ink-2)}
+.note-out-hint:empty{display:none}
 .check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:42px}
 .check input{width:20px;height:20px;accent-color:var(--fc-btn);margin:0;flex:none}
 .form-error{margin:0;color:var(--danger-text);font-weight:700;font-size:14px;white-space:pre-line}
@@ -545,7 +548,8 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
 .ex-filename span{font-weight:700;color:var(--ink)}
 @media (max-width:560px){.ex-formats{grid-template-columns:minmax(0,1fr)}}
 /* QR share: two tabs (show / read). The QR itself is always black on white so any camera can read it. */
-.sh-tabs{display:flex;gap:2px;padding:6px 16px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+/* flex:none：中身（QRコードなど）が長いときに、この段が縮んで文字が切れないようにする */
+.sh-tabs{display:flex;flex:none;gap:2px;padding:6px 16px 0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
 .sh-tab{appearance:none;flex:none;border:0;background:none;margin-bottom:-1px;padding:10px 12px 9px;border-bottom:3px solid transparent;font-family:var(--round);font-size:15px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .sh-tab:hover{color:var(--ink)}
 .sh-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--fc-btn)}
@@ -815,6 +819,13 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   .item-wide .field.wide{grid-column:auto}
   .item-wide .field.is-title{grid-column:span 2}
   .item-wide .modal-body > .field{max-width:440px}
+  /* 備考を出力に表示するかのチェックは、見出しの右に置いて高さを増やさない */
+  .item-wide .field.has-out{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:6px 10px}
+  .item-wide .has-out .note-out{display:contents}
+  .item-wide .has-out > input,.item-wide .has-out .note-out-hint{grid-column:1 / -1}
+  .item-wide .has-out .check{grid-column:2;grid-row:1;min-height:0;gap:6px;font-size:13px;line-height:1.3}
+  .item-wide .has-out .check input{width:18px;height:18px}
+  .item-wide .note-out-of{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .item-wide .calc-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 /* PC（画面の高さに合わせる表示）：一覧の上下の部品を薄くして、一覧に高さを回す。
@@ -1336,6 +1347,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
       </div>
       <label class="ex-filter" id="ex-filter-row" hidden><input type="checkbox" id="ex-filter"><span id="ex-filter-text"></span></label>
       <p class="ex-note" id="ex-note"></p>
+      <p class="ex-note ex-hide" id="ex-hide" hidden></p>
       <p class="ex-filename">保存名：<span id="ex-filename"></span></p>
       <p class="form-error" id="export-error" role="alert"></p>
     </div>
@@ -1478,7 +1490,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第3.2版　2026年12月12日</p>
+        <p class="m-meta">第3.3版　2026年12月13日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1683,6 +1695,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>小数も入力できます（例：「2.5」）。入力した小数は、小数点以下4桁まで表示されます。</li>
             <li>数値項目は全角・半角のいずれでも入力できます。桁区切りのカンマ、「円」「¥」などの記号は自動的に除去されます（例：「¥12,800」「12800円」は、いずれも 12800 として登録されます）。</li>
             <li>登録先のファイルは、入力画面下部の<span class="ui">ファイル</span>で変更できます。</li>
+            <li id="m-note-out" tabindex="-1">備考の内容を出力（PDF・Excel・CSV・画像）に表示するかどうかを、備品ごとに選択できます。備考の入力欄の下にある<span class="ui">備考の内容を出力に表示する</span>（初期値はオン）をオフにすると、その備品の備考は空欄で出力されます。備考の列は、設定にかかわらず共通で出力されます。登録後は、修正画面で変更できます。アプリの一覧表には、常に備考の内容が表示されます。</li>
           </ul>
           <h4>4.3　備品の複製</h4>
           <p>型番違いなど、似た備品を登録する場合は、元になる備品の修正画面を開き、<span class="ui">複製して追加</span>をクリックします。入力中の内容がそのまま写された追加画面に切り替わるので、異なる部分を修正して<span class="ui">登録</span>をクリックします。<span class="ui">続けて登録</span>をクリックすると、同じ内容を残したまま次の備品を登録できます。複数の備品をまとめて複製する場合は、<a href="#m-bulk" data-jump="m-bulk">5.2</a>を参照してください。</p>
@@ -1796,6 +1809,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li><span class="ui">出力する</span>をクリックします。保存の確認画面が表示された場合は、保存を選択します（claude.ai上で利用する場合）。</li>
           </ol>
           <p class="m-note"><span class="m-note-label">補足</span>一覧を絞り込んでいる場合は、出力画面に<span class="ui">絞り込んだ備品だけを出力する</span>が表示されます（初期値はオン）。オンのまま出力すると、絞り込んだ備品のみを出力し、PDF・画像・Excelには絞り込みの条件が記載されます。オフにすると、すべての備品を出力します。</p>
+          <p class="m-note"><span class="m-note-label">補足</span>備考の内容を表示しない設定の備品がある場合は、出力画面にその件数と品名が表示されます。設定の方法は<a href="#m-note-out" data-jump="m-note-out">4.2</a>を参照してください。</p>
           <p class="m-note"><span class="m-note-label">補足</span>選択した形式・用紙サイズ等はファイルごとに記憶され、次回の出力時に初期値として表示されます。記憶は利用している端末ごとです。</p>
           <h4>7.2　形式</h4>
           <table class="m-table">
@@ -2287,7 +2301,7 @@ const el = {
   fpKinds: $('#fp-kinds'), fpFieldRow: $('#fp-field-row'), fpFields: $('#fp-fields'), fpClear: $('#fp-clear'), fpClose: $('#fp-close'),
   filterNote: $('#filter-note'), fnText: $('#fn-text'), fnEdit: $('#fn-edit'), fnClear: $('#fn-clear'),
   groupBar: $('#group-bar'), gbText: $('#gb-text'), gbActs: $('#gb-acts'), gbClose: $('#gb-close'), gbOpen: $('#gb-open'),
-  exFilterRow: $('#ex-filter-row'), exFilter: $('#ex-filter'), exFilterText: $('#ex-filter-text'),
+  exHide: $('#ex-hide'), exFilterRow: $('#ex-filter-row'), exFilter: $('#ex-filter'), exFilterText: $('#ex-filter-text'),
   tableWrap: $('#table-wrap'), wideHint: $('#wide-hint'), thead: $('#thead'), rows: $('#rows'), tfoot: $('#tfoot'), empty: $('#empty'),
   itemDialog: $('#item-dialog'), itemForm: $('#item-form'), itemTitle: $('#item-dialog-title'), itemFields: $('#item-fields'), itemNote: $('#item-note'),
   itemFile: $('#item-file'), itemError: $('#item-error'), itemSave: $('#item-save'), itemSaveNext: $('#item-save-next'),
@@ -2517,6 +2531,13 @@ function normSchema(list) {
   }
   return out;
 }
+// 備考の内容を出力に表示しない備品は、その項目のIDを hide に持つ（表示するときは hide そのものを持たない）
+function hidePart(list) {
+  const ids = Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === 'string' && ID_RE.test(x)))].sort().slice(0, MAX_FIELDS) : [];
+  return ids.length ? { hide: ids } : {};
+}
+const isNoteField = (f) => f.kind === 'text' && f.id !== 'name' && f.label.includes('備考');
+const noteHidden = (it, f) => isNoteField(f) && !!it.hide && it.hide.includes(f.id);
 function normItem(id, d) {
   d = d || {};
   // 旧形式（name/price/qty/note を直接持つ）も読み込む
@@ -2531,6 +2552,7 @@ function normItem(id, d) {
     id,
     fileId: typeof d.fileId === 'string' && d.fileId ? d.fileId : MAIN,
     values,
+    ...hidePart(d.hide),
     createdAt: Number(d.createdAt) || 0,
     updatedAt: Number(d.updatedAt) || 0,
   };
@@ -3827,7 +3849,26 @@ function readItemForm(C) {
   return { values, errors };
 }
 
+// 備考の入力欄の下：出力（PDF・Excelなど）に内容を表示するか。オフでも備考の列はそのまま出し、この備品の欄だけ空欄にする
+function noteOutRow(f, on) {
+  return h('div', { class: 'note-out' },
+    h('label', { class: 'check' },
+      h('input', { type: 'checkbox', id: 'item-out-' + f.id, 'data-out': f.id, checked: on, 'aria-describedby': 'item-out-hint-' + f.id }),
+      h('span', null, h('span', { class: 'note-out-of', text: `${f.label}の内容を` }), '出力に表示する')),
+    h('p', { class: 'note-out-hint', id: 'item-out-hint-' + f.id, 'aria-live': 'polite' }));
+}
+const noteOutInputs = () => [...el.itemFields.querySelectorAll('input[data-out]')];
+const formHide = () => noteOutInputs().filter((x) => !x.checked).map((x) => x.dataset.out).sort();
+function setFormHide(hide) { noteOutInputs().forEach((x) => { x.checked = !hide.includes(x.dataset.out); }); syncNoteOut(); }
+function syncNoteOut() {
+  for (const x of noteOutInputs()) {
+    const f = calc().byId.get(x.dataset.out);
+    document.getElementById('item-out-hint-' + x.dataset.out).textContent = x.checked || !f ? '' : '出力では空欄になります（列は残ります）';
+  }
+}
+
 function updateItemCalc() {
+  syncNoteOut();
   const C = calc();
   const { values } = readItemForm(C);
   const res = computeRow(values, C);
@@ -3871,8 +3912,9 @@ function openItemDialog(id) {
     const raw = it ? it.values[f.id] : undefined;
     const label = h('label', { for: 'if-' + f.id }, f.label, f.required ? h('span', { class: 'req', text: '必須' }) : null);
     if (f.kind === 'text') {
-      return h('div', { class: 'field wide' + (titleF && f.id === titleF.id ? ' is-title' : '') }, label,
-        h('input', { type: 'text', id: 'if-' + f.id, maxlength: '200', value: raw == null ? '' : String(raw) }));
+      return h('div', { class: 'field wide' + (titleF && f.id === titleF.id ? ' is-title' : '') + (isNoteField(f) ? ' has-out' : '') }, label,
+        h('input', { type: 'text', id: 'if-' + f.id, maxlength: '200', value: raw == null ? '' : String(raw) }),
+        isNoteField(f) ? noteOutRow(f, !(it && noteHidden(it, f))) : null);
     }
     if (f.kind === 'number') {
       return h('div', { class: 'field' }, label,
@@ -3919,7 +3961,7 @@ el.itemForm.addEventListener('submit', async (e) => {
   const target = list.find((f) => f.id === el.itemFile.value) || cur;
   const now = Date.now();
   const orig = itemCtx.id ? state.items.find((x) => x.id === itemCtx.id) : null;
-  const data = { fileId: target.id, values, createdAt: orig ? orig.createdAt : now, updatedAt: now };
+  const data = { fileId: target.id, values, ...hidePart(formHide()), createdAt: orig ? orig.createdAt : now, updatedAt: now };
   el.itemSave.disabled = el.itemSaveNext.disabled = true;
   try {
     if (orig) {
@@ -3936,7 +3978,7 @@ el.itemForm.addEventListener('submit', async (e) => {
     render();
     if (keepOpen) {
       // 複製のときは同じ内容を残して、続けて別の備品として登録できるようにする
-      if (!itemCtx.dupOf) el.itemFields.querySelectorAll('input').forEach((x) => { x.value = ''; });
+      if (!itemCtx.dupOf) { el.itemFields.querySelectorAll('input[id^="if-"]').forEach((x) => { x.value = ''; }); setFormHide([]); }
       el.itemError.textContent = '';
       el.itemNote.textContent = itemCtx.dupOf ? '登録しました。同じ内容が残っているので、違うところを直して続けて登録できます。' : '';
       updateItemCalc();
@@ -4723,6 +4765,26 @@ function loadScript(src) {
 }
 const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 
+// 出力用の行：備考を表示しない備品は、備考の値だけを空にする（列と見出しはそのまま）
+function outRows(rows, C) {
+  const notes = C.schema.filter(isNoteField);
+  return rows.map((r) => {
+    const off = notes.filter((f) => noteHidden(r.it, f));
+    if (!off.length) return r;
+    const values = { ...r.it.values };
+    off.forEach((f) => { values[f.id] = ''; });
+    return { ...r, it: { ...r.it, values } };
+  });
+}
+// 出力画面の案内：備考に内容があるのに、表示しない設定になっている備品
+function hiddenNoteText(rows, C, paper) {
+  const notes = C.schema.filter((f) => isNoteField(f) && (!paper || f.pdf));
+  const list = rows.filter((r) => notes.some((f) => noteHidden(r.it, f) && String(r.it.values[f.id] ?? '').trim()));
+  if (!list.length) return '';
+  const names = list.slice(0, 3).map((r) => `「${itemNameOf(r.it.values, C)}」`).join('');
+  return `備考の内容を表示しない設定の備品が${list.length}件あります（${names}${list.length > 3 ? ` ほか${list.length - 3}件` : ''}）。備考の欄は空欄で出力します。表示するかどうかは、備品の登録・修正画面で変更できます。`;
+}
+
 // 表計算・CSV用の値（文字はそのまま、数値は数値、計算できないものは空）
 function plainValue(r, f) {
   const c = cellOf(r, f);
@@ -4830,6 +4892,11 @@ function syncExportForm() {
   const fmt = FORMATS[p.format];
   el.exPaper.hidden = !fmt.paper;
   el.exNote.textContent = fmt.note;
+  const C = calc();
+  let rows = sortRows(rowsFor(itemsOf(file.id), C), C);
+  if (p.filtered) rows = applyFilter(rows, C, file);
+  el.exHide.textContent = hiddenNoteText(rows, C, fmt.paper);
+  el.exHide.hidden = !el.exHide.textContent;
   el.exFilename.textContent = `${pdfMeta(file).base}.${fmt.ext}`;
   el.exportError.textContent = '';
 }
@@ -4888,6 +4955,7 @@ async function runExport(opts) {
     rows = applyFilter(rows, C, file);
     opts = { ...opts, filterNote: filterSummary(filterOf(file.id), C) };
   }
+  rows = outRows(rows, C);
   const fmt = FORMATS[opts.format];
   if (!rows.length) { el.exportError.textContent = '備品がないため出力できません'; return; }
   if ((opts.format === 'pdf') && !(window.jspdf && window.jspdf.jsPDF)) { el.exportError.textContent = 'PDFの準備中です。少し待ってからもう一度押してください'; return; }
@@ -4994,12 +5062,14 @@ function sharePayload() {
   while (width > 1 && rows.every((r) => r[width - 1] === null)) width--;
   const cols = [];
   for (let k = 0; k < width; k++) cols.push(rows.map((r) => r[k]));
+  const hide = inputs.map((f, k) => [k + 1, ...items.flatMap((it, i) => (noteHidden(it, f) ? [i] : []))]).filter((x) => x.length > 1);
   return {
     data: {
       app: SHARE_APP, v: 3,
       s: isDefault ? 0 : schema.map((f) => [f.id, f.label, f.kind, f.unit, f.decimals, f.total ? 1 : 0, f.pdf ? 1 : 0, f.expr]),
       f: files.map((f) => [f.id, f.name, f.title === FILE_DEFAULTS.title ? null : f.title, f.org || null, f.stamps ? 1 : 0, f.orient, f.color || null, f.createdAt || 0]),
       c: cols,
+      ...(hide.length ? { h: hide } : {}),
     },
     fileCount: files.length, itemCount: items.length,
   };
@@ -5031,13 +5101,17 @@ function readShare(o) {
     if (ok) seen.add(r[0]);
     files.push(ok ? normFile(r[0], { name: r[1], title: r[2] ?? FILE_DEFAULTS.title, org: r[3] ?? '', stamps: r[4] !== 0 && r[4] !== false, orient: r[5], color: r[6] ?? '', createdAt: r[7] }) : null);
   }
-  const items = [];
-  for (const r of itemRows.slice(0, 20000)) {
+  const items = [], hideOf = new Map();
+  for (const x of o.v === 3 && Array.isArray(o.h) ? o.h.slice(0, MAX_FIELDS) : []) {
+    const id = Array.isArray(x) ? inputIds[x[0] - 1] : null;
+    if (id) for (const i of x.slice(1, 20001)) if (Number.isInteger(i)) hideOf.set(i, [...(hideOf.get(i) || []), id]);
+  }
+  for (const [i, r] of itemRows.slice(0, 20000).entries()) {
     if (!Array.isArray(r) || !Number.isInteger(r[0]) || !files[r[0]]) continue;
     let values;
     if (v2) { values = {}; inputIds.forEach((id, k) => { if (r[k + 1] != null) values[id] = r[k + 1]; }); }
     else values = r[2];
-    items.push(normItem('', { fileId: files[r[0]].id, values, createdAt: v2 ? 0 : r[1] }));
+    items.push(normItem('', { fileId: files[r[0]].id, values, hide: hideOf.get(i), createdAt: v2 ? 0 : r[1] }));
   }
   const ok = files.filter(Boolean);
   if (!ok.length) throw new ShareError('受け取れるファイルがありません');
@@ -6132,7 +6206,7 @@ async function applyShare(p, mode, onStep) {
   const schema = mode === 'replace' ? p.schema : mergeSchema(p.schema, state.schema);
   const fileData = (f) => ({ name: f.name, title: f.title, org: f.org, stamps: f.stamps, orient: f.orient, color: f.color, createdAt: f.createdAt || now, updatedAt: now });
   // 登録日時のない備品（版2）は、並び順を保ったまま現在時刻の直前に並べる
-  const incoming = p.items.map((it, k) => ({ id: newId(), data: { fileId: it.fileId, values: it.values, createdAt: it.createdAt || now - p.items.length + k, updatedAt: now } }));
+  const incoming = p.items.map((it, k) => ({ id: newId(), data: { fileId: it.fileId, values: it.values, ...hidePart(it.hide), createdAt: it.createdAt || now - p.items.length + k, updatedAt: now } }));
   const doomedItems = state.items.filter((it) => mode === 'replace' || recv.has(fileIdOf(it, ids)));
   const doomedFiles = mode === 'replace' ? state.files.filter((f) => !recv.has(f.id)) : [];
   // 先に新しい内容を書き、そのあとで古い備品を消す（共有版で途中で止まっても内容が失われないように）
@@ -6379,7 +6453,7 @@ function setQty(id, next) {
   if (next == null) delete values[f.id]; else values[f.id] = next;
   it.values = values;            // 画面には先に反映する
   it.updatedAt = Date.now();
-  const data = { fileId: it.fileId, values, createdAt: it.createdAt, updatedAt: it.updatedAt };
+  const data = { fileId: it.fileId, values, ...hidePart(it.hide), createdAt: it.createdAt, updatedAt: it.updatedAt };
   noteQty(it, before, recOf('item', id, data), f);
   if (!db) { hist.mute++; try { api.updateItem(id, data); } finally { hist.mute--; } render(); return; }
   render();
@@ -6454,7 +6528,7 @@ function stableJson(v) {
     ? Object.keys(x).sort().reduce((o, key) => { o[key] = x[key]; return o; }, {})
     : x));
 }
-function itemRec(it) { return it ? cloneData({ fileId: it.fileId, values: it.values, createdAt: it.createdAt, updatedAt: it.updatedAt }) : null; }
+function itemRec(it) { return it ? cloneData({ fileId: it.fileId, values: it.values, ...hidePart(it.hide), createdAt: it.createdAt, updatedAt: it.updatedAt }) : null; }
 function fileRec(f) { return f ? cloneData({ name: f.name, title: f.title, org: f.org, stamps: f.stamps, orient: f.orient, color: f.color, createdAt: f.createdAt, updatedAt: f.updatedAt }) : null; }
 // 書き込む内容を、記録する形にそろえる（null は「ない」）
 function recOf(k, id, data) {
@@ -6556,6 +6630,7 @@ function editLabel(orig, data, C) {
     if (f.kind === 'formula') continue;
     const x = orig.values[f.id] ?? '', y = data.values[f.id] ?? '';
     if (x !== y) parts.push(`${f.label} ${shortValue(x, f)} → ${shortValue(y, f)}`);
+    if (noteHidden(orig, f) !== noteHidden(data, f)) parts.push(`${f.label}を出力に${noteHidden(data, f) ? '表示しない' : '表示する'}`);
   }
   const shown = parts.slice(0, 3).join('、') + (parts.length > 3 ? ` ほか${parts.length - 3}件` : '');
   return `修正：${itemNameOf(data.values, C)}${shown ? `（${shown}）` : ''}`;
@@ -7100,7 +7175,7 @@ bulk.dup.addEventListener('click', async () => {
   const items = selectedItems();
   if (!items.length || bulk.busy) return;
   const now = Date.now(), ids = realIds();
-  const list = items.map((it, i) => ({ k: 'item', id: newId(), to: { fileId: fileIdOf(it, ids), values: cloneData(it.values), createdAt: now + i, updatedAt: now } }));
+  const list = items.map((it, i) => ({ k: 'item', id: newId(), to: { fileId: fileIdOf(it, ids), values: cloneData(it.values), ...hidePart(it.hide), createdAt: now + i, updatedAt: now } }));
   try {
     const g = await runBulk(`まとめて複製：${items.length}件（${nameList(items)}）`, list);
     reveal = { id: list[0].id, until: Date.now() + 5000 };
@@ -7234,8 +7309,9 @@ const idraft = { timer: 0, base: '', bar: $('#if-draft'), text: $('#if-draft-tex
 function formSnapshot() {
   const values = {};
   el.itemFields.querySelectorAll('input[id^="if-"]').forEach((x) => { values[x.id.slice(3)] = x.value; });
-  return { values, fileId: el.itemFile.value };
+  return { values, fileId: el.itemFile.value, hide: formHide() };
 }
+const draftHide = (d) => hidePart(d.hide).hide || [];   // 以前の版の下書きには hide がない
 function readDraft() {
   try {
     const o = JSON.parse(localStorage.getItem(LS_DRAFT) || 'null');
@@ -7254,7 +7330,7 @@ function saveDraftNow(closing) {
     return false;
   }
   const tf = titleFieldOf(calc());
-  const o = { at: Date.now(), id: itemCtx.id || null, dupOf: itemCtx.dupOf || null, fileId: snap.fileId, values: snap.values, name: tf ? String(snap.values[tf.id] || '').slice(0, 40) : '' };
+  const o = { at: Date.now(), id: itemCtx.id || null, dupOf: itemCtx.dupOf || null, fileId: snap.fileId, values: snap.values, ...hidePart(snap.hide), name: tf ? String(snap.values[tf.id] || '').slice(0, 40) : '' };
   try { localStorage.setItem(LS_DRAFT, JSON.stringify(o)); } catch (e) {}
   return true;
 }
@@ -7264,7 +7340,7 @@ function fmtDraftTime(t) { const d = new Date(t); return `${d.getMonth() + 1}月
 function offerDraftInDialog() {
   idraft.base = stableJson(formSnapshot());
   const d = readDraft();
-  idraft.pending = draftFor(d, itemCtx) && stableJson({ values: d.values, fileId: d.fileId }) !== idraft.base ? d : null;
+  idraft.pending = draftFor(d, itemCtx) && stableJson({ values: d.values, fileId: d.fileId, hide: draftHide(d) }) !== idraft.base ? d : null;
   idraft.bar.hidden = !idraft.pending;
   if (idraft.pending) idraft.text.textContent = `入力途中の内容があります（${fmtDraftTime(d.at)}${d.name ? `・${d.name}` : ''}）。続きから入力しますか？`;
 }
@@ -7274,6 +7350,7 @@ function restoreDraft(d) {
     const inp = document.getElementById('if-' + k);
     if (inp && inp.tagName === 'INPUT' && typeof v === 'string') inp.value = v.slice(0, 200);
   }
+  setFormHide(draftHide(d));
   if (d.fileId && [...el.itemFile.options].some((o) => o.value === d.fileId)) el.itemFile.value = d.fileId;
   if (d.dupOf && !itemCtx.id) { itemCtx.dupOf = d.dupOf; el.itemTitle.textContent = '備品の追加（複製）'; }
   idraft.pending = null;
