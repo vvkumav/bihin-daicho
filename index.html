@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="87528c7046e0"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="6b4285c16e37"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,8 +159,7 @@ input:disabled,select:disabled{opacity:.55}
 
 /* Ledger */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.toolbar .grow{flex:1 1 0}
-.search{position:relative;flex:10 1 150px;max-width:240px;display:flex}
+.search{position:relative;flex:1 1 150px;max-width:300px;display:flex}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
 .search input{padding-left:38px;border-radius:999px}
 /* Suggestions under the search box */
@@ -178,7 +177,7 @@ input:disabled,select:disabled{opacity:.55}
 .sg-none,.sg-more{padding:8px 10px;font-size:14px;color:var(--ink-2)}
 .sg-more{border-top:1px solid var(--line);margin-top:4px}
 @media (max-width:560px){.suggest{width:calc(100vw - 80px)}}
-.toolbar select{width:auto;max-width:100%;border-radius:999px;padding-inline:14px}
+.sort-box select{width:auto;max-width:100%;border-radius:999px;padding-inline:14px}
 /* 並び順：選ぶ欄と「種類ごと」をひと続きの枠にする */
 .sort-box{display:inline-flex;align-items:stretch;max-width:100%;border-radius:999px}
 .sort-box select{border-top-right-radius:0;border-bottom-right-radius:0;min-width:0}
@@ -190,8 +189,10 @@ input:disabled,select:disabled{opacity:.55}
 .filter-btn.is-on{background:var(--fc-soft);border-color:var(--fc-btn);color:var(--fc-ink)}
 .fb-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--fc-btn);color:var(--on-color);font-size:12px;line-height:1}
 .fb-count[hidden]{display:none}
+.fb-sort{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--fc-btn);color:var(--on-color);font-size:12px}
+.fb-sort[hidden]{display:none}
 /* 絞り込み */
-.filter-panel{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:14px 16px;border:1px solid var(--fc);border-radius:var(--r-lg);background:var(--surface);box-shadow:0 4px 14px rgba(20,40,70,.08)}
+.filter-panel{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:1px solid var(--fc);border-radius:var(--r-lg);background:var(--surface);box-shadow:0 4px 14px rgba(20,40,70,.08)}
 .filter-panel[hidden]{display:none}
 .fp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .fp-head h3{margin:0;font-family:var(--round);font-size:16px;color:var(--fc-ink)}
@@ -420,19 +421,13 @@ dialog.modal::backdrop{background:var(--scrim)}
 }
 @media (max-width:560px){
   .field-grid{grid-template-columns:minmax(0,1fr)}
-  .head-actions{width:100%}
-  .head-actions .btn{flex:1 1 auto}
   .toolbar #add-btn{flex:1 1 100%}
-  .toolbar .grow{display:none}
   .search{flex:1 1 140px;max-width:none}
   .sort-box{flex:1 1 auto}
   .sort-box select{flex:1 1 auto}
   .fp-row{grid-template-columns:minmax(0,1fr)}
   .fp-label{padding-top:0}
   .modal-head,.modal-body,.modal-foot{padding-inline:16px}
-  .topbar-right{width:100%;gap:8px 6px}
-  .topbar-right .save-state{flex:1 1 100%}
-  .topbar-right .btn{flex:1 1 auto;padding:0 8px;gap:5px;font-size:14px}
   .totals div{padding:0 12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -448,6 +443,21 @@ body{background-color:var(--fc-btn);background-image:url("data:image/svg+xml,%3C
 .save-state[data-state="readonly"]{color:#ffffff;font-weight:700;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:999px}
 .topbar .btn{background:#ffffff;border-color:transparent;color:#1f2a33;box-shadow:0 1px 3px rgba(0,0,0,.28)}
 .topbar .btn:hover:not(:disabled){background:#f1f3f4}
+/* メニュー：使う回数の少ない機能は、ボタンを並べずにここへまとめる */
+.menu-btn[aria-expanded="true"],.more-btn[aria-expanded="true"]{background:var(--fc-soft)!important;border-color:var(--fc)!important;color:var(--fc-ink)!important}
+.menu-pop{position:fixed;z-index:30;width:min(310px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;padding:6px;border-radius:14px;border:1px solid var(--line-strong);background:#ffffff;color:var(--ink);box-shadow:0 14px 38px rgba(0,0,0,.34)}
+.menu-pop[hidden]{display:none}
+.menu-pop hr{height:1px;margin:5px 10px;border:0;background:var(--line)}
+.menu-item{appearance:none;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.menu-item[hidden]{display:none}
+.menu-item:hover:not(:disabled){background:var(--fc-soft)}
+.menu-item:focus-visible{outline:3px solid var(--fc);outline-offset:-3px}
+.menu-item:disabled{opacity:.45;cursor:not-allowed}
+.menu-item > svg{flex:none;color:var(--fc-btn)}
+.mi-text{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.mi-text b{font-family:var(--round);font-size:16px}
+.mi-text small{font-size:13px;color:var(--ink-2)}
+.side-toggle{display:none}
 .body{grid-template-columns:clamp(224px,15vw,280px) minmax(0,1fr);padding:4px 0 28px}
 .side{align-self:start;margin:10px 0 0 16px;padding:14px 8px 16px;background:rgba(0,0,0,.17);border-radius:14px;box-shadow:inset 0 2px 7px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.14)}
 .side-title{color:rgba(255,255,255,.94);margin:0 6px 10px}
@@ -468,6 +478,15 @@ body{background-color:var(--fc-btn);background-image:url("data:image/svg+xml,%3C
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='58'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f6f8'/%3E%3Cstop offset='.45' stop-color='%23b4bbc2'/%3E%3Cstop offset='1' stop-color='%23697179'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='25' cy='29' rx='21' ry='9' fill='none' stroke='%23000' stroke-opacity='.18' stroke-width='4.6' transform='translate(0 1.5)'/%3E%3Cellipse cx='25' cy='29' rx='21' ry='9' fill='none' stroke='url(%23m)' stroke-width='3.4'/%3E%3C/svg%3E") left top/56px 58px repeat-y}
 dialog.modal::backdrop{background:rgba(10,14,18,.5)}
 @media (max-width:860px){
+  .topbar{flex-wrap:nowrap;padding-block:10px 6px}
+  .topbar-right{flex-wrap:nowrap;min-width:0;gap:10px}
+  .save-state{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+  .menu-btn,.brand{flex:none}
+  .app-name{white-space:nowrap}
+  .file-head{flex-wrap:wrap;gap:10px}
+  .file-heading{flex:1 1 0}
+  .head-actions{order:1;flex-wrap:nowrap}
+  .toolbar{order:2;flex:1 1 100%}
   .body{grid-template-columns:minmax(0,1fr);padding-top:0;align-content:start}
   .side{margin:4px 12px 8px;padding:8px;border-bottom:0;background:rgba(0,0,0,.17);border-radius:12px}
   .file-btn:hover{transform:none}
@@ -520,6 +539,19 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
   .nf-long{display:none}
   .nf-short{display:inline}
   #new-file-btn,.file-all-btn{padding-inline:10px;gap:4px}
+  .topbar{padding-inline:12px;gap:8px}
+  .topbar-right{gap:8px}
+  .save-state{font-size:12px}
+  .spine-label{padding:5px 10px 5px 8px;gap:7px}
+  .spine-label .app-name{font-size:18px}
+  .topbar .menu-btn{padding:0 11px;gap:6px}
+  .file-name{font-size:21px}
+  .big-folder{width:26px;height:26px}
+  .head-actions{gap:6px}
+  .head-actions .btn{padding:0 12px;gap:5px}
+  .more-btn > span,.fb-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fb-sort{max-width:5.5em}
+  .toolbar #filter-btn{padding:0 13px}
   .side .fl-name{max-width:8.5em}
   .files-grid{grid-template-columns:minmax(0,1fr)}
 }
@@ -643,11 +675,32 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
 .bk-bar[hidden]{display:none}
 .bk-bar p{margin:0;flex:1 1 300px;font-weight:700}
 .bk-bar-btns{display:flex;gap:6px;margin-left:auto}
-.bk-body{display:flex;flex-direction:column;gap:20px}
+.bk-home,.bk-apply{display:flex;flex-direction:column;gap:18px}
+.bk-home[hidden],.bk-apply[hidden]{display:none}
 .bk-sec{display:flex;flex-direction:column;gap:10px}
-.bk-sec + .bk-sec{padding-top:18px;border-top:1px dashed var(--line-strong)}
+.bk-sec + .bk-sec{padding-top:16px;border-top:1px dashed var(--line-strong)}
 .bk-desc{margin:0;font-size:14px;color:var(--ink-2)}
-.bk-last{margin:0;font-weight:700}
+.bk-desc b{color:var(--ink)}
+.bk-last{margin:0;font-size:14px;font-weight:700;text-align:center;color:var(--ink-2)}
+.bk-big{min-height:56px;font-size:18px;gap:10px}
+.bk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bk-list:empty,.bk-more[hidden]{display:none}
+.bk-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 10px 10px 14px;border:1px solid var(--line-strong);border-radius:12px;background:#ffffff}
+.bk-item.is-new{border-color:var(--fc);background:var(--fc-soft)}
+.bk-info{flex:1 1 190px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;line-height:1.5}
+.bk-when{font-family:var(--round);font-size:16px;font-weight:700}
+.bk-tag{padding:0 8px;border-radius:999px;background:var(--sunken);color:var(--ink-2);font-size:12px;font-weight:700;white-space:nowrap}
+.bk-tag.is-now{background:var(--fc-soft);color:var(--fc-ink)}
+.bk-item.is-new .bk-tag.is-now{background:#ffffff}
+.bk-cnt{flex:1 1 100%;font-size:13px;color:var(--ink-2)}
+.bk-acts{display:flex;gap:6px}
+.bk-acts .btn{min-height:40px;padding:0 12px}
+.bk-more{align-self:center}
+.bk-what{margin:0;font-family:var(--round);font-size:18px;font-weight:700}
+.bk-names{margin:-8px 0 0;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+#bk-dialog .modal-foot .bk-msg{flex:1 1 220px}
+#bk-dialog .modal-foot .spacer{flex:0 1 auto;margin-left:auto}
+@media (max-width:560px){.bk-acts{width:100%}.bk-acts .btn{flex:1 1 auto;padding:0 6px}#bk-dialog .modal-foot .bk-msg{flex-basis:100%}}
 .bk-msg{margin:0;font-size:14px;font-weight:700;color:var(--fc-ink)}
 /* まとめて操作：選んだ行に色、選択の操作は一覧の上の帯（スマートフォン・タブレットでは画面の下に浮かせる） */
 #sel-btn[aria-pressed="true"]{background:var(--fc-soft);border-color:var(--fc);color:var(--fc-ink)}
@@ -766,12 +819,75 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
 .title-btn:hover .clamp{text-decoration:underline;text-underline-offset:3px}
 .title-btn:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
 .to-top:focus-visible{outline:3px solid #ffffff;outline-offset:-5px}
+/* PC：画面の主役は一覧。背ラベル・メニュー・ファイル・お知らせは左の細い欄にまとめ、右は上から下まで台紙にする。
+   左の欄は「たたむ」でさらに細くできる（端末ごとに記憶） */
+@media (min-width:861px){
+  .app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;--side-w:clamp(196px,14.4vw,244px)}
+  .app.slim{--side-w:76px}
+  .body{display:contents}
+  .topbar{grid-area:1/1;flex-direction:column;align-items:stretch;gap:8px;padding:10px 0 8px 12px}
+  .spine-label{padding:5px 12px 5px 10px}
+  .topbar-right{flex-wrap:wrap;gap:5px}
+  .menu-btn{flex:1 1 auto;min-height:38px}
+  .save-state{order:2;flex:1 1 100%;font-size:12.5px;line-height:1.4;text-align:center}
+  .side{grid-area:2/1;position:relative;margin:0 0 8px 12px;padding:10px 8px 12px}
+  .side-title{margin:0 0 8px 4px;line-height:28px}
+  .side-toggle{appearance:none;position:absolute;top:10px;right:8px;display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:0 8px 0 6px;border:0;border-radius:8px;background:rgba(255,255,255,.16);color:#ffffff;font-family:var(--round);font-size:13px;font-weight:700;cursor:pointer}
+  .side-toggle:hover{background:rgba(255,255,255,.3)}
+  .side-toggle:focus-visible{outline:3px solid #ffffff;outline-offset:1px}
+  .bars{grid-area:3/1;margin:0 0 10px 12px;display:flex;flex-direction:column;gap:8px}
+  .bk-bar{margin:0;padding:10px 12px;gap:8px;font-size:13px;line-height:1.5}
+  .bk-bar p{flex:1 1 100%}
+  .bk-bar-btns{margin:0;width:100%;flex-wrap:wrap}
+  .bk-bar .btn{min-height:34px;padding:0 10px;font-size:14px}
+  .bk-bar .btn-primary{flex:1 1 auto}
+  .main{grid-area:1/2/-1/3;padding:8px 12px 2px 26px;max-width:2200px}
+  /* 金具と穴は細めにして、台紙の幅を一覧に回す */
+  .stage::before{left:-22px;width:9px}
+  .stage::after{left:-19px;width:46px;background-size:46px 58px}
+  .sheet{padding:10px 14px 6px 36px}
+  .sheet::before{left:8px}
+  .sheet::after{left:27px}
+  .file-head{flex-wrap:nowrap;gap:8px 10px}   /* 1段に収める。足りないときは検索欄、次にファイル名（2行まで）を縮める */
+  .file-heading{flex:0 1 auto;gap:8px;max-width:38%}
+  .search{min-width:150px}
+  .file-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:20px;line-height:1.25}
+  .big-folder{width:26px;height:26px}
+  .toolbar{flex:1 1 0;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+  .toolbar .btn,.head-actions{flex:none}
+  .toolbar .btn,.head-actions .btn{min-height:38px;padding:0 14px}
+  .toolbar #filter-btn{padding:0 13px}
+  .toolbar input[type="search"]{min-height:38px;padding-top:5px;padding-bottom:5px}
+  /* 左の欄をたたんだとき */
+  .slim .topbar{padding-left:8px}
+  .slim .spine-label{justify-content:center;padding:6px 0}
+  .slim .app-name,.slim .save-state:not([data-state="readonly"]),.slim .side-title,.slim .side-count,.slim .file-find,.slim .file-list,.slim .file-none,.slim #new-file-btn{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);visibility:hidden}
+  .slim .menu-btn{flex-direction:column;gap:2px;min-height:54px;padding:6px 0;font-size:12.5px}
+  .slim .side{display:flex;margin-left:8px;padding:8px 5px;gap:8px}
+  .slim .side-toggle{position:static;flex-direction:column;justify-content:center;gap:2px;min-height:50px;padding:5px 0;font-size:12.5px}
+  .slim .side-toggle svg{transform:scaleX(-1)}
+  .slim .file-all-btn{display:flex;flex-direction:column;gap:2px;width:100%;min-height:60px;padding:6px 0;background:#ffffff;border-color:transparent;color:#1f2a33;font-size:12.5px}
+  .slim .file-all-btn .fa-count{margin:0}
+  .slim .bars{position:fixed;left:84px;bottom:14px;z-index:6;width:280px;margin:0}
+  .slim .bk-bar{box-shadow:0 8px 26px rgba(0,0,0,.4)}
+}
+/* 幅の狭いPC画面・横向きのタブレット：道具は2段目へ */
+@media (min-width:861px) and (max-width:1240px){
+  .file-head{flex-wrap:wrap}
+  .file-heading{flex:1 1 auto;max-width:60%}
+  .head-actions{order:1;margin-left:auto}
+  .toolbar{order:2;flex:1 1 100%;justify-content:flex-start}
+  .search{max-width:none}
+}
+/* 並び順の名前も出ているときは、長い言葉を省いて1段に収める */
+@media (min-width:1241px) and (max-width:1439px){
+  .filter-btn:has(.fb-sort:not([hidden])) .fb-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 @media (min-width:861px) and (min-height:600px){
   .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
-  .body{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);padding-bottom:14px}
-  .side{max-height:calc(100% - 10px);overflow:hidden;min-height:0}
+  .side{max-height:calc(100% - 8px);overflow:hidden;min-height:0}
   .side .file-list{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:3px 12px 8px 1px}
-  .main{display:flex;flex-direction:column;min-height:0;padding-bottom:10px}
+  .main{display:flex;flex-direction:column;min-height:0}
   .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .sheet:not(.ghost){flex:1 1 auto;min-height:0}
   .sheet{gap:14px}
@@ -807,10 +923,19 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   .table-wrap.is-wide.title-first tfoot .ft-label{position:sticky;left:0;z-index:4;box-shadow:inset -1px 0 0 var(--line)}
   .table-wrap.is-wide.title-first .grp-sum .ft-label{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 var(--line)}
   .table-wrap.more-right .c-act{box-shadow:inset 1px 0 0 var(--line),-12px 0 12px -8px rgba(20,30,40,.22)}
-  .wide-hint{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--fc-ink);white-space:nowrap}
+  /* 右に続きがあることは、見出しの行の右端（操作の列の上）で知らせる */
+  .table-wrap.more-right thead th.c-act::after{content:"右に続き →";font-size:12px}
+  .th-unit{display:inline;margin-left:4px}
 }
-.wide-hint[hidden]{display:none}
-@media (min-width:861px){.main{max-width:1680px}}
+/* 幅の狭いPC画面：左右の余白を詰めて、文字の折り返しを減らす（折り返すと1行が高くなり、見える件数が減る） */
+@media (min-width:861px) and (max-width:1340px){
+  .ledger td,.ledger th{padding-left:7px;padding-right:7px}
+  .ledger td.c-text{font-size:15px}
+  .ledger .qty input.qty-in{width:2.9em}
+  .ledger .c-no{width:40px;min-width:40px}
+  .table-wrap.is-wide.title-first .c-title,.table-wrap.is-wide.title-first .th-title{left:40px}
+}
+@media (min-width:861px) and (max-width:1270px){.ledger td{font-size:15px}}
 /* PC：項目が多い（7つ以上）ときは、備品の追加・編集の画面を横に広げ、項目を3〜4列に並べて一度に見えるようにする */
 @media (min-width:861px){
   dialog.modal.item-wide{width:min(1120px,calc(100vw - 48px))}
@@ -831,18 +956,7 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
 /* PC（画面の高さに合わせる表示）：一覧の上下の部品を薄くして、一覧に高さを回す。
    上部の合計の帯は、一覧の下端に常に見えている合計行（件数つき）と同じ内容なので出さない */
 @media (min-width:861px) and (min-height:600px){
-  .topbar{padding-top:10px;padding-bottom:6px}
-  .bk-bar{margin-bottom:6px;padding:4px 6px 4px 16px}
-  .bk-bar .btn{min-height:34px}
-  .body{padding-bottom:6px}
-  .main{padding-top:6px;padding-bottom:2px}
-  .sheet{gap:10px;padding-top:14px;padding-bottom:6px}
-  .ledger{gap:8px}
-  .file-name{font-size:22px}
-  .big-folder{width:28px;height:28px}
-  .head-actions .btn{min-height:36px}
-  .toolbar .btn{min-height:38px}
-  .toolbar input[type="search"],.toolbar select{min-height:38px;padding-top:5px;padding-bottom:5px}
+  .sheet,.ledger{gap:8px}
   .sheet.has-foot .totals{display:none}
   /* 固定した品名の列：見出しの下線・合計行の二重線も、固定した枠に描く */
   .table-wrap.is-wide.title-first thead .th-title{box-shadow:inset -1px 0 0 var(--line),inset 0 -2px 0 var(--fc)}
@@ -850,9 +964,9 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   .pager{padding-top:6px}
   .pager-btn{min-height:30px}
   /* ページ送りはファイル名の行へ（矢印と位置だけ。ファイル名はポインターを合わせると出る）。下は一覧に使う */
-  .pager.in-head{margin-left:auto;padding:0;border:0;gap:2px}
+  .pager.in-head{flex:none;padding:0;border:0;gap:0}
   .pager.in-head .pager-name{display:none}
-  .pager.in-head .pager-btn{min-height:36px;max-width:none;padding:0 8px}
+  .pager.in-head .pager-btn{min-height:36px;max-width:none;padding:0 6px}
   .pager.in-head .pager-pos{padding:0 2px}
 }
 @media (max-width:680px){
@@ -996,32 +1110,13 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="topbar-right">
       <span class="save-state" id="save-state" data-state="loading">読み込み中</span>
-      <button type="button" class="btn" id="manual-btn" data-manual="">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6M9 11h6"/></svg>
-        説明書
-      </button>
-      <button type="button" class="btn" id="schema-btn" disabled>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
-        項目と計算式
-      </button>
-      <button type="button" class="btn" id="share-btn" disabled>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-        データ共有
-      </button>
-      <button type="button" class="btn" id="bk-btn" disabled>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>
-        バックアップ
-      </button>
-      <button type="button" class="btn" id="hist-btn" disabled>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3 3.8v4.7h4.7"/><path d="M12 7.5V12l3 2"/></svg>
-        変更履歴
-      </button>
-      <button type="button" class="btn" id="inst-btn" hidden>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h2"/><path d="M19.5 6v6M16.5 9h6"/></svg>
-        <span id="inst-label">ホーム画面に追加</span>
+      <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="app-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>メニュー</span>
       </button>
     </div>
   </header>
+  <div class="bars" id="bars">
   <div class="bk-bar" id="bk-bar" role="status" hidden>
     <p id="bk-bar-text"></p>
     <div class="bk-bar-btns">
@@ -1036,10 +1131,15 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
       <button type="button" class="btn btn-text" id="mv-close">閉じる</button>
     </div>
   </div>
+  </div>
 
   <div class="body">
     <nav class="side" aria-labelledby="side-title">
       <h2 class="side-title" id="side-title">ファイル<span class="side-count" id="side-count"></span></h2>
+      <button type="button" class="side-toggle" id="side-toggle" aria-expanded="true" aria-controls="file-list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 6-6 6 6 6M19 6l-6 6 6 6"/></svg>
+        <span id="side-toggle-text">たたむ</span>
+      </button>
       <div class="file-find" id="file-find" hidden>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr" for="file-q">ファイルを探す</label>
@@ -1049,7 +1149,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
       <p class="file-none" id="file-none" role="status" hidden>該当するファイルがありません</p>
       <button type="button" class="btn file-all-btn" id="file-all-btn" aria-haspopup="dialog" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
-        一覧<span class="fa-count" id="file-all-count"></span>
+        <span id="file-all-word">一覧</span><span class="fa-count" id="file-all-count"></span>
       </button>
       <button type="button" class="btn" id="new-file-btn" disabled aria-label="新しいファイル">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -1065,14 +1165,30 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <svg class="big-folder" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6a2 2 0 0 1 1.4.6L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="currentColor"/><path d="M3 9.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="#ffffff" fill-opacity=".22"/></svg>
           <h2 class="file-name" id="file-title">読み込み中</h2>
         </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="add-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          備品を追加
+        </button>
+        <div class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr" for="search">検索</label>
+          <input type="search" id="search" placeholder="品名・備考で検索" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" autocomplete="off" spellcheck="false">
+          <ul class="suggest" id="suggest" role="listbox" aria-label="検索の候補" hidden></ul>
+        </div>
+        <button type="button" class="btn filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filter-panel" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <span class="fb-label"><span class="fb-long">並べ替え・</span>絞り込み</span><span class="fb-sort" id="filter-sort" hidden></span><span class="fb-count" id="filter-count" hidden></span>
+        </button>
+      </div>
         <div class="head-actions">
-          <button type="button" class="btn" id="file-settings-btn" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>
-            ファイル設定
-          </button>
           <button type="button" class="btn btn-primary" id="pdf-btn" disabled>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
             <span id="pdf-label">出力</span>
+          </button>
+          <button type="button" class="btn more-btn" id="more-btn" aria-expanded="false" aria-controls="file-menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>
+            <span>その他</span>
           </button>
         </div>
       </div>
@@ -1082,39 +1198,24 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
 
       <section class="ledger" aria-labelledby="ledger-title">
         <h3 class="sr" id="ledger-title">備品一覧</h3>
-        <div class="toolbar">
-          <button type="button" class="btn btn-primary" id="add-btn" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            備品を追加
-          </button>
-          <button type="button" class="btn" id="sel-btn" aria-pressed="false" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
-            まとめて操作
-          </button>
-          <span class="grow"><span class="wide-hint" id="wide-hint" role="status" hidden title="一覧を横にスクロールすると、ほかの項目も見られます">右にも項目 →</span></span>
-          <div class="search">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <label class="sr" for="search">検索</label>
-            <input type="search" id="search" placeholder="品名・備考で検索" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" autocomplete="off" spellcheck="false">
-            <ul class="suggest" id="suggest" role="listbox" aria-label="検索の候補" hidden></ul>
-          </div>
-          <div class="sort-box" role="group" aria-label="並び順">
-            <label class="sr" for="sort">並び順</label>
-            <select id="sort"></select>
-            <button type="button" class="sort-group" id="group-btn" aria-pressed="false" title="同じ種類の備品をまとめて並べます">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M3 9h8M3 15h8M3 19h8"/><path d="M15 5h6v4h-6zM15 15h6v4h-6z"/></svg>
-              種類ごと
-            </button>
-          </div>
-          <button type="button" class="btn filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filter-panel" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/></svg>
-            絞り込み<span class="fb-count" id="filter-count" hidden></span>
-          </button>
-        </div>
+        <span class="sr" id="wide-hint" role="status" hidden>一覧を横にスクロールすると、ほかの項目も見られます</span>
         <section class="filter-panel" id="filter-panel" aria-labelledby="fp-title" hidden>
           <div class="fp-head">
-            <h3 id="fp-title">絞り込み</h3>
+            <h3 id="fp-title">並べ替え・絞り込み</h3>
             <span class="fp-result" id="fp-result" role="status"></span>
+          </div>
+          <div class="fp-row">
+            <span class="fp-label">並び順</span>
+            <div class="fp-body">
+              <div class="sort-box" role="group" aria-label="並び順">
+                <label class="sr" for="sort">並び順</label>
+                <select id="sort"></select>
+                <button type="button" class="sort-group" id="group-btn" aria-pressed="false" title="同じ種類の備品をまとめて並べます">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M3 9h8M3 15h8M3 19h8"/><path d="M15 5h6v4h-6zM15 15h6v4h-6z"/></svg>
+                  種類ごと
+                </button>
+              </div>
+            </div>
           </div>
           <div class="fp-row">
             <span class="fp-label" id="fp-kind-label">種類</span>
@@ -1128,7 +1229,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <div class="fp-body fp-fields" id="fp-fields"></div>
           </div>
           <div class="fp-foot">
-            <button type="button" class="btn btn-text" id="fp-clear">条件をすべて解除</button>
+            <button type="button" class="btn btn-text" id="fp-clear">絞り込みをすべて解除</button>
             <span class="spacer"></span>
             <button type="button" class="btn" id="fp-close">閉じる</button>
           </div>
@@ -1359,6 +1460,21 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
   </form>
 </dialog>
 
+<div class="menu-pop" id="app-menu" role="group" aria-label="メニュー" hidden>
+    <button type="button" class="menu-item" id="bk-btn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg><span class="mi-text"><b>バックアップ</b><small>作成・送る・前の内容に戻す</small></span></button>
+    <button type="button" class="menu-item" id="share-btn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="mi-text"><b>データ共有</b><small>QRコードやリンクで別の端末へ</small></span></button>
+    <button type="button" class="menu-item" id="hist-btn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3 3.8v4.7h4.7"/><path d="M12 7.5V12l3 2"/></svg><span class="mi-text"><b>変更履歴</b><small>いつ何を変えたかを見る・取り消す</small></span></button>
+    <hr>
+    <button type="button" class="menu-item" id="schema-btn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="mi-text"><b>項目と計算式</b><small>一覧の列と、自動計算の設定</small></span></button>
+    <hr>
+    <button type="button" class="menu-item" id="manual-btn" data-manual=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6M9 11h6"/></svg><span class="mi-text"><b>説明書</b><small>使い方を見る</small></span></button>
+    <button type="button" class="menu-item" id="inst-btn" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h2"/><path d="M19.5 6v6M16.5 9h6"/></svg><span class="mi-text"><b><span id="inst-label">ホーム画面に追加</span></b><small>アイコンからすぐに開けるようにする</small></span></button>
+</div>
+<div class="menu-pop" id="file-menu" role="group" aria-label="その他" hidden>
+    <button type="button" class="menu-item" id="sel-btn" aria-pressed="false" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span class="mi-text"><b>まとめて操作</b><small>選んだ備品を移動・変更・複製・削除</small></span></button>
+    <button type="button" class="menu-item" id="file-settings-btn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="mi-text"><b>ファイル設定</b><small>ファイルの名前・色・帳票の設定</small></span></button>
+</div>
+
 <dialog class="modal" id="share-dialog" aria-labelledby="share-title">
   <div class="modal-form">
     <div class="sh-drop" aria-hidden="true"><p>ここに画像を離すと、QRコードを読み取ります</p></div>
@@ -1480,7 +1596,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
   </div>
 </dialog>
-<div class="drop-hint" aria-hidden="true"><p>画像を離すと、データ共有のQRコードを読み取ります</p></div>
+<div class="drop-hint" aria-hidden="true"><p>QRコードの画像か、バックアップのファイルを離してください</p></div>
 
 <dialog class="modal manual" id="manual-dialog" aria-labelledby="manual-title">
   <div class="modal-form">
@@ -1490,7 +1606,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第3.3版　2026年12月13日</p>
+        <p class="m-meta">第3.4版　2026年12月13日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1548,95 +1664,77 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <svg class="diagram" viewBox="0 0 720 430" role="img" aria-labelledby="dg-title">
             <title id="dg-title">画面構成図（番号は下表に対応）</title>
             <rect class="dg-cover" x="0" y="0" width="720" height="430" rx="12"/>
-            <rect class="dg-white" x="16" y="14" width="124" height="32" rx="6"/>
-            <rect x="26" y="22" width="5" height="16" rx="1.5" fill="#3b7bd4"/><rect x="32.5" y="20" width="5" height="18" rx="1.5" fill="#34a271"/><rect x="39" y="23" width="5" height="15" rx="1.5" fill="#ec8a32"/>
-            <text class="dg-t" x="52" y="36">備品台帳</text>
-            <text class="dg-tw s" x="304" y="35" text-anchor="end">自動保存（共有）</text>
-            <rect class="dg-white" x="312" y="16" width="54" height="28" rx="6"/><text class="dg-t s" x="339" y="35" text-anchor="middle">説明書</text>
-            <rect class="dg-white" x="372" y="16" width="88" height="28" rx="6"/><text class="dg-t s" x="416" y="35" text-anchor="middle">項目と計算式</text>
-            <rect class="dg-white" x="466" y="16" width="76" height="28" rx="6"/><text class="dg-t s" x="504" y="35" text-anchor="middle">データ共有</text>
-            <rect class="dg-white" x="548" y="16" width="88" height="28" rx="6"/><text class="dg-t s" x="592" y="35" text-anchor="middle">バックアップ</text>
-            <rect class="dg-white" x="642" y="16" width="64" height="28" rx="6"/><text class="dg-t s" x="674" y="35" text-anchor="middle">変更履歴</text>
-            <rect class="dg-pocket" x="16" y="64" width="150" height="214" rx="10"/>
-            <text class="dg-tw s" x="28" y="86">ファイル</text>
-            <g class="fc-blue"><rect class="dg-white" x="27" y="96" width="128" height="30" rx="5"/><rect class="dg-fc" x="35" y="105" width="14" height="11" rx="2"/><text class="dg-t s" x="56" y="116">本社 総務部</text></g>
-            <g class="fc-purple"><rect class="dg-white" x="33" y="134" width="128" height="30" rx="5"/><rect class="dg-fc" x="33" y="134" width="4" height="30"/><rect class="dg-fc" x="43" y="143" width="14" height="11" rx="2"/><text class="dg-t s" x="64" y="154">3F会議室</text></g>
-            <g class="fc-orange"><rect class="dg-white" x="27" y="172" width="128" height="30" rx="5"/><rect class="dg-fc" x="35" y="181" width="14" height="11" rx="2"/><text class="dg-t s" x="56" y="192">2026年度 購入分</text></g>
-            <rect class="dg-dash" x="27" y="218" width="128" height="28" rx="5"/><text class="dg-tw s" x="91" y="237" text-anchor="middle">＋ 新しいファイル</text>
-            <rect class="dg-plate" x="176" y="66" width="7" height="346" rx="3"/>
-            <rect class="dg-paper" x="192" y="62" width="512" height="352" rx="6"/>
-            <g class="dg-holes"><circle cx="205" cy="92" r="4.5"/><circle cx="205" cy="148" r="4.5"/><circle cx="205" cy="204" r="4.5"/><circle cx="205" cy="260" r="4.5"/><circle cx="205" cy="316" r="4.5"/><circle cx="205" cy="372" r="4.5"/></g>
-            <g class="dg-rings"><ellipse cx="192" cy="92" rx="15" ry="6"/><ellipse cx="192" cy="148" rx="15" ry="6"/><ellipse cx="192" cy="204" rx="15" ry="6"/><ellipse cx="192" cy="260" rx="15" ry="6"/><ellipse cx="192" cy="316" rx="15" ry="6"/><ellipse cx="192" cy="372" rx="15" ry="6"/></g>
-            <line class="dg-margin" x1="217" y1="62" x2="217" y2="414"/><line class="dg-margin" x1="220" y1="62" x2="220" y2="414"/>
-            <rect class="dg-fc" x="234" y="79" width="20" height="15" rx="3"/>
-            <text class="dg-t l" x="262" y="93">3F会議室</text>
-            <rect class="dg-out" x="546" y="74" width="72" height="24" rx="5"/><text class="dg-t xs" x="582" y="90" text-anchor="middle">ファイル設定</text>
-            <rect class="dg-btn" x="624" y="74" width="68" height="24" rx="5"/><text class="dg-tw xs" x="658" y="90" text-anchor="middle">出力</text>
-            <rect class="dg-soft" x="232" y="108" width="460" height="28" rx="6"/>
-            <text class="dg-ink s" x="244" y="127">件数 4件　 数量 19　 合計金額 524,200円　 税込金額 576,620円</text>
-            <rect class="dg-btn" x="232" y="148" width="86" height="24" rx="5"/><text class="dg-tw xs" x="275" y="164" text-anchor="middle">＋ 備品を追加</text>
-            <rect class="dg-out" x="514" y="148" width="100" height="24" rx="12"/><text class="dg-sub xs" x="530" y="164">品名・備考で検索</text>
-            <rect class="dg-out" x="620" y="148" width="72" height="24" rx="12"/><text class="dg-t xs" x="634" y="164">登録順 ▾</text>
-            <rect class="dg-tbl" x="232" y="182" width="460" height="172" rx="6"/>
-            <rect class="dg-soft" x="233" y="183" width="458" height="24"/>
-            <line class="dg-fcline" x1="233" y1="207" x2="691" y2="207"/>
-            <g class="dg-ink xs"><text x="244" y="199">No.</text><text x="276" y="199">品名</text><text x="430" y="199" text-anchor="end">単価</text><text x="476" y="199" text-anchor="end">数量</text><text x="560" y="199" text-anchor="end">合計金額</text></g>
-            <g class="dg-qty"><rect class="dg-out" x="439" y="213" width="48" height="18" rx="9"/><rect class="dg-out" x="439" y="243" width="48" height="18" rx="9"/><rect class="dg-out" x="439" y="273" width="48" height="18" rx="9"/></g>
-            <g class="dg-t xs">
-              <text x="250" y="226">1</text><text x="276" y="226">プロジェクター</text><text x="430" y="226" text-anchor="end">89,000</text><text x="463" y="226" text-anchor="middle">1</text><text x="560" y="226" text-anchor="end">89,000</text>
-              <text x="250" y="256">2</text><text x="276" y="256">会議用テーブル</text><text x="430" y="256" text-anchor="end">45,000</text><text x="463" y="256" text-anchor="middle">4</text><text x="560" y="256" text-anchor="end">180,000</text>
-              <text x="250" y="286">3</text><text x="276" y="286">会議用チェア</text><text x="430" y="286" text-anchor="end">15,800</text><text x="463" y="286" text-anchor="middle">12</text><text x="560" y="286" text-anchor="end">189,600</text>
-            </g>
-            <g class="dg-ink xs"><text x="447" y="226" text-anchor="middle">−</text><text x="479" y="226" text-anchor="middle">＋</text><text x="447" y="256" text-anchor="middle">−</text><text x="479" y="256" text-anchor="middle">＋</text><text x="447" y="286" text-anchor="middle">−</text><text x="479" y="286" text-anchor="middle">＋</text></g>
-            <g class="dg-rowline"><line x1="233" y1="237" x2="691" y2="237"/><line x1="233" y1="267" x2="691" y2="267"/><line x1="233" y1="297" x2="691" y2="297"/></g>
-            <g class="dg-icons"><path d="M641 228l8-8 3 3-8 8h-3z"/><path d="M662 219h10M664 219l1 10h6l1-10"/><path d="M641 258l8-8 3 3-8 8h-3z"/><path d="M662 249h10M664 249l1 10h6l1-10"/><path d="M641 288l8-8 3 3-8 8h-3z"/><path d="M662 279h10M664 279l1 10h6l1-10"/></g>
-            <rect class="dg-soft" x="233" y="326" width="458" height="27"/>
-            <line class="dg-fcline" x1="233" y1="326" x2="691" y2="326"/>
-            <text class="dg-ink xs" x="244" y="344">合計</text><text class="dg-t xs" x="476" y="344" text-anchor="end">19</text><text class="dg-t xs" x="560" y="344" text-anchor="end">524,200</text>
-            <line class="dg-dashline" x1="232" y1="370" x2="692" y2="370"/>
-            <text class="dg-ink s" x="236" y="394">‹ 本社 総務部</text><text class="dg-sub s" x="462" y="394" text-anchor="middle">2 / 3</text><text class="dg-ink s" x="690" y="394" text-anchor="end">2026年度 購入分 ›</text>
+            <rect class="dg-white" x="16" y="14" width="150" height="32" rx="6"/>
+            <rect x="28" y="22" width="5" height="16" rx="1.5" fill="#3b7bd4"/><rect x="34.5" y="20" width="5" height="18" rx="1.5" fill="#34a271"/><rect x="41" y="23" width="5" height="15" rx="1.5" fill="#ec8a32"/>
+            <text class="dg-t" x="56" y="36">備品台帳</text>
+            <rect class="dg-white" x="16" y="54" width="150" height="28" rx="6"/><text class="dg-t s" x="91" y="72" text-anchor="middle">≡ メニュー</text>
+            <text class="dg-tw xs" x="91" y="98" text-anchor="middle">自動保存（共有）</text>
+            <rect class="dg-pocket" x="16" y="108" width="150" height="196" rx="10"/>
+            <text class="dg-tw s" x="28" y="130">ファイル</text><text class="dg-tw xs" x="156" y="130" text-anchor="end">« たたむ</text>
+            <g class="fc-blue"><rect class="dg-white" x="27" y="140" width="128" height="30" rx="5"/><rect class="dg-fc" x="35" y="149" width="14" height="11" rx="2"/><text class="dg-t s" x="56" y="160">本社 総務部</text></g>
+            <g class="fc-purple"><rect class="dg-white" x="33" y="178" width="128" height="30" rx="5"/><rect class="dg-fc" x="33" y="178" width="4" height="30"/><rect class="dg-fc" x="43" y="187" width="14" height="11" rx="2"/><text class="dg-t s" x="64" y="198">3F会議室</text></g>
+            <g class="fc-orange"><rect class="dg-white" x="27" y="216" width="128" height="30" rx="5"/><rect class="dg-fc" x="35" y="225" width="14" height="11" rx="2"/><text class="dg-t s" x="56" y="236">2026年度 購入分</text></g>
+            <rect class="dg-dash" x="27" y="262" width="128" height="28" rx="5"/><text class="dg-tw s" x="91" y="281" text-anchor="middle">＋ 新しいファイル</text>
+            <rect class="dg-plate" x="176" y="14" width="7" height="402" rx="3"/>
+            <rect class="dg-paper" x="192" y="12" width="512" height="406" rx="6"/>
+            <g class="dg-holes"><circle cx="205" cy="44" r="4.5"/><circle cx="205" cy="100" r="4.5"/><circle cx="205" cy="156" r="4.5"/><circle cx="205" cy="212" r="4.5"/><circle cx="205" cy="268" r="4.5"/><circle cx="205" cy="324" r="4.5"/><circle cx="205" cy="380" r="4.5"/></g>
+            <g class="dg-rings"><ellipse cx="192" cy="44" rx="15" ry="6"/><ellipse cx="192" cy="100" rx="15" ry="6"/><ellipse cx="192" cy="156" rx="15" ry="6"/><ellipse cx="192" cy="212" rx="15" ry="6"/><ellipse cx="192" cy="268" rx="15" ry="6"/><ellipse cx="192" cy="324" rx="15" ry="6"/><ellipse cx="192" cy="380" rx="15" ry="6"/></g>
+            <line class="dg-margin" x1="217" y1="12" x2="217" y2="418"/><line class="dg-margin" x1="220" y1="12" x2="220" y2="418"/>
+            <rect class="dg-fc" x="232" y="28" width="16" height="12" rx="3"/>
+            <text class="dg-t" x="253" y="40">3F会議室</text>
+            <text class="dg-sub xs" x="322" y="39">‹ 2 / 3 ›</text>
+            <rect class="dg-btn" x="372" y="22" width="76" height="24" rx="5"/><text class="dg-tw xs" x="410" y="38" text-anchor="middle">＋備品を追加</text>
+            <rect class="dg-out" x="453" y="22" width="44" height="24" rx="12"/><text class="dg-sub xs" x="475" y="38" text-anchor="middle">検索</text>
+            <rect class="dg-out" x="502" y="22" width="106" height="24" rx="12"/><text class="dg-t xs" x="555" y="38" text-anchor="middle">並べ替え・絞り込み</text>
+            <rect class="dg-btn" x="613" y="22" width="34" height="24" rx="5"/><text class="dg-tw xs" x="630" y="38" text-anchor="middle">出力</text>
+            <rect class="dg-out" x="652" y="22" width="42" height="24" rx="5"/><text class="dg-t xs" x="673" y="38" text-anchor="middle">その他</text>
+            <rect class="dg-tbl" x="232" y="58" width="462" height="350" rx="6"/>
+            <rect class="dg-soft" x="233" y="59" width="460" height="22"/>
+            <line class="dg-fcline" x1="233" y1="82" x2="693" y2="82"/>
+            <g class="dg-ink xs"><text x="242" y="74">No.</text><text x="274" y="74">品名</text><text x="412" y="74" text-anchor="end">単価</text><text x="476" y="74" text-anchor="end">数量</text><text x="552" y="74" text-anchor="end">合計金額</text><text x="566" y="74">保管場所</text></g>
+            <g class="dg-rowline"><line x1="233" y1="118" x2="693" y2="118"/><line x1="233" y1="154" x2="693" y2="154"/><line x1="233" y1="190" x2="693" y2="190"/><line x1="233" y1="226" x2="693" y2="226"/><line x1="233" y1="262" x2="693" y2="262"/><line x1="233" y1="298" x2="693" y2="298"/><line x1="233" y1="334" x2="693" y2="334"/><line x1="233" y1="370" x2="693" y2="370"/></g>
+            <g class="dg-qty"><rect class="dg-out" x="424" y="90" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="126" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="162" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="198" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="234" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="270" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="306" width="52" height="20" rx="10"/><rect class="dg-out" x="424" y="342" width="52" height="20" rx="10"/></g>
+            <g class="dg-t xs"><text x="250" y="104">1</text><text x="274" y="104">プロジェクター</text><text x="412" y="104" text-anchor="end">89,000</text><text x="450" y="104" text-anchor="middle">1</text><text x="552" y="104" text-anchor="end">89,000</text><text x="566" y="104">第1会議室</text><text x="250" y="140">2</text><text x="274" y="140">会議用テーブル</text><text x="412" y="140" text-anchor="end">45,000</text><text x="450" y="140" text-anchor="middle">4</text><text x="552" y="140" text-anchor="end">180,000</text><text x="566" y="140">第1会議室</text><text x="250" y="176">3</text><text x="274" y="176">会議用チェア</text><text x="412" y="176" text-anchor="end">15,800</text><text x="450" y="176" text-anchor="middle">12</text><text x="552" y="176" text-anchor="end">189,600</text><text x="566" y="176">第1会議室</text><text x="250" y="212">4</text><text x="274" y="212">ホワイトボード</text><text x="412" y="212" text-anchor="end">32,000</text><text x="450" y="212" text-anchor="middle">1</text><text x="552" y="212" text-anchor="end">32,000</text><text x="566" y="212">第2会議室</text><text x="250" y="248">5</text><text x="274" y="248">マイクセット</text><text x="412" y="248" text-anchor="end">16,800</text><text x="450" y="248" text-anchor="middle">1</text><text x="552" y="248" text-anchor="end">16,800</text><text x="566" y="248">保管庫</text><text x="250" y="284">6</text><text x="274" y="284">延長コード</text><text x="412" y="284" text-anchor="end">1,200</text><text x="450" y="284" text-anchor="middle">4</text><text x="552" y="284" text-anchor="end">4,800</text><text x="566" y="284">保管庫</text><text x="250" y="320">7</text><text x="274" y="320">指示棒</text><text x="412" y="320" text-anchor="end">1,000</text><text x="450" y="320" text-anchor="middle">2</text><text x="552" y="320" text-anchor="end">2,000</text><text x="566" y="320">保管庫</text><text x="250" y="356">8</text><text x="274" y="356">スクリーン</text><text x="412" y="356" text-anchor="end">10,000</text><text x="450" y="356" text-anchor="middle">1</text><text x="552" y="356" text-anchor="end">10,000</text><text x="566" y="356">第2会議室</text></g>
+            <g class="dg-ink xs"><text x="433" y="104" text-anchor="middle">−</text><text x="467" y="104" text-anchor="middle">＋</text><text x="433" y="140" text-anchor="middle">−</text><text x="467" y="140" text-anchor="middle">＋</text><text x="433" y="176" text-anchor="middle">−</text><text x="467" y="176" text-anchor="middle">＋</text><text x="433" y="212" text-anchor="middle">−</text><text x="467" y="212" text-anchor="middle">＋</text><text x="433" y="248" text-anchor="middle">−</text><text x="467" y="248" text-anchor="middle">＋</text><text x="433" y="284" text-anchor="middle">−</text><text x="467" y="284" text-anchor="middle">＋</text><text x="433" y="320" text-anchor="middle">−</text><text x="467" y="320" text-anchor="middle">＋</text><text x="433" y="356" text-anchor="middle">−</text><text x="467" y="356" text-anchor="middle">＋</text></g>
+            <g class="dg-icons"><path d="M648 106l8-8 3 3-8 8h-3z"/><path d="M668 97h10M670 97l1 10h6l1-10"/><path d="M648 142l8-8 3 3-8 8h-3z"/><path d="M668 133h10M670 133l1 10h6l1-10"/><path d="M648 178l8-8 3 3-8 8h-3z"/><path d="M668 169h10M670 169l1 10h6l1-10"/><path d="M648 214l8-8 3 3-8 8h-3z"/><path d="M668 205h10M670 205l1 10h6l1-10"/><path d="M648 250l8-8 3 3-8 8h-3z"/><path d="M668 241h10M670 241l1 10h6l1-10"/><path d="M648 286l8-8 3 3-8 8h-3z"/><path d="M668 277h10M670 277l1 10h6l1-10"/><path d="M648 322l8-8 3 3-8 8h-3z"/><path d="M668 313h10M670 313l1 10h6l1-10"/><path d="M648 358l8-8 3 3-8 8h-3z"/><path d="M668 349h10M670 349l1 10h6l1-10"/></g>
+            <rect class="dg-soft" x="233" y="380" width="460" height="27"/>
+            <line class="dg-fcline" x1="233" y1="380" x2="693" y2="380"/>
+            <text class="dg-ink xs" x="244" y="398">合計（8件）</text><text class="dg-t xs" x="476" y="398" text-anchor="end">26</text><text class="dg-t xs" x="552" y="398" text-anchor="end">524,200</text>
             <g class="dg-marks">
-              <g><circle cx="146" cy="16" r="11"/><text x="146" y="21">1</text></g>
-              <g><circle cx="312" cy="14" r="11"/><text x="312" y="19">2</text></g>
-              <g><circle cx="372" cy="14" r="11"/><text x="372" y="19">3</text></g>
-              <g><circle cx="466" cy="14" r="11"/><text x="466" y="19">4</text></g>
-              <g><circle cx="548" cy="14" r="11"/><text x="548" y="19">5</text></g>
-              <g><circle cx="642" cy="14" r="11"/><text x="642" y="19">6</text></g>
-              <g><circle cx="166" cy="100" r="11"/><text x="166" y="105">7</text></g>
-              <g><circle cx="160" cy="220" r="11"/><text x="160" y="225">8</text></g>
-              <g><circle cx="228" cy="74" r="11"/><text x="228" y="79">9</text></g>
-              <g><circle cx="546" cy="70" r="11"/><text x="546" y="75">10</text></g>
-              <g><circle cx="692" cy="70" r="11"/><text x="692" y="75">11</text></g>
-              <g><circle cx="694" cy="110" r="11"/><text x="694" y="115">12</text></g>
-              <g><circle cx="228" cy="150" r="11"/><text x="228" y="155">13</text></g>
-              <g><circle cx="512" cy="146" r="11"/><text x="512" y="151">14</text></g>
-              <g><circle cx="694" cy="214" r="11"/><text x="694" y="219">15</text></g>
-              <g><circle cx="228" cy="388" r="11"/><text x="228" y="393">16</text></g>
+              <g><circle cx="168" cy="16" r="11"/><text x="168" y="21">1</text></g><g><circle cx="168" cy="56" r="11"/><text x="168" y="61">2</text></g><g><circle cx="168" cy="112" r="11"/><text x="168" y="117">3</text></g><g><circle cx="160" cy="262" r="11"/><text x="160" y="267">4</text></g><g><circle cx="229" cy="16" r="11"/><text x="229" y="21">5</text></g><g><circle cx="343" cy="16" r="11"/><text x="343" y="21">6</text></g><g><circle cx="374" cy="14" r="11"/><text x="374" y="19">7</text></g><g><circle cx="475" cy="12" r="11"/><text x="475" y="17">8</text></g><g><circle cx="555" cy="12" r="11"/><text x="555" y="17">9</text></g><g><circle cx="630" cy="12" r="11"/><text x="630" y="17">10</text></g><g><circle cx="696" cy="18" r="11"/><text x="696" y="23">11</text></g><g><circle cx="698" cy="100" r="11"/><text x="698" y="105">12</text></g><g><circle cx="698" cy="394" r="11"/><text x="698" y="399">13</text></g>
             </g>
           </svg>
           <table class="m-table legend">
             <thead><tr><th scope="col" class="c-n">番号</th><th scope="col">名称</th><th scope="col">内容</th></tr></thead>
             <tbody>
               <tr><td class="c-n">1</td><td>背ラベル</td><td>アプリケーション名です。</td></tr>
-              <tr><td class="c-n">2</td><td><span class="ui">説明書</span></td><td>本書を表示します。</td></tr>
-              <tr><td class="c-n">3</td><td><span class="ui">項目と計算式</span></td><td>項目および計算式を設定します（<a href="#m-schema" data-jump="m-schema">8章</a>）。</td></tr>
-              <tr><td class="c-n">4</td><td><span class="ui">データ共有</span></td><td>データをQRコードまたはリンクにして、別の端末と共有します。データを含まないアプリだけのQRコード・リンクも作れます（<a href="#m-share" data-jump="m-share">10章</a>）。</td></tr>
-              <tr><td class="c-n">5</td><td><span class="ui">バックアップ</span></td><td>データをファイルに保存し、保存したファイルから復元します（<a href="#m-backup" data-jump="m-backup">9.3</a>）。</td></tr>
-              <tr><td class="c-n">6</td><td><span class="ui">変更履歴</span></td><td>この端末で行った変更の記録を表示し、取り消します（<a href="#m-undo" data-jump="m-undo">5.1</a>）。</td></tr>
-              <tr><td class="c-n">7</td><td>ファイル一覧</td><td>登録済みのファイルを表示します。右側の数値は備品の件数です。表示中のファイルは右へ引き出された状態で示されます。</td></tr>
-              <tr><td class="c-n">8</td><td><span class="ui">新しいファイル</span></td><td>ファイルを作成します（<a href="#m-file" data-jump="m-file">3.1</a>）。</td></tr>
-              <tr><td class="c-n">9</td><td>ファイル名</td><td>表示中のファイル名です。表紙の色は、そのファイルに設定した色です。</td></tr>
-              <tr><td class="c-n">10</td><td><span class="ui">ファイル設定</span></td><td>ファイル名、色、帳票の設定を変更します（<a href="#m-filesettings" data-jump="m-filesettings">3.3</a>）。</td></tr>
-              <tr><td class="c-n">11</td><td><span class="ui">出力</span></td><td>表示中のファイルを出力します。形式（PDF・Excel・CSV・画像）や用紙サイズを選択できます（<a href="#m-pdf" data-jump="m-pdf">7章</a>）。</td></tr>
-              <tr><td class="c-n">12</td><td>集計欄</td><td>件数と、「合計」を有効にした項目の合計を表示します。パソコンでは一覧に多くの行を表示するため、集計欄は表示せず、一覧の下端の合計行に件数と合計を表示します。</td></tr>
-              <tr><td class="c-n">13</td><td><span class="ui">備品を追加</span></td><td>備品を登録します（<a href="#m-item" data-jump="m-item">4章</a>）。</td></tr>
-              <tr><td class="c-n">14</td><td>検索欄・並び順・絞り込み</td><td>一覧の検索、並べ替え（種類ごと）、絞り込みを行います（<a href="#m-find" data-jump="m-find">6章</a>）。</td></tr>
-              <tr><td class="c-n">15</td><td>一覧表</td><td>登録済みの備品です。数量は「−」「＋」または数値の直接入力で調整できます。行末の鉛筆アイコンで修正、ごみ箱アイコンで削除します（<a href="#m-edit" data-jump="m-edit">5章</a>）。</td></tr>
-              <tr><td class="c-n">16</td><td>ページ送り</td><td>前後のファイルへ移動します。パソコンでは一覧を広く使うため、ファイル名の右側に「‹ 1 / 3 ›」の形で表示します（前後のファイル名は、マウスポインターを合わせると表示されます）。</td></tr>
+              <tr><td class="c-n">2</td><td><span class="ui">メニュー</span></td><td>バックアップ、データ共有、変更履歴、項目と計算式、説明書を開きます（下の表）。</td></tr>
+              <tr><td class="c-n">3</td><td>ファイル一覧</td><td>登録済みのファイルを表示します。右側の数値は備品の件数です。表示中のファイルは右へ引き出された状態で示されます。パソコンでは<span class="ui">たたむ</span>をクリックすると左の欄が細くなり、一覧表をさらに広く表示できます（端末ごとに記憶されます）。</td></tr>
+              <tr><td class="c-n">4</td><td><span class="ui">新しいファイル</span></td><td>ファイルを作成します（<a href="#m-file" data-jump="m-file">3.1</a>）。</td></tr>
+              <tr><td class="c-n">5</td><td>ファイル名</td><td>表示中のファイル名です。表紙の色は、そのファイルに設定した色です。</td></tr>
+              <tr><td class="c-n">6</td><td>ページ送り</td><td>前後のファイルへ移動します。前後のファイル名は、マウスポインターを合わせると表示されます。スマートフォンでは一覧の下に表示します。</td></tr>
+              <tr><td class="c-n">7</td><td><span class="ui">備品を追加</span></td><td>備品を登録します（<a href="#m-item" data-jump="m-item">4章</a>）。</td></tr>
+              <tr><td class="c-n">8</td><td>検索欄</td><td>品名や備考などから備品を探します（<a href="#m-find" data-jump="m-find">6章</a>）。</td></tr>
+              <tr><td class="c-n">9</td><td><span class="ui">並べ替え・絞り込み</span></td><td>並び順、種類ごとの表示、絞り込みの条件を指定します。スマートフォンでは「絞り込み」と表示されます（<a href="#m-find" data-jump="m-find">6章</a>）。</td></tr>
+              <tr><td class="c-n">10</td><td><span class="ui">出力</span></td><td>表示中のファイルを出力します。形式（PDF・Excel・CSV・画像）や用紙サイズを選択できます（<a href="#m-pdf" data-jump="m-pdf">7章</a>）。</td></tr>
+              <tr><td class="c-n">11</td><td><span class="ui">その他</span></td><td><span class="ui">まとめて操作</span>（<a href="#m-bulk" data-jump="m-bulk">5.2</a>）と<span class="ui">ファイル設定</span>（<a href="#m-filesettings" data-jump="m-filesettings">3.3</a>）を開きます。スマートフォンでは「…」と表示されます。</td></tr>
+              <tr><td class="c-n">12</td><td>一覧表</td><td>登録済みの備品です。数量は「−」「＋」または数値の直接入力で調整できます。行末の鉛筆アイコンで修正、ごみ箱アイコンで削除します（<a href="#m-edit" data-jump="m-edit">5章</a>）。</td></tr>
+              <tr><td class="c-n">13</td><td>合計行</td><td>件数と、「合計」を有効にした項目の合計を表示します。スマートフォンでは、一覧の上にも集計欄を表示します。</td></tr>
             </tbody>
           </table>
-          <p class="m-note"><span class="m-note-label">補足</span>画面右上の「自動保存（共有）」等の表示は、現在のデータの保存先を示します（<a href="#m-save" data-jump="m-save">9章</a>）。</p>
-          <p class="m-note"><span class="m-note-label">補足</span>公開版をブラウザで開いている場合は、画面右上に<span class="ui">ホーム画面に追加</span>（パソコンでは<span class="ui">アプリとして追加</span>）も表示されます（<a href="#m-home" data-jump="m-home">11章</a>）。</p>
+          <h4>メニューの内容</h4>
+          <table class="m-table">
+            <thead><tr><th scope="col">名称</th><th scope="col">内容</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ui">バックアップ</span></td><td>いまの内容を残し、前の内容に戻します。ファイルに保存したり、別の端末へ送ったりできます（<a href="#m-backup" data-jump="m-backup">9.3</a>）。</td></tr>
+              <tr><td><span class="ui">データ共有</span></td><td>データをQRコードまたはリンクにして、別の端末と共有します。データを含まないアプリだけのQRコード・リンクも作れます（<a href="#m-share" data-jump="m-share">10章</a>）。</td></tr>
+              <tr><td><span class="ui">変更履歴</span></td><td>この端末で行った変更の記録を表示し、取り消します（<a href="#m-undo" data-jump="m-undo">5.1</a>）。</td></tr>
+              <tr><td><span class="ui">項目と計算式</span></td><td>一覧の項目および計算式を設定します（<a href="#m-schema" data-jump="m-schema">8章</a>）。</td></tr>
+              <tr><td><span class="ui">説明書</span></td><td>本書を表示します。</td></tr>
+              <tr><td><span class="ui">ホーム画面に追加</span></td><td>公開版をブラウザで開いている場合に表示されます（パソコンでは「アプリとして追加」）（<a href="#m-home" data-jump="m-home">11章</a>）。</td></tr>
+            </tbody>
+          </table>
+          <p class="m-note"><span class="m-note-label">補足</span><span class="ui">メニュー</span>の近くにある「自動保存（共有）」等の表示は、現在のデータの保存先を示します（<a href="#m-save" data-jump="m-save">9章</a>）。</p>
           <a class="m-back" href="#m-top" data-jump="m-top">目次へ戻る</a>
         </section>
 
@@ -1659,7 +1757,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>開いているファイルは、ファイルの並びの見える位置に自動で移動します。並びの端がぼかされている場合は、その先にもファイルがあります。</li>
           </ul>
           <h4 id="m-filesettings" tabindex="-1">3.3　ファイル設定の変更</h4>
-          <p><span class="ui">ファイル設定</span>をクリックし、次の項目を変更して<span class="ui">保存</span>をクリックします。</p>
+          <p><span class="ui">その他</span>→<span class="ui">ファイル設定</span>をクリックし、次の項目を変更して<span class="ui">保存</span>をクリックします。</p>
           <table class="m-table">
             <thead><tr><th scope="col">設定</th><th scope="col">内容</th></tr></thead>
             <tbody>
@@ -1672,7 +1770,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           </table>
           <h4>3.4　ファイルの削除</h4>
           <ol class="m-steps">
-            <li><span class="ui">ファイル設定</span>をクリックします。</li>
+            <li><span class="ui">その他</span>→<span class="ui">ファイル設定</span>をクリックします。</li>
             <li>画面左下の<span class="ui">このファイルを削除</span>をクリックします。</li>
             <li>確認メッセージの内容を確認し、<span class="ui">削除する</span>をクリックします。</li>
           </ol>
@@ -1722,7 +1820,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           </table>
           <h4 id="m-undo" tabindex="-1">5.1　元に戻す・変更履歴</h4>
           <p>修正・削除・取り込み等の操作の直後は、画面下部の通知に<span class="ui">元に戻す</span>が約8秒間表示されます。クリックすると、その操作を取り消します。</p>
-          <p>画面右上の<span class="ui">変更履歴</span>では、この端末で行った変更（日時・内容・ファイル）を新しい順に確認できます。</p>
+          <p><span class="ui">メニュー</span>→<span class="ui">変更履歴</span>では、この端末で行った変更（日時・内容・ファイル）を新しい順に確認できます。</p>
           <ul>
             <li>各行の<span class="ui">元に戻す</span>をクリックすると、その変更の前の状態に戻します。削除した備品・ファイルも、<span class="ui">元に戻す</span>で戻ります。元に戻した操作も「元に戻した：…」として1件記録されます。その行の<span class="ui">元に戻す</span>をクリックすると、元に戻す前の状態（削除した状態など）に戻り、「もう一度：…」として記録されます。</li>
             <li><span class="ui">このあと変更あり</span>と表示された変更は、同じ備品・ファイル等をその後にも変更しているため、そのままでは取り消せません。新しい変更から順に取り消してください。</li>
@@ -1733,7 +1831,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <h4 id="m-bulk" tabindex="-1">5.2　まとめて操作</h4>
           <p>複数の備品を選択し、別のファイルへの移動、値の変更、複製、削除を一度に行えます。</p>
           <ol class="m-steps">
-            <li>一覧の上の<span class="ui">まとめて操作</span>をクリックします。一覧の各行（スマートフォンでは各カード）に選択欄が表示されます。</li>
+            <li><span class="ui">その他</span>→<span class="ui">まとめて操作</span>をクリックします。一覧の各行（スマートフォンでは各カード）に選択欄が表示されます。</li>
             <li>対象の備品を選択します。選択欄のほか、行（カード）のどこをクリックしても選択・解除できます。見出しの選択欄をクリックすると、表示中の備品をすべて選択します。検索で絞り込んでから選択することもできます。</li>
             <li>表示された帯から操作を選びます。
               <ul>
@@ -1757,10 +1855,10 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li><strong>商品名</strong>：病棟でよく登録される物は、一般名で検索すると、商品名で登録した備品も表示します（例：「血圧計」でエレマーノ、「SpO2」でパルソックス、「輸液ポンプ」でテルフュージョン、「紫外線治療器」でジェイトラック、「ラベルプリンター」でテプラ）。皮膚科などで使う治療機器・創傷被覆材や、パソコン・事務機器・家電の主な商品名も対象です。商品名で一致した備品は、候補に「血圧計の商品名」のように表示され、一覧の上にも「商品名で登録した備品も表示しています」と表示されます。商品名で検索した場合は、その商品のみを表示します。</li>
             <li><strong>入力の途中</strong>：登録済みの言葉は、読みや漢字の途中まで入力した段階（例：「けつあつ」「血圧」）から、該当する備品と商品名を表示します。</li>
             <li><strong>候補</strong>：入力中は検索欄の下に候補が表示されます。表示中のファイルの備品が先に、ほかのファイルの備品はファイル名付きで表示されます。候補をクリックする（または↑↓キーで選んでEnterキーを押す）と、その備品のファイルを開き、行が色付けされます。</li>
-            <li><strong>並べ替え</strong>：並び順から、登録順、新しい順、各項目の昇順・降順を選択できます。</li>
+            <li><strong>並べ替え</strong>：<span class="ui">並べ替え・絞り込み</span>の並び順から、登録順、新しい順、各項目の昇順・降順を選択できます。</li>
           </ul>
           <h4>6.1　種類ごとに並べる</h4>
-          <p>並び順の右の<span class="ui">種類ごと</span>をクリックすると、同じ種類の備品をまとめて表示します。もう一度クリックすると元の表示に戻ります。設定は端末ごとに記憶されます。</p>
+          <p><span class="ui">並べ替え・絞り込み</span>を開き、並び順の右の<span class="ui">種類ごと</span>をクリックすると、同じ種類の備品をまとめて表示します。もう一度クリックすると元の表示に戻ります。設定は端末ごとに記憶されます。</p>
           <ul>
             <li>種類は、品名からどのような物かを判定し、用途で大まかに分けたものです。商品名・番号・かっこ書きが付いた品名も判定します（例：「エレマーノ」「電子体温計」「聴診器」→ 測定・診察、「車いす 1号」「ストレッチャー」→ 移動・移乗、「シュレッダー」「ノートPC」→ パソコン・事務機器、「ダーモスコープ」「顕微鏡」→ 測定・診察、「ジェイトラック」「炭酸ガスレーザー」→ その他の医療用品、「生検トレパン」「持針器」「カルトスタット」→ 処置用品・衛生材料）。</li>
             <li>略した呼び方も、どの物かを推測して分けます（例：「皮下注」「筋注」→ 注射器、「輸ポン」→ 輸液ポンプ、「エアマ」→ エアマット、「吸引カテ」→ 吸引カテーテル、「サチュ」→ パルスオキシメーター）。いくつかの物に当てはまる略し方（例：「スライド」）は推測しません。</li>
@@ -1773,15 +1871,15 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <p class="m-note"><span class="m-note-label">補足</span>種類を自分で決めたい場合は、<span class="ui">項目と計算式</span>で「種類」「分類」「区分」などの名前の文字項目を追加し、種類を入力してください。入力した備品は、その値で分けます（上の種類名や「血圧計」などの物の名前を入力すると、その種類に入ります。空欄の備品は品名から判定）。</p>
           <h4>6.2　絞り込み</h4>
           <ol class="m-steps">
-            <li><span class="ui">絞り込み</span>をクリックします。条件の欄が開きます。</li>
+            <li><span class="ui">並べ替え・絞り込み</span>をクリックします。条件の欄が開きます。</li>
             <li><span class="ui">種類</span>から表示する種類（測定・診察、移動・移乗など。<a href="#m-find" data-jump="m-find">6.1</a>と同じ分け方）をクリックします。複数選ぶと、そのいずれかに当てはまる備品を表示します。</li>
             <li>必要に応じて、<span class="ui">項目</span>の条件を指定します。数値・計算式の項目は「以上」「以下」に数値を入力し、文字の項目は「入力あり」「空欄」を選択します（例：単価 30,000円以上、備考が入力あり）。</li>
             <li><span class="ui">閉じる</span>をクリックします（Escキーでも閉じます）。一覧の上に「絞り込み中：…（28件中 9件を表示）」と条件が表示されます。</li>
           </ol>
           <ul>
-            <li>条件を指定すると、<span class="ui">絞り込み</span>に条件の数が表示されます。<span class="ui">条件を変える</span>で条件の欄を開き直し、<span class="ui">解除</span>（条件の欄では<span class="ui">条件をすべて解除</span>）ですべての備品の表示に戻ります。</li>
+            <li>条件を指定すると、<span class="ui">並べ替え・絞り込み</span>に条件の数が表示されます。<span class="ui">条件を変える</span>で条件の欄を開き直し、<span class="ui">解除</span>（条件の欄では<span class="ui">絞り込みをすべて解除</span>）ですべての備品の表示に戻ります。</li>
             <li>絞り込みと検索は同時に使用できます。両方に当てはまる備品を表示します。</li>
-            <li>合計行は表示中の備品のみを集計します。画面上部の集計欄は、ファイルのすべての備品を集計します。</li>
+            <li>合計行は表示中の備品のみを集計します。スマートフォンの集計欄（一覧の上）は、ファイルのすべての備品を集計します。</li>
             <li>条件はファイルごとです。アプリを開き直すと、すべての備品の表示に戻ります。</li>
             <li><span class="ui">まとめて操作</span>の「すべて選ぶ」は、表示中の備品のみを選択します。</li>
           </ul>
@@ -1914,7 +2012,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
         <section class="m-sec" aria-labelledby="m-save">
           <h3 id="m-save" tabindex="-1"><span class="m-num">9</span>データの保存と権限</h3>
           <h4>9.1　保存先と権限の表示</h4>
-          <p>画面右上の表示により、現在の保存先と権限を確認できます。</p>
+          <p><span class="ui">メニュー</span>の近くの表示により、現在の保存先と権限を確認できます。</p>
           <table class="m-table">
             <thead><tr><th scope="col">表示</th><th scope="col">内容</th></tr></thead>
             <tbody>
@@ -1932,15 +2030,30 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>公開版のデータは端末ごとに保存されます。複数の端末で同じデータを利用する場合は、QRコードまたはリンクで共有してください（<a href="#m-share" data-jump="m-share">10章</a>）。</li>
           </ul>
           <h4 id="m-backup" tabindex="-1">9.3　バックアップと復元</h4>
-          <p>端末の故障や、ブラウザの閲覧データの削除に備えて、データをファイルに保存（バックアップ）できます。週に1回程度の保存を推奨します。</p>
+          <p>いまの内容を1つにまとめて残し、あとでその内容に戻せます。ファイルにも保存できるため、端末の故障やブラウザの閲覧データの削除にも備えられます。バックアップには、すべてのファイル・備品、項目と計算式、変更履歴が含まれます。</p>
+          <p><strong>作成する</strong></p>
           <ol class="m-steps">
-            <li>画面右上の<span class="ui">バックアップ</span>をクリックします。</li>
-            <li><span class="ui">バックアップを保存</span>をクリックします。「備品台帳_バックアップ_日付_時刻.json」という名前のファイルが保存されます。ファイルには、すべてのファイル・備品、項目と計算式、変更履歴が含まれます。</li>
+            <li><span class="ui">メニュー</span>→<span class="ui">バックアップ</span>をクリックします。</li>
+            <li><span class="ui">いまの内容をバックアップ</span>をクリックします。バックアップの一覧に追加され、「備品台帳_バックアップ_日付_時刻.json」という名前のファイルも保存されます。</li>
           </ol>
-          <p>復元する場合は、<span class="ui">バックアップ</span>の<span class="ui">ファイルを選ぶ</span>で保存したファイルを選択し、表示された内容を確認して<span class="ui">復元する</span>をクリックします。この端末のデータは、すべてバックアップの内容に置き換わります。復元したあとでも、<span class="ui">変更履歴</span>から元に戻せます（<a href="#m-undo" data-jump="m-undo">5.1</a>）。</p>
+          <p>一覧には、手動で作成したもの（10件まで）のほか、変更した日ごとに自動で作成したもの（7日分）と、内容を戻す直前のもの（3件まで）が残ります。古いものから自動で消えます。</p>
+          <p><strong>使う（一覧の各行のボタン）</strong></p>
+          <table class="m-table">
+            <thead><tr><th scope="col">ボタン</th><th scope="col">内容</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ui">この内容に戻す</span></td><td>内容（ファイル名と件数）を確認してから、使い方を選んで適用します。「この内容に戻す」は、この端末のデータをすべてバックアップの内容に置き換えます。「別のファイルとして追加する」は、いまのデータを残したまま、バックアップのファイルを追加します。どちらも、あとで<span class="ui">変更履歴</span>から元に戻せます（<a href="#m-undo" data-jump="m-undo">5.1</a>）。</td></tr>
+              <tr><td><span class="ui">送る</span></td><td>メール、LINE、AirDropなどで別の端末や別の人へ送ります。共有の画面を出せないブラウザでは、ファイルに保存します。保存したファイルをメール等に添付してください。</td></tr>
+              <tr><td><span class="ui">保存</span></td><td>ファイルとして保存します。</td></tr>
+            </tbody>
+          </table>
+          <p><strong>受け取ったファイル・保存したファイルを使う</strong></p>
+          <p><span class="ui">バックアップのファイルを選ぶ</span>でファイルを選択すると、内容の確認画面が表示されます。以降の操作は「この内容に戻す」と同じです。パソコンでは、ファイルをアプリの画面へドラッグしても読み込めます。</p>
           <ul>
-            <li>ローカル版・公開版では、一度もバックアップを保存していない場合、または最後の保存から7日以上たち、その後に変更がある場合に、画面上部に保存を促す表示が出ます。<span class="ui">保存する</span>をクリックすると、すぐに保存されます。<span class="ui">あとで</span>をクリックすると、1日表示しません。</li>
-            <li>iPhone等のSafariでは、しばらく開かなかったサイトのデータが自動で削除される場合があります。使用する間隔が空く場合も、定期的にバックアップを保存してください。</li>
+            <li>バックアップの一覧は、その端末（ブラウザ）の中だけにあります。端末の故障などに備えて、週に1回程度、<span class="ui">いまの内容をバックアップ</span>、<span class="ui">送る</span>、<span class="ui">保存</span>のいずれかで、端末の外にも残してください。</li>
+            <li>ローカル版・公開版では、一度もファイルに残していない場合、または最後に残してから7日以上たち、その後に変更がある場合に、バックアップを促す表示が出ます。<span class="ui">保存する</span>をクリックすると、すぐに作成されます。<span class="ui">あとで</span>をクリックすると、1日表示しません。</li>
+            <li>iPhone・iPadのSafariでは、保存のときに確認が表示されます。<span class="ui">ダウンロード</span>をクリックしてください。ファイルは「ファイル」アプリの「ダウンロード」に保存されます。</li>
+            <li>LINEなどのアプリの中で開いた画面では、ファイルに保存できないことがあります。SafariまたはChromeで開いてください。</li>
+            <li>iPhone等のSafariでは、しばらく開かなかったサイトのデータが、バックアップの一覧も含めて自動で削除される場合があります。使用する間隔が空く場合は、ファイルにも残してください。</li>
           </ul>
           <p class="m-note warn"><span class="m-note-label">注意</span>バックアップのファイルには、登録内容がそのまま含まれます。関係者以外が閲覧できる場所には保存しないでください。</p>
           <a class="m-back" href="#m-top" data-jump="m-top">目次へ戻る</a>
@@ -1951,7 +2064,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <p>この端末のデータ（すべてのファイル・備品、および項目と計算式）を1つのQRコード、または1つのリンクに変換し、別の端末へ渡すことができます。ローカル版および公開版ではデータが端末ごとに保存されるため、複数の端末で同じ台帳を利用する場合や、別の端末に控えを残す場合に使用します。データを含まない、アプリだけのQRコード・リンクを作ることもできます。</p>
           <h4>10.1　送る側の操作</h4>
           <ol class="m-steps">
-            <li>画面右上の<span class="ui">データ共有</span>をクリックします。<span class="ui">送る</span>に、この端末のデータのQRコードと、共有用のリンクが表示されます。</li>
+            <li><span class="ui">メニュー</span>→<span class="ui">データ共有</span>をクリックします。<span class="ui">送る</span>に、この端末のデータのQRコードと、共有用のリンクが表示されます。</li>
             <li>データを送らず、アプリだけを紹介する場合は、<span class="ui">送る内容</span>で<span class="ui">アプリだけ</span>を選択します。データを含まない公開版のQRコードとリンクに切り替わります。</li>
             <li>QRコードで送る場合は、受け取る側の端末で、表示されたQRコードを読み取ってもらいます。読み取りにくい場合は<span class="ui">大きく表示</span>をクリックし、画面いっぱいに表示してください。</li>
             <li>離れた人に送る場合は、<span class="ui">画像で保存</span>をクリックしてQRコードを画像（PNG）で保存し、メールやチャットで送ります。スマートフォンでは、<span class="ui">画像を送る</span>からメール・LINE等を選んで直接送ることもできます。QRコードが複数枚に分かれる場合も、1枚の画像にまとめて保存されます。</li>
@@ -1999,7 +2112,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>iPhone・iPadでは、Safariで開く場合よりデータが消えにくくなります。</li>
           </ul>
           <h4>11.1　追加の手順</h4>
-          <p>画面右上の<span class="ui">ホーム画面に追加</span>（パソコンでは<span class="ui">アプリとして追加</span>、MacのSafariでは<span class="ui">Dockに追加</span>）をクリックすると、使用中の端末に合わせた手順が表示されます。AndroidおよびパソコンのChrome・Edgeでは、表示された画面のボタン（<span class="ui">ホーム画面に追加する</span>など）から直接追加できます。</p>
+          <p><span class="ui">メニュー</span>→<span class="ui">ホーム画面に追加</span>（パソコンでは<span class="ui">アプリとして追加</span>、MacのSafariでは<span class="ui">Dockに追加</span>）をクリックすると、使用中の端末に合わせた手順が表示されます。AndroidおよびパソコンのChrome・Edgeでは、表示された画面のボタン（<span class="ui">ホーム画面に追加する</span>など）から直接追加できます。</p>
           <table class="m-table">
             <thead><tr><th scope="col">端末</th><th scope="col">手順</th></tr></thead>
             <tbody>
@@ -2015,7 +2128,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <ol class="m-steps">
             <li>Safariで公開版を開き、<span class="ui">ホーム画面に追加</span>をクリックします。<span class="ui">データについて</span>の<span class="ui">リンクをコピー</span>をクリックします。</li>
             <li>表示された手順に従って、ホーム画面に追加します。</li>
-            <li>ホーム画面のアイコンからアプリを開き、画面上部の<span class="ui">データを取り込む</span>をクリックします。<span class="ui">ペースト</span>と表示された場合は、それをクリックします。</li>
+            <li>ホーム画面のアイコンからアプリを開き、表示されている<span class="ui">データを取り込む</span>をクリックします。<span class="ui">ペースト</span>と表示された場合は、それをクリックします。</li>
             <li>取り込みの確認画面で内容を確認し、<span class="ui">取り込む</span>をクリックします。</li>
           </ol>
           <p class="m-note"><span class="m-note-label">補足</span>バックアップのファイルを、追加したアプリで復元して移すこともできます（<a href="#m-backup" data-jump="m-backup">9.3</a>）。</p>
@@ -2042,7 +2155,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td>ローカル版・公開版のデータが消えた</td><td>ブラウザの閲覧データが削除された、または長期間開かなかったため自動で削除された</td><td>バックアップを保存している場合は、<span class="ui">バックアップ</span>の<span class="ui">ファイルを選ぶ</span>から復元できます（<a href="#m-backup" data-jump="m-backup">9.3</a>）。保存していない場合は復元できません。定期的にバックアップを保存してください。</td></tr>
               <tr><td>間違えて削除・修正した</td><td>―</td><td>操作の直後であれば、画面下部の通知の<span class="ui">元に戻す</span>をクリックします。通知が消えた後は、<span class="ui">変更履歴</span>の<span class="ui">元に戻す</span>で戻せます（<a href="#m-undo" data-jump="m-undo">5.1</a>）。</td></tr>
               <tr><td>変更履歴に「このあと変更あり」と表示され、取り消せない</td><td>同じ備品・ファイル等を、その後にも変更している</td><td>新しい変更から順に取り消してください。</td></tr>
-              <tr><td>新しいファイルの色が自動で設定される</td><td>判別しやすい色を自動で選択する仕様</td><td><span class="ui">ファイル設定</span>で任意の色に変更できます。</td></tr>
+              <tr><td>新しいファイルの色が自動で設定される</td><td>判別しやすい色を自動で選択する仕様</td><td><span class="ui">その他</span>→<span class="ui">ファイル設定</span>で任意の色に変更できます。</td></tr>
               <tr><td>カメラが起動しない</td><td>以前にカメラの確認で「許可しない」を選んだ、またはカメラを使用できない環境</td><td><span class="ui">カメラで読み取る</span>をクリックすると表示される<span class="ui">カメラを許可する方法</span>の手順で、ブラウザの設定のカメラを「許可」に変えてください。iPhoneでは「ぁあ」（または「AA」）→「Webサイトの設定」→「カメラ」、または「設定」アプリ →「アプリ」→「Safari」→「カメラ」から変更できます。許可できない場合は、QRコードを撮影した画像を<span class="ui">画像から読み取る</span>で読み取ってください。</td></tr>
               <tr><td>種類ごとの表示で、備品が思った種類に入らない（「その他」に入る）</td><td>品名からどのような物かを判定できない（辞書にない商品名など）</td><td>「種類」「分類」などの文字項目を追加し、種類名（例：測定・診察）か物の名前（例：血圧計）を入力してください（<a href="#m-find" data-jump="m-find">6.1</a>）。入力した値で分けられます。</td></tr>
               <tr><td>QRコードが読み取れない・スマートフォンが反応しない</td><td>画面の明るさ・距離・反射、またはQRコードが細かい</td><td>送る側で<span class="ui">大きく表示</span>をクリックし、画面を明るくして、QRコード全体が画面に収まる距離で写してください。スマートフォンの標準のカメラで読み取ると、リンクが表示されます。</td></tr>
@@ -2066,39 +2179,55 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
 
 <dialog class="modal" id="bk-dialog" aria-labelledby="bk-title">
   <div class="modal-form">
+    <div class="sh-drop" aria-hidden="true"><p>ここにファイルを離すと、バックアップの内容を確認できます</p></div>
     <div class="modal-head">
       <h2 id="bk-title">バックアップ</h2>
       <button type="button" class="icon-btn" data-close aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="modal-body bk-body">
-      <section class="bk-sec" aria-labelledby="bk-save-title">
-        <h3 class="sh-sub" id="bk-save-title">バックアップを保存</h3>
-        <p class="bk-desc">この端末のデータ（すべてのファイル・備品、項目と計算式、変更履歴）を1つのファイルに保存します。端末の故障やブラウザのデータ削除に備えて、週に1回程度保存してください。</p>
-        <p class="bk-last" id="bk-last"></p>
-        <div><button type="button" class="btn btn-primary" id="bk-save">バックアップを保存</button></div>
-        <p class="bk-msg" id="bk-msg" role="status"></p>
-        <p class="bk-desc">保存したファイルには登録内容がそのまま含まれます。関係者以外が見られる場所には保存しないでください。</p>
-      </section>
-      <section class="bk-sec" aria-labelledby="bk-restore-title">
-        <h3 class="sh-sub" id="bk-restore-title">バックアップから復元</h3>
-        <p class="bk-desc">保存したバックアップのファイルを選ぶと、内容を確認してから復元できます。</p>
-        <div><button type="button" class="btn" id="bk-pick">ファイルを選ぶ</button></div>
-        <input type="file" id="bk-file" accept=".json,application/json" hidden>
-        <div class="sh-result" id="bk-preview" hidden>
-          <p class="sh-result-title">選んだバックアップ</p>
-          <p class="sh-result-text" id="bk-what"></p>
-          <p class="sh-effect warn" id="bk-effect"></p>
-          <div class="bk-actions">
-            <button type="button" class="btn" id="bk-cancel">やめる</button>
-            <button type="button" class="btn btn-danger" id="bk-restore">復元する</button>
+      <div class="bk-home" id="bk-home">
+        <section class="bk-sec" aria-label="バックアップの作成">
+          <button type="button" class="btn btn-primary bk-big" id="bk-save">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>
+            いまの内容をバックアップ
+          </button>
+          <p class="bk-last" id="bk-last"></p>
+        </section>
+        <section class="bk-sec" id="bk-list-sec" aria-labelledby="bk-list-title">
+          <h3 class="sh-sub" id="bk-list-title">バックアップの一覧</h3>
+          <ul class="bk-list" id="bk-list"></ul>
+          <p class="bk-desc" id="bk-none">まだありません。上のボタンを押すと、ここに追加されます。</p>
+          <button type="button" class="btn btn-text bk-more" id="bk-more" hidden></button>
+          <p class="bk-desc">変更した日は、自動でも1つ残ります（7日分）。この一覧は、この端末の中だけにあります。故障などに備えて、<b>送る</b>か<b>保存</b>で、端末の外にも残してください。</p>
+        </section>
+        <section class="bk-sec" aria-labelledby="bk-file-title">
+          <h3 class="sh-sub" id="bk-file-title">ファイルから読み込む</h3>
+          <p class="bk-desc">送られてきたバックアップや、前に保存したファイルを選ぶと、内容を確認してから使えます。<span class="pc-only">この画面にファイルを離しても読み込めます。</span></p>
+          <div><button type="button" class="btn" id="bk-pick">バックアップのファイルを選ぶ</button></div>
+          <input type="file" id="bk-file" accept=".json,.txt,application/json,text/plain" hidden>
+        </section>
+        <p class="bk-desc">バックアップには登録内容がそのまま入っています。関係者以外には渡さないでください。</p>
+      </div>
+      <div class="bk-apply" id="bk-preview" hidden>
+        <p class="bk-what" id="bk-what"></p>
+        <p class="bk-names" id="bk-names"></p>
+        <fieldset class="ex-group" id="bk-modes">
+          <legend>使い方</legend>
+          <div class="sh-modes">
+            <label class="ex-card"><input type="radio" name="bk-mode" value="replace" checked><span class="ex-name">この内容に戻す</span><span class="ex-desc">いまのデータと入れ替えて、バックアップしたときの内容に戻します。</span></label>
+            <label class="ex-card"><input type="radio" name="bk-mode" value="add"><span class="ex-name">別のファイルとして追加する</span><span class="ex-desc">いまのデータは残したまま、バックアップのファイルを追加します。</span></label>
           </div>
-        </div>
-        <p class="form-error" id="bk-error" role="alert"></p>
-      </section>
+        </fieldset>
+        <p class="sh-effect" id="bk-effect"></p>
+      </div>
+      <p class="form-error" id="bk-error" role="alert"></p>
     </div>
     <div class="modal-foot">
+      <p class="bk-msg" id="bk-msg" role="status"></p>
       <span class="spacer"></span>
-      <button type="button" class="btn" data-close>閉じる</button>
+      <button type="button" class="btn" id="bk-cancel" hidden>戻る</button>
+      <button type="button" class="btn btn-primary" id="bk-restore" hidden>この内容に戻す</button>
+      <button type="button" class="btn" id="bk-close" data-close>閉じる</button>
     </div>
   </div>
 </dialog>
@@ -2178,7 +2307,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <button type="button" class="btn btn-primary" id="inst-copy" disabled>準備中…</button>
           </div>
           <p class="bk-msg" id="inst-copy-msg" role="status"></p>
-          <p class="inst-note">バックアップのファイル（<b>バックアップ</b>→<b>バックアップを保存</b>）を、追加したアプリで復元して移すこともできます。</p>
+          <p class="inst-note">バックアップのファイル（<b>バックアップ</b>→<b>いまの内容をバックアップ</b>）を、追加したアプリで復元して移すこともできます。</p>
         </div>
       </section>
       <details class="inst-other" id="inst-other">
@@ -2238,7 +2367,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
       <h2 id="save-title">ファイルの保存</h2>
     </div>
     <div class="modal-body inst-body">
-      <p class="inst-text">「<b id="save-name"></b>」ができました。<b>保存する</b>を押し、表示された画面で<b>"ファイル"に保存</b>を選んでください。</p>
+      <p class="inst-text">「<b id="save-name"></b>」ができました。<span id="save-how"><b>保存する</b>を押し、表示された画面で<b>"ファイル"に保存</b>を選んでください。</span><span id="send-how" hidden><b>送る</b>を押し、表示された画面で送り先を選んでください。</span></p>
       <p class="form-error" id="save-msg" role="alert"></p>
     </div>
     <div class="modal-foot">
@@ -2297,7 +2426,7 @@ const el = {
   stage: $('#stage'), sheet: $('#sheet'), pager: $('#pager'), prevFile: $('#prev-file'), nextFile: $('#next-file'),
   prevName: $('#prev-name'), nextName: $('#next-name'), pagerPos: $('#pager-pos'),
   addBtn: $('#add-btn'), search: $('#search'), searchNote: $('#search-note'), sort: $('#sort'),
-  groupBtn: $('#group-btn'), filterBtn: $('#filter-btn'), filterCount: $('#filter-count'), filterPanel: $('#filter-panel'), fpResult: $('#fp-result'),
+  groupBtn: $('#group-btn'), filterBtn: $('#filter-btn'), filterCount: $('#filter-count'), filterSort: $('#filter-sort'), filterPanel: $('#filter-panel'), fpResult: $('#fp-result'),
   fpKinds: $('#fp-kinds'), fpFieldRow: $('#fp-field-row'), fpFields: $('#fp-fields'), fpClear: $('#fp-clear'), fpClose: $('#fp-close'),
   filterNote: $('#filter-note'), fnText: $('#fn-text'), fnEdit: $('#fn-edit'), fnClear: $('#fn-clear'),
   groupBar: $('#group-bar'), gbText: $('#gb-text'), gbActs: $('#gb-acts'), gbClose: $('#gb-close'), gbOpen: $('#gb-open'),
@@ -2496,6 +2625,76 @@ function closeDialog(d) { if (d === el.itemDialog) beforeItemClose(); if (typeof
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-close]');
   if (c) closeDialog(c.closest('dialog'));
+});
+
+/* ---------- メニュー（使う回数の少ない機能をまとめた小さな画面） ---------- */
+const openMenus = new Set();
+function makeMenu(btn, pop) {
+  const items = () => [...pop.querySelectorAll('.menu-item')].filter((b) => !b.hidden && !b.disabled);
+  const m = {
+    btn, pop,
+    show(byKey) {
+      closeMenus();
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      openMenus.add(m);
+      m.place();
+      if (byKey && items()[0]) items()[0].focus();
+    },
+    hide(back) {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      openMenus.delete(m);
+      if (back) btn.focus();
+    },
+    // ボタンの下。画面の右半分にあるボタンは右端をそろえる。下に入りきらなければ上へずらす
+    place() {
+      const r = btn.getBoundingClientRect(), w = pop.offsetWidth, hgt = pop.offsetHeight;
+      const left = r.left + r.width / 2 > innerWidth / 2 ? r.right - w : r.left;
+      pop.style.left = `${Math.round(Math.max(10, Math.min(left, innerWidth - w - 10)))}px`;
+      pop.style.top = `${Math.round(Math.max(10, Math.min(r.bottom + 6, innerHeight - hgt - 10)))}px`;
+    },
+  };
+  btn.addEventListener('click', (e) => { if (pop.hidden) m.show(e.detail === 0); else m.hide(true); });
+  // 選んだら閉じる。先にボタンへ戻しておくと、開いた画面を閉じたときにここへ戻ってくる
+  pop.addEventListener('click', (e) => { if (e.target.closest('.menu-item')) m.hide(true); }, true);
+  pop.addEventListener('keydown', (e) => {
+    const list = items(), i = list.indexOf(document.activeElement);
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key];
+    if (to == null || !list.length) return;
+    e.preventDefault();
+    list[(to + list.length) % list.length].focus();
+  });
+  return m;
+}
+function closeMenus(back) { for (const m of [...openMenus]) m.hide(back); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openMenus.size) { e.preventDefault(); closeMenus(true); } });
+document.addEventListener('pointerdown', (e) => { for (const m of [...openMenus]) if (!m.pop.contains(e.target) && !m.btn.contains(e.target)) m.hide(); }, true);
+document.addEventListener('focusin', (e) => { for (const m of [...openMenus]) if (!m.pop.contains(e.target) && !m.btn.contains(e.target)) m.hide(); });
+window.addEventListener('resize', () => closeMenus());
+window.addEventListener('scroll', () => closeMenus(), { passive: true });
+const appMenu = makeMenu($('#menu-btn'), $('#app-menu'));
+const fileMenu = makeMenu($('#more-btn'), $('#file-menu'));
+
+// PC：左の欄（ファイル）をたたんで、一覧をさらに広く使う
+const LS_SIDE = 'bihin-daicho:side';
+let sideSlim = false;
+try { sideSlim = localStorage.getItem(LS_SIDE) === 'slim'; } catch (e) {}
+function applySide() {
+  const b = $('#side-toggle');
+  $('.app').classList.toggle('slim', sideSlim);
+  b.setAttribute('aria-expanded', String(!sideSlim));
+  b.title = sideSlim ? 'ファイルの欄を広げます' : 'ファイルの欄をたたんで、一覧を広く表示します';
+  $('#side-toggle-text').textContent = sideSlim ? '広げる' : 'たたむ';
+  $('#file-all-word').textContent = sideSlim ? 'ファイル' : '一覧';
+}
+applySide();
+$('#side-toggle').addEventListener('click', () => {
+  sideSlim = !sideSlim;
+  try { localStorage.setItem(LS_SIDE, sideSlim ? 'slim' : 'wide'); } catch (e) {}
+  applySide();
+  render();
 });
 
 /* ---------- normalising stored data ---------- */
@@ -3131,7 +3330,7 @@ function renderFiles(list, cur) {
   if (!many && fileQuery) { fileQuery = ''; el.fileQ.value = ''; }
   const shown = filterFiles(list, fileQuery);
   el.fileNone.hidden = shown.length > 0;
-  el.fileAll.hidden = list.length < 4;   // 3つまでなら並びで足りる
+  el.fileAll.hidden = list.length < 4 && !sideSlim;   // 3つまでなら並びで足りる（左の欄をたたんでいるときは、いつも出す）
   el.fileAllCount.textContent = String(list.length);
   el.fileAll.setAttribute('aria-label', `ファイル一覧（${list.length}件）`);
   el.fileList.replaceChildren(...shown.map((f) => fileBtnEl(f, counts.get(f.id) || 0, cur)));
@@ -3231,6 +3430,9 @@ function resolveOrient(choice, C) {
 function renderHeader(cur) {
   el.fileTitle.textContent = isLoaded() && cur ? cur.name : '読み込み中';
   for (const b of [el.fileSettingsBtn, el.schemaBtn, el.newFileBtn, el.addBtn]) { b.hidden = !state.canWrite; b.disabled = !isLoaded(); }
+  fileMenu.btn.hidden = !state.canWrite;   // 閲覧のみのときは「その他」の中身がない
+  fileMenu.btn.disabled = !isLoaded();
+  el.fileTitle.title = el.fileTitle.textContent;
   el.readonlyNote.hidden = state.canWrite || state.mode !== 'shared';
   el.pdf.disabled = state.busy || !isLoaded();
   el.shareBtn.disabled = !isLoaded();
@@ -3567,7 +3769,13 @@ function renderFilter(cur, rows, C) {
   el.filterBtn.classList.toggle('is-on', on);
   el.filterCount.hidden = !on;
   el.filterCount.textContent = on ? String(filterCount(F, C)) : '';
-  el.filterBtn.setAttribute('aria-label', on ? `絞り込み（条件 ${filterCount(F, C)}件）` : '絞り込み');
+  // 登録順でないときは、どう並んでいるかをボタンに出す
+  const order = [state.group ? '種類ごと' : '', state.sort !== 'created:asc' && el.sort.selectedOptions[0] ? el.sort.selectedOptions[0].textContent : ''].filter(Boolean);
+  el.filterSort.hidden = !order.length;
+  el.filterSort.textContent = order.join('・');
+  el.filterSort.title = order.join('・');
+  const now = [order.length ? `並び順 ${order.join('・')}` : '', on ? `条件 ${filterCount(F, C)}件` : ''].filter(Boolean).join('、');
+  el.filterBtn.setAttribute('aria-label', `並べ替え・絞り込み${now ? `（${now}）` : ''}`);
   const open = !el.filterPanel.hidden;
   el.filterBtn.setAttribute('aria-expanded', String(open));
   el.filterNote.hidden = !on || open;
@@ -3630,7 +3838,7 @@ function setFilterPanel(open) {
   el.filterPanel.hidden = !open;
   if (open) fpSig = '';
   render();
-  if (open) (el.fpKinds.querySelector('.fp-kind') || el.fpClose).focus();
+  if (open) el.sort.focus();
   else el.filterBtn.focus();
 }
 function clearFilter() {
@@ -3769,7 +3977,7 @@ const pcFrame = window.matchMedia ? window.matchMedia('(min-width:861px) and (mi
 function placePager() {
   const inHead = !!(pcFrame && pcFrame.matches);
   const head = el.sheet.querySelector('.file-head');
-  if (inHead && el.pager.parentNode !== head) head.insertBefore(el.pager, head.querySelector('.head-actions'));
+  if (inHead && el.pager.parentNode !== head) head.insertBefore(el.pager, head.querySelector('.toolbar'));
   else if (!inHead && el.pager.parentNode !== el.sheet) el.sheet.append(el.pager);
   el.pager.classList.toggle('in-head', inHead);
 }
@@ -4850,8 +5058,12 @@ function browserDownload(blob, filename) {
   const a = document.createElement('a');
   a.href = url; a.download = filename;
   document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  // iPhone では、確認の表示で「ダウンロード」を押したときに中身を読む。早く片付けると保存に失敗するため、しばらく残す
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
 }
+// LINE・Instagram などのアプリの中で開いた画面。ファイルのダウンロードができず、失敗したこともわからない
+const IN_APP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|KAKAOTALK|; wv\)/i.test(navigator.userAgent || '');
+const IN_APP_TEXT = 'この画面（LINEなどのアプリの中）ではファイルに保存できません。SafariやChromeで開いてください';
 
 const FORMATS = {
   pdf: { ext: 'pdf', label: 'PDF', paper: true, note: '押印欄・集計欄・合計行を含む帳票です。「PDF」を有効にした項目を、選んだ用紙に収めて出力します。' },
@@ -4941,7 +5153,7 @@ async function saveExport(blob, filename) {
     }
   }
   if (window.top !== window && window.claude) return 'fail';
-  if (pwa.on && pwa.dev === 'ios' && isStandalone()) return shareSave(blob, filename);   // iPhone・iPad のホーム画面のアプリ
+  if (IN_APP || (pwa.on && pwa.dev === 'ios' && isStandalone())) return shareSave(blob, filename);   // LINE などの中の画面、iPhone・iPad のホーム画面のアプリ
   browserDownload(blob, filename);
   return 'saved';
 }
@@ -4977,6 +5189,7 @@ async function runExport(opts) {
     else if (result === 'declined') toast('保存をキャンセルしました');
     else if (result === 'busy') toast('保存の確認画面が開いています', 'error');
     else if (result === 'format') toast('この画面ではこの形式を保存できません。PDFか画像をお使いください', 'error');
+    else if (result === 'inapp') toast(IN_APP_TEXT, 'error');
     else toast('この画面では保存できません', 'error');
   } catch (err) {
     console.error(err);
@@ -6298,13 +6511,16 @@ document.addEventListener('paste', (e) => {
 let dropTimer = 0;
 const dragHasFiles = (e) => !!e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
 function setDropping(on) {
-  document.documentElement.classList.toggle('dropping', on && !sh.dialog.open);
-  document.documentElement.classList.toggle('dropping-sh', on && sh.dialog.open);
+  const inside = sh.dialog.open || bk.dialog.open;
+  document.documentElement.classList.toggle('dropping', on && !inside);
+  document.documentElement.classList.toggle('dropping-sh', on && inside);
 }
+const canDrop = () => isLoaded() && !share.busy && !bk.applying && ![...document.querySelectorAll('dialog[open]')].some((d) => d !== sh.dialog && d !== bk.dialog);
+const looksBackup = (f) => /\.(json|txt)$/i.test(f.name || '') || /json|^text\/plain/.test(f.type || '');
 document.addEventListener('dragover', (e) => {
   if (!dragHasFiles(e)) return;
   e.preventDefault();   // ファイルを離したときに、ブラウザがそのファイルを開いてアプリの画面から離れないように
-  const can = isLoaded() && !otherDialogOpen() && !share.busy;
+  const can = canDrop();
   e.dataTransfer.dropEffect = can ? 'copy' : 'none';
   setDropping(can);
   clearTimeout(dropTimer);
@@ -6316,7 +6532,13 @@ document.addEventListener('drop', (e) => {
   clearTimeout(dropTimer);
   setDropping(false);
   const all = [...e.dataTransfer.files], files = imageFiles(all);
-  if (files.length) readImagesFromOutside(files);
+  if (!all.length || !canDrop()) return;
+  if (bk.dialog.open) pickBackup(all[0]);
+  else if (!files.length && looksBackup(all[0])) {   // バックアップのファイル：バックアップの画面を開いて内容を見せる
+    if (sh.dialog.open) closeDialog(sh.dialog);
+    openBackup();
+    pickBackup(all[0]);
+  } else if (files.length) readImagesFromOutside(files);
   else if (all.length && sh.dialog.open && share.tab === 'read' && !share.payload) sh.error.textContent = 'QRコードの画像（PNG・JPEGなど）をドラッグしてください';
 });
 
@@ -6669,6 +6891,7 @@ function noteQty(it, before, after, f) {
 
 /* storage */
 function saveHist() {
+  autoBackupSoon();
   if (hist.list.length > HIST_MAX) hist.list.length = HIST_MAX;
   let used = 0;
   for (const e of hist.list) {
@@ -6782,6 +7005,7 @@ document.addEventListener('keydown', (e) => {
 
 /* the history dialog */
 function renderHistBits() {
+  if (isLoaded() && !vault.started) { vault.started = true; autoBackupSoon(5000); }   // 開いたとき、まだ残していない内容があれば残す
   hd.btn.disabled = !isLoaded();
   bk.btn.disabled = !isLoaded();
   renderBackupBar();
@@ -6841,19 +7065,22 @@ hd.list.addEventListener('click', async (ev) => {
   if (again) again.focus();
 });
 
-/* ---------- backup (save to a file / restore) ---------- */
-// この端末のデータを1つのファイル（JSON）に保存し、そのファイルから復元する。
-// ローカル版・公開版では、しばらく保存していなければ画面上部で保存を促す。
+/* ---------- backup (in-app list / save to a file / send / restore) ---------- */
+// この端末のデータを1つにまとめて残し、あとで戻せるようにする。残す場所は2つ：
+//  ・アプリの中の一覧（IndexedDB）。1回押すだけで必ず残り、そこから「この内容に戻す・送る・保存」ができる。変更した日は自動でも残る
+//  ・ファイル（JSON）。端末の故障などに備えて、端末の外に残すためのもの
+// ローカル版・公開版では、しばらくファイルに残していなければ画面で促す。
 const LS_BACKUP = 'bihin-daicho:backup';          // 最後にバックアップを保存した日時
 const LS_BACKUP_LATER = 'bihin-daicho:backup-later';   // 「あとで」を押したとき、この日時まで表示しない
 const BACKUP_DAYS = 7;
 const DAY_MS = 86400000;
 const bk = {
-  btn: $('#bk-btn'), dialog: $('#bk-dialog'), last: $('#bk-last'), save: $('#bk-save'), msg: $('#bk-msg'),
-  pick: $('#bk-pick'), file: $('#bk-file'), preview: $('#bk-preview'), what: $('#bk-what'), effect: $('#bk-effect'),
-  cancel: $('#bk-cancel'), restore: $('#bk-restore'), error: $('#bk-error'),
+  btn: $('#bk-btn'), dialog: $('#bk-dialog'), home: $('#bk-home'), last: $('#bk-last'), save: $('#bk-save'), msg: $('#bk-msg'),
+  list: $('#bk-list'), none: $('#bk-none'), more: $('#bk-more'), listSec: $('#bk-list-sec'),
+  pick: $('#bk-pick'), file: $('#bk-file'), preview: $('#bk-preview'), what: $('#bk-what'), names: $('#bk-names'), modes: $('#bk-modes'), effect: $('#bk-effect'),
+  cancel: $('#bk-cancel'), restore: $('#bk-restore'), close: $('#bk-close'), error: $('#bk-error'),
   bar: $('#bk-bar'), barText: $('#bk-bar-text'), barSave: $('#bk-bar-save'), barLater: $('#bk-bar-later'),
-  busy: false, pending: null,
+  busy: false, applying: false, pending: null, run: 0, all: false, fresh: '',
 };
 function lsNum(key) { try { return Number(localStorage.getItem(key)) || 0; } catch (e) { return 0; } }
 function lsSet(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
@@ -6872,30 +7099,157 @@ function backupData(now) {
     history: hist.list.map(({ ch, ...e }) => e),   // 変更履歴は記録だけ（取り消し用の内容は入れない）
   };
 }
+// 表示している数え方でのファイルの数（まだ名前を付けていない最初のファイルも、備品があれば1件と数える）
+function backupFiles(o) {
+  const ids = new Set(o.files.map((f) => f.id));
+  const n = new Map(o.files.map((f) => [f.id, { name: f.name, n: 0 }]));
+  for (const it of o.items) {
+    const k = ids.has(it.fileId) ? it.fileId : MAIN;
+    if (!n.has(k)) n.set(k, { name: 'ファイル1', n: 0 });
+    n.get(k).n++;
+  }
+  return [...n.values()];
+}
+
+/* アプリの中の一覧 */
+const BK_DB = 'bihin-daicho';
+const BK_KEEP = { manual: 10, auto: 7, before: 3 };   // 種類ごとに残す数。古いものから消える
+const BK_KIND = { manual: '', auto: '自動', before: '戻す直前' };
+const vault = { dbp: null, list: [], on: true, timer: 0, started: false };
+function vaultOpen() {
+  if (!vault.dbp) {
+    vault.dbp = new Promise((resolve, reject) => {
+      const rq = indexedDB.open(BK_DB, 1);
+      rq.onupgradeneeded = () => { rq.result.createObjectStore('meta', { keyPath: 'id' }); rq.result.createObjectStore('body', { keyPath: 'id' }); };
+      rq.onsuccess = () => {
+        const d = rq.result;
+        d.onversionchange = () => { d.close(); vault.dbp = null; };
+        d.onclose = () => { vault.dbp = null; };
+        resolve(d);
+      };
+      rq.onerror = () => reject(rq.error);
+    });
+    vault.dbp.catch(() => { vault.dbp = null; });
+  }
+  return vault.dbp;
+}
+async function vaultRun(mode, fn) {
+  const d = await vaultOpen();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(['meta', 'body'], mode);
+    const rq = fn(tx.objectStore('meta'), tx.objectStore('body'));
+    tx.oncomplete = () => resolve(rq ? rq.result : undefined);
+    tx.onerror = tx.onabort = () => reject(tx.error || new Error('indexedDB'));
+  });
+}
+async function vaultLoad() {
+  try { vault.list = ((await vaultRun('readonly', (m) => m.getAll())) || []).sort((a, b) => b.at - a.at); vault.on = true; }
+  catch (e) { vault.list = []; vault.on = false; }   // プライベートブラウズなど、使えない画面では一覧を出さない
+}
+// 内容が同じかどうかを見分ける短い印
+function dataSig(o) {
+  const str = stableJson({ f: o.files, i: o.items, s: o.schema });
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  return `${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}.${str.length}`;
+}
+const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+async function vaultAdd(kind, data) {
+  const meta = { id: newId(), at: data.savedAt, kind, files: backupFiles(data).length, items: data.items.length, sig: dataSig(data) };
+  await vaultLoad();
+  if (!vault.on) return null;
+  const same = vault.list.filter((x) => x.kind === kind);
+  // 自動は1日に1つ。手動は、内容が同じなら新しいほうだけ残す
+  const drop = same.filter((x) => (kind === 'auto' ? dayOf(x.at) === dayOf(meta.at) : x.sig === meta.sig));
+  drop.push(...same.filter((x) => !drop.includes(x)).slice(BK_KEEP[kind] - 1));
+  try {
+    await vaultRun('readwrite', (m, b) => {
+      m.put(meta);
+      b.put({ id: meta.id, text: JSON.stringify(data) });
+      for (const x of drop) { m.delete(x.id); b.delete(x.id); }
+    });
+  } catch (e) { return null; }
+  await vaultLoad();
+  return meta;
+}
+async function vaultText(id) {
+  const r = await vaultRun('readonly', (m, b) => b.get(id));
+  if (!r) throw new ShareError('このバックアップは見つかりませんでした');
+  return r.text;
+}
+// 変更してしばらくたったとき・画面を離れるときに、その日の分を自動で残す（同じ内容がすでにあれば何もしない）
+async function autoBackup() {
+  clearTimeout(vault.timer);
+  vault.timer = 0;
+  if (!isLoaded() || bk.applying || !state.items.length) return;
+  const data = backupData(Date.now());
+  await vaultLoad();
+  if (!vault.on || vault.list.some((x) => x.sig === dataSig(data))) return;
+  await vaultAdd('auto', data);
+  if (bk.dialog.open) renderBackup();
+}
+function autoBackupSoon(ms = 20000) { clearTimeout(vault.timer); vault.timer = setTimeout(autoBackup, ms); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && vault.timer) autoBackup(); });
+
+/* 作成・保存・送る */
+function sayBackup(text, kind) {
+  if (bk.dialog.open) { bk.msg.textContent = text; bk.msg.classList.toggle('is-err', kind === 'error'); }
+  else toast(text, kind);
+}
+const downloadHint = () => (pwa.dev === 'ios' && !isStandalone() && !downloadsP ? '。「ダウンロード」の確認が出たら押してください' : '');
+// 1回押すだけ：一覧に加え、ファイルにも保存する。ファイルの保存をやめた・できない画面でも、一覧には残る
 async function saveBackup() {
   if (!isLoaded() || bk.busy) return;
   flushAllQty();
-  const say = (text, kind) => {
-    if (bk.dialog.open) { bk.msg.textContent = text; bk.msg.classList.toggle('is-err', kind === 'error'); }
-    else toast(text, kind);
-  };
-  const now = Date.now();
+  const now = Date.now(), data = backupData(now), name = backupFileName(now), run = ++bk.run;
   bk.busy = true;
+  bk.error.textContent = '';
+  bk.msg.textContent = '';
   renderBackup();
+  const saving = saveExport(new Blob([JSON.stringify(data)], { type: 'application/json' }), name).catch(() => 'fail');
+  let kept = null;
+  try { kept = await vaultAdd('manual', data); } catch (e) { kept = null; }
+  bk.busy = false;   // 保存の確認画面の返事を待つあいだも、ほかの操作ができるように
+  bk.fresh = kept ? kept.id : '';
+  renderBackup();
+  const result = await saving;
+  if (result === 'saved') { lsSet(LS_BACKUP, now); renderBackup(); renderBackupBar(); }
+  if (run !== bk.run) return;
+  const inList = kept ? '一覧に追加しました。' : '';
+  if (result === 'saved') sayBackup(`バックアップを作成し、ファイルに保存しました（${name}）${downloadHint()}`);
+  else if (result === 'declined') sayBackup(inList ? `${inList}ファイルには保存していません` : '保存をキャンセルしました');
+  else if (result === 'inapp') sayBackup(inList + IN_APP_TEXT, 'error');
+  else if (result === 'busy') sayBackup(`${inList}保存の確認画面が開いています`, 'error');
+  else sayBackup(`${inList}この画面ではファイルに保存できません`, 'error');
+}
+// 一覧のバックアップを、ファイルに保存する（send：メール・LINE・AirDrop などで送る）
+async function outBackup(x, send) {
+  bk.msg.textContent = '';
+  bk.error.textContent = '';
+  let result = 'fail';
+  const name = backupFileName(x.at);
   try {
-    const name = backupFileName(now);
-    const result = await saveExport(new Blob([JSON.stringify(backupData(now))], { type: 'application/json' }), name);
-    if (result === 'saved') { lsSet(LS_BACKUP, now); say(`バックアップを保存しました（${name}）`); }
-    else if (result === 'declined') say('保存をキャンセルしました');
-    else if (result === 'busy') say('保存の確認画面が開いています', 'error');
-    else say('この画面ではバックアップを保存できません', 'error');
-  } catch (e) {
-    say('バックアップを保存できませんでした', 'error');
-  } finally {
-    bk.busy = false;
-    renderBackup();
-    renderBackupBar();
-  }
+    const text = await vaultText(x.id);
+    const save = () => saveExport(new Blob([text], { type: 'application/json' }), name);
+    // .json は Android やパソコンの共有の画面で受け付けられないことがあるため、送るときは .txt にする
+    const file = new File([text], name.replace(/\.json$/, '.txt'), { type: 'text/plain' });
+    if (!send || !canShareFile(file)) result = await save();
+    else {
+      try { await navigator.share({ files: [file] }); result = 'sent'; }
+      catch (e) {
+        if (e && e.name === 'AbortError') result = 'declined';
+        else if (e && e.name === 'NotAllowedError') { result = await askShare(file, true); if (result === 'saved') result = 'sent'; }
+        else result = await save();
+      }
+    }
+  } catch (e) { result = 'fail'; }
+  if (result === 'saved' || result === 'sent') { lsSet(LS_BACKUP, Math.max(lsNum(LS_BACKUP), x.at)); renderBackup(); renderBackupBar(); }
+  if (result === 'sent') sayBackup('バックアップを送りました');
+  else if (result === 'saved') sayBackup(send ? `ファイルに保存しました（${name}）。メールやチャットに添付して送ってください` : `ファイルに保存しました（${name}）${downloadHint()}`);
+  else if (result === 'declined') sayBackup(send ? '送るのをやめました' : '保存をキャンセルしました');
+  else if (result === 'inapp') sayBackup(IN_APP_TEXT, 'error');
+  else if (result === 'busy') sayBackup('保存の確認画面が開いています', 'error');
+  else sayBackup(send ? '送れませんでした' : 'この画面ではファイルに保存できません', 'error');
 }
 
 // 選んだファイルは信用せず、保存するときと同じ整え方を通す
@@ -6924,79 +7278,161 @@ function readBackup(o) {
   };
 }
 async function pickBackup(file) {
+  await usePending(async () => {
+    if (file.size > 50 * 1024 * 1024) throw new ShareError('ファイルが大きすぎます。バックアップのファイルを選んでください');
+    return file.text();
+  }, true);
+}
+// 内容を読み、使う前の確認の画面を出す
+async function usePending(getText, fromFile) {
   bk.pending = null;
   bk.error.textContent = '';
   bk.msg.textContent = '';
   try {
-    if (file.size > 50 * 1024 * 1024) throw new ShareError('ファイルが大きすぎます。バックアップのファイルを選んでください');
+    const text = await getText();
     let o;
-    try { o = JSON.parse(await file.text()); } catch (e) { throw new ShareError('このアプリのバックアップのファイルではありません'); }
+    try { o = JSON.parse(text.replace(/^﻿/, '')); } catch (e) { throw new ShareError('このアプリのバックアップのファイルではありません'); }
     bk.pending = readBackup(o);
+    bk.pending.fromFile = fromFile;
+    bk.modes.querySelector('input[value="replace"]').checked = true;
   } catch (e) {
     bk.error.textContent = e instanceof ShareError ? e.message : 'ファイルを読み込めませんでした';
   }
   renderBackup();
-  if (bk.pending) bk.restore.focus();
+  if (bk.pending) { bk.dialog.querySelector('.modal-body').scrollTop = 0; bk.restore.focus(); }
+  else bk.error.scrollIntoView({ block: 'nearest' });
 }
 function backupWhen(p) { return p.savedAt ? `${fmtWhen(p.savedAt)} に保存` : '保存日時不明'; }
+function fmtDay(t) {
+  const d = new Date(t), y = d.getFullYear() === new Date().getFullYear() ? '' : `${d.getFullYear()}年`;
+  return `${y}${d.getMonth() + 1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+const hasData = () => state.files.length > 0 || state.items.length > 0;
+const backupMode = () => (hasData() && (bk.modes.querySelector('input:checked') || {}).value === 'add' ? 'add' : 'replace');
 function renderBackup() {
-  const last = lsNum(LS_BACKUP);
-  bk.last.textContent = last ? `前回の保存：${fmtWhen(last)}（${daysAgo(last)}）` : 'まだ保存していません。';
-  bk.save.disabled = bk.busy || !isLoaded();
-  bk.save.textContent = bk.busy && !bk.pending ? '保存中…' : 'バックアップを保存';
-  bk.pick.disabled = bk.busy;
-  const p = bk.pending;
+  const p = bk.pending, last = lsNum(LS_BACKUP);
+  bk.home.hidden = !!p;
   bk.preview.hidden = !p;
-  if (!p) return;
-  bk.what.textContent = `${backupWhen(p)}：ファイル ${p.files.length}件・備品 ${p.items.length}件`;
+  bk.cancel.hidden = bk.restore.hidden = !p;
+  bk.close.hidden = !!p;
+  bk.last.textContent = last ? `前回ファイルに残した日時：${fmtWhen(last)}（${daysAgo(last)}）` : 'まだファイルに保存していません。';
+  bk.save.disabled = bk.busy || !isLoaded();
+  bk.pick.disabled = bk.applying;
+  if (!p) { renderVault(); return; }
+  const files = backupFiles(p), mode = backupMode();
+  bk.what.textContent = `${backupWhen(p)}：ファイル ${files.length}件・備品 ${p.items.length}件`;
+  bk.names.textContent = files.slice(0, 6).map((f) => `${f.name}（${f.n}件）`).join('、') + (files.length > 6 ? ` ほか${files.length - 6}件` : '');
+  bk.modes.hidden = !hasData();   // 何も登録していない端末では、選ぶまでもない
   const lines = [];
-  const list = fileList().filter((f) => !f.virtual || itemsOf(f.id).length);
-  if (list.length || state.items.length) lines.push(`この端末のファイル ${list.length}件・備品 ${state.items.length}件は、すべてバックアップの内容に置き換わります。`);
-  const lastChange = hist.list.length ? hist.list[0].at : 0;
-  if (p.savedAt && lastChange > p.savedAt) lines.push(`この端末では、このバックアップの保存より後（${fmtWhen(lastChange)}）にも変更しています。`);
-  lines.push('復元したあとでも、「変更履歴」から元に戻せます。');
+  if (mode === 'add') {
+    lines.push(`ファイル ${files.length}件・備品 ${p.items.length}件を追加します。いまのデータは変わりません。`);
+    const n = addedSchema(p).length - normSchema(state.schema).length;
+    if (n > 0) lines.push(`「項目と計算式」に、バックアップにだけある項目を${n}件追加します。`);
+  } else {
+    const list = fileList().filter((f) => !f.virtual || itemsOf(f.id).length);
+    if (list.length || state.items.length) lines.push(`この端末のファイル ${list.length}件・備品 ${state.items.length}件は、すべてバックアップの内容に置き換わります。`);
+    const lastChange = hist.list.length ? hist.list[0].at : 0;
+    if (p.savedAt && lastChange > p.savedAt) lines.push(`この端末では、このバックアップの保存より後（${fmtWhen(lastChange)}）にも変更しています。`);
+  }
+  lines.push(`${mode === 'add' ? '追加' : '復元'}したあとでも、「変更履歴」から元に戻せます。`);
   bk.effect.textContent = lines.join('\n');
-  bk.restore.disabled = bk.busy || !state.canWrite;
-  bk.cancel.disabled = bk.busy;
-  if (!bk.busy) bk.restore.textContent = '復元する';
+  bk.effect.classList.toggle('warn', mode === 'replace' && hasData());
+  bk.restore.disabled = bk.applying || !state.canWrite;
+  bk.cancel.disabled = bk.applying;
+  if (!bk.applying) bk.restore.textContent = mode === 'add' ? '追加する' : 'この内容に戻す';
+  if (!state.canWrite) bk.error.textContent = '閲覧のみの権限のため、使えません';
+}
+function renderVault() {
+  bk.listSec.hidden = !vault.on;
+  if (!vault.on) return;
+  const LIMIT = 4, cur = isLoaded() ? dataSig(backupData(0)) : '';
+  const shown = bk.all ? vault.list : vault.list.slice(0, LIMIT);
+  const ae = document.activeElement, keep = ae && bk.list.contains(ae) ? [ae.dataset.bk, ae.dataset.id] : null;
+  const act = (kind, x, text, label) => h('button', { type: 'button', class: 'btn btn-sm', 'data-bk': kind, 'data-id': x.id, 'aria-label': `${fmtDay(x.at)}のバックアップ：${label || text}`, text });
+  bk.list.replaceChildren(...shown.map((x) => h('li', { class: 'bk-item' + (x.id === bk.fresh ? ' is-new' : '') },
+    h('div', { class: 'bk-info' },
+      h('span', { class: 'bk-when', text: fmtDay(x.at) }),
+      BK_KIND[x.kind] ? h('span', { class: 'bk-tag', text: BK_KIND[x.kind] }) : null,
+      x.sig === cur ? h('span', { class: 'bk-tag is-now', text: 'いまと同じ内容' }) : null,
+      h('span', { class: 'bk-cnt', text: `ファイル ${x.files}件・備品 ${x.items}件` })),
+    h('div', { class: 'bk-acts' },
+      state.canWrite ? act('use', x, 'この内容に戻す') : null, act('send', x, '送る'), act('out', x, '保存', 'ファイルに保存')))));
+  bk.none.hidden = vault.list.length > 0;
+  bk.more.hidden = vault.list.length <= LIMIT;
+  bk.more.textContent = bk.all ? '少なく表示' : `ほか${vault.list.length - LIMIT}件を表示`;
+  if (keep) {
+    const again = [...bk.list.querySelectorAll('button')].find((n) => n.dataset.bk === keep[0] && n.dataset.id === keep[1]);
+    if (again) again.focus();
+  }
+}
+// 「別のファイルとして追加する」：いまのデータには触れず、ファイルも備品も新しいものとして加える
+const addedSchema = (p) => normSchema(mergeSchema(state.schema, p.schema));   // 同じ項目は、いまの設定を優先
+function addList(p) {
+  const now = Date.now(), ids = new Set(p.files.map((f) => f.id)), to = new Map();
+  const used = new Set(fileList().filter((f) => !f.virtual || itemsOf(f.id).length).map((f) => f.name));
+  const free = (name) => {   // 同じ名前のファイルがあれば「（バックアップ）」を付ける
+    for (let i = 0; ; i++) {
+      const tail = i ? `（バックアップ${i > 1 ? i : ''}）` : '', n = name.slice(0, 40 - tail.length) + tail;
+      if (!used.has(n)) { used.add(n); return n; }
+    }
+  };
+  const src = p.files.slice().sort((a, b) => a.createdAt - b.createdAt);
+  if (!ids.has(MAIN) && p.items.some((it) => !ids.has(it.fileId))) src.unshift(normFile(MAIN, { name: 'ファイル1', ...FILE_DEFAULTS }));
+  const files = src.map((f, i) => {
+    const id = newId();
+    to.set(f.id, id);
+    return { k: 'file', id, to: { ...fileRec(f), name: free(f.name), createdAt: now + i, updatedAt: now } };
+  });
+  const schema = addedSchema(p);
+  return [
+    ...(stableJson(schema) === stableJson(normSchema(state.schema)) ? [] : [{ k: 'schema', id: 'schema', to: schema }]),
+    ...files,
+    ...p.items.map((it) => ({ k: 'item', id: newId(), to: { ...itemRec(it), fileId: to.get(ids.has(it.fileId) ? it.fileId : MAIN) } })),
+  ];
+}
+// 「この内容に戻す」：変わらないものは書き直さない。新しい内容を先に書き、そのあとで不要なものを消す
+function replaceList(p) {
+  const cache = { items: new Map(state.items.map((x) => [x.id, x])), files: new Map(state.files.map((x) => [x.id, x])) };
+  const same = (k, id, to) => stableJson(recNow(k, id, cache)) === stableJson(recOf(k, id, to));
+  const keepItems = new Set(p.items.map((x) => x.id)), keepFiles = new Set(p.files.map((x) => x.id));
+  return [
+    ...(same('schema', 'schema', p.schema) ? [] : [{ k: 'schema', id: 'schema', to: p.schema }]),
+    ...p.files.map((f) => ({ k: 'file', id: f.id, to: fileRec(f) })).filter((c) => !same('file', c.id, c.to)),
+    ...p.items.map((it) => ({ k: 'item', id: it.id, to: itemRec(it) })).filter((c) => !same('item', c.id, c.to)),
+    ...state.items.filter((it) => !keepItems.has(it.id)).map((it) => ({ k: 'item', id: it.id, to: null })),
+    ...state.files.filter((f) => !keepFiles.has(f.id)).map((f) => ({ k: 'file', id: f.id, to: null })),
+  ];
 }
 async function runRestore() {
   const p = bk.pending;
-  if (!p || bk.busy || !state.canWrite) return;
+  if (!p || bk.applying || !state.canWrite) return;
   flushAllQty();
-  bk.busy = true;
+  const mode = backupMode(), word = mode === 'add' ? '追加' : '復元';
+  bk.applying = true;
   bk.error.textContent = '';
-  bk.restore.textContent = '復元中…';
+  bk.restore.textContent = `${word}中…`;
   renderBackup();
   const wasEmpty = !hist.list.length;
   try {
-    // 変わらないものは書き直さない。新しい内容を先に書き、そのあとで不要なものを消す
-    const cache = { items: new Map(state.items.map((x) => [x.id, x])), files: new Map(state.files.map((x) => [x.id, x])) };
-    const same = (k, id, to) => stableJson(recNow(k, id, cache)) === stableJson(recOf(k, id, to));
-    const keepItems = new Set(p.items.map((x) => x.id)), keepFiles = new Set(p.files.map((x) => x.id));
-    const list = [
-      ...(same('schema', 'schema', p.schema) ? [] : [{ k: 'schema', id: 'schema', to: p.schema }]),
-      ...p.files.map((f) => ({ k: 'file', id: f.id, to: fileRec(f) })).filter((c) => !same('file', c.id, c.to)),
-      ...p.items.map((it) => ({ k: 'item', id: it.id, to: itemRec(it) })).filter((c) => !same('item', c.id, c.to)),
-      ...state.items.filter((it) => !keepItems.has(it.id)).map((it) => ({ k: 'item', id: it.id, to: null })),
-      ...state.files.filter((f) => !keepFiles.has(f.id)).map((f) => ({ k: 'file', id: f.id, to: null })),
-    ];
-    const g = await recorded(`バックアップから復元（${backupWhen(p)}したもの）`,
-      () => applyChanges(list, (d, t) => { bk.restore.textContent = `復元中… ${d} / ${t}`; }));
+    if (mode === 'replace' && state.items.length) { try { await vaultAdd('before', backupData(Date.now())); } catch (e) {} }   // 戻す直前の内容も、一覧に残す
+    const list = mode === 'add' ? addList(p) : replaceList(p);
+    const g = await recorded(`バックアップから${word}（${backupWhen(p)}したもの）`,
+      () => applyChanges(list, (d, t) => { bk.restore.textContent = `${word}中… ${d} / ${t}`; }));
     // 変更履歴のない端末（新しい端末など）に復元したときは、バックアップの変更履歴も戻す
-    if (wasEmpty && p.history.length) { hist.list.push(...p.history.filter((e) => e.id !== g.id)); saveHist(); }
-    lsSet(LS_BACKUP, Date.now());   // いまの内容はバックアップと同じ
+    if (mode === 'replace' && wasEmpty && p.history.length) { hist.list.push(...p.history.filter((e) => e.id !== g.id)); saveHist(); }
+    if (mode === 'replace' && p.fromFile) lsSet(LS_BACKUP, Date.now());   // いまの内容は、ファイルのバックアップと同じ
     bk.pending = null;
-    bk.busy = false;
+    bk.applying = false;
     closeDialog(bk.dialog);
     const files = fileList();   // 開いていたファイルが残っていれば、そのまま表示する
-    const show = files.find((f) => f.id === state.currentId) || files[0];
+    const added = mode === 'add' ? list.find((c) => c.k === 'file') : null;
+    const show = files.find((f) => f.id === (added ? added.id : state.currentId)) || files[0];
     if (show) selectFile(show.id); else render();
-    toast(`復元しました（ファイル ${p.files.length}件・備品 ${p.items.length}件）`, '', undoAct(g));
+    toast(`${word}しました（ファイル ${backupFiles(p).length}件・備品 ${p.items.length}件）`, '', undoAct(g));
   } catch (e) {
-    bk.error.textContent = explainError(e) + (db ? '\n途中まで復元されている場合があります。もう一度「復元する」を押すと、バックアップの内容にそろえ直します。' : '');
+    bk.error.textContent = explainError(e) + (db && mode === 'replace' ? '\n途中まで復元されている場合があります。もう一度「この内容に戻す」を押すと、バックアップの内容にそろえ直します。' : '');
   } finally {
-    bk.busy = false;
+    bk.applying = false;
     renderBackup();
     renderBackupBar();
   }
@@ -7007,9 +7443,12 @@ function openBackup() {
   bk.pending = null;
   bk.error.textContent = '';
   bk.msg.textContent = '';
+  bk.fresh = '';
+  bk.all = false;
   renderBackup();
   openDialog(bk.dialog);
   bk.save.focus();
+  vaultLoad().then(() => { if (bk.dialog.open && !bk.pending) renderBackup(); });
 }
 
 // 保存を促す表示：一度も保存していない、または最後の保存から7日以上たって、そのあとに変更がある
@@ -7018,7 +7457,7 @@ function backupDue() {
   const now = Date.now();
   if (lsNum(LS_BACKUP_LATER) > now) return '';
   const last = lsNum(LS_BACKUP);
-  if (!last) return 'バックアップがまだありません。端末の故障やブラウザのデータ削除に備えて、保存しておきましょう。';
+  if (!last) return '端末の外に残すバックアップがまだありません。故障などに備えて、保存しておきましょう。';
   const days = Math.floor((now - last) / DAY_MS);
   const changed = hist.list.length && hist.list[0].at > last;
   return days >= BACKUP_DAYS && changed ? `前回のバックアップから${days}日たっています。そのあとの変更も保存しておきましょう。` : '';
@@ -7033,9 +7472,26 @@ bk.btn.addEventListener('click', openBackup);
 bk.save.addEventListener('click', saveBackup);
 bk.pick.addEventListener('click', () => bk.file.click());
 bk.file.addEventListener('change', () => { const f = bk.file.files[0]; bk.file.value = ''; if (f) pickBackup(f); });
-bk.cancel.addEventListener('click', () => { bk.pending = null; renderBackup(); bk.pick.focus(); });
+bk.cancel.addEventListener('click', () => {
+  const fromFile = bk.pending && bk.pending.fromFile;
+  bk.pending = null;
+  bk.error.textContent = '';
+  renderBackup();
+  (fromFile ? bk.pick : bk.list.querySelector('button') || bk.save).focus();
+});
+bk.modes.addEventListener('change', renderBackup);
+bk.more.addEventListener('click', () => { bk.all = !bk.all; renderBackup(); });
+bk.list.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-bk]');
+  const x = b && vault.list.find((v) => v.id === b.dataset.id);
+  if (!x || bk.applying) return;
+  if (b.dataset.bk === 'use') usePending(() => vaultText(x.id), false);
+  else outBackup(x, b.dataset.bk === 'send');
+});
+// Android のファイルの選択画面は、種類を絞ると、LINE などから受け取ったバックアップが灰色になって選べないことがある。すべて選べるようにする
+if (devKind() === 'android') bk.file.removeAttribute('accept');
 bk.restore.addEventListener('click', runRestore);
-bk.dialog.addEventListener('cancel', (e) => { if (bk.busy) e.preventDefault(); });
+bk.dialog.addEventListener('cancel', (e) => { if (bk.applying) e.preventDefault(); else if (bk.pending) { e.preventDefault(); bk.cancel.click(); } });
 bk.barSave.addEventListener('click', saveBackup);
 bk.barLater.addEventListener('click', () => { lsSet(LS_BACKUP_LATER, Date.now() + DAY_MS); renderBackupBar(); });
 
@@ -7068,7 +7524,7 @@ function setSelecting(on) {
   showBulkConfirm(false);
   render();
   if (state.selecting) (el.rows.querySelector('.sel-box') || bulk.done).focus();
-  else bulk.btn.focus();
+  else (fileMenu.btn.hidden ? el.filterBtn : fileMenu.btn).focus();
 }
 function showBulkConfirm(on) {
   bulk.acts.hidden = on;
@@ -7447,7 +7903,7 @@ function renderInstallDialog() {
   pwa.move.hidden = !move;
   if (move) {
     const n = fileList().filter((f) => !f.virtual || itemsOf(f.id).length).length;
-    pwa.moveWhat.textContent = `この端末のデータ（ファイル ${n}件・備品 ${state.items.length}件）を移すには、下のリンクをコピーしてから、追加したアプリを開き、画面上部の「データを取り込む」を押します。`;
+    pwa.moveWhat.textContent = `この端末のデータ（ファイル ${n}件・備品 ${state.items.length}件）を移すには、下のリンクをコピーしてから、追加したアプリを開き、「データを取り込む」を押します。`;
   }
 }
 // データを移すリンク：「データ共有」のリンクと同じもの（この端末のすべてのデータ）
@@ -7507,7 +7963,7 @@ async function copyMoveLink() {
   if (!pwa.link) return;
   const done = await copyText(pwa.link, pwa.linkIn);
   pwa.copyMsg.textContent = done
-    ? 'コピーしました。ホーム画面に追加したアプリを開き、画面上部の「データを取り込む」を押してください。'
+    ? 'コピーしました。ホーム画面に追加したアプリを開き、「データを取り込む」を押してください。'
     : 'リンクを選択しました。コピーしてから、ホーム画面に追加したアプリで「データを取り込む」を押してください。';
 }
 
@@ -7534,22 +7990,30 @@ async function pasteImport() {
 // iPhone・iPad のホーム画面のアプリでの保存：共有の画面から「"ファイル"に保存」
 async function shareSave(blob, filename) {
   const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
-  let can = false;
-  try { can = typeof navigator.share === 'function' && !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { can = false; }
-  if (!can) { browserDownload(blob, filename); return 'saved'; }
+  const direct = () => { if (IN_APP) return 'inapp'; browserDownload(blob, filename); return 'saved'; };
+  if (!canShareFile(file)) return direct();
   try { await navigator.share({ files: [file] }); return 'saved'; }
   catch (e) {
     if (e && e.name === 'AbortError') return 'declined';
     if (e && e.name === 'NotAllowedError') return askShare(file);   // 作成に時間がかかり、ボタンを押した操作の続きと見なされなかった
-    return 'fail';
+    return direct();   // 前の共有の画面が終わっていないことになっているときなど
   }
 }
-function askShare(file) {
+function canShareFile(file) {
+  if (window.top !== window) return false;
+  try { return typeof navigator.share === 'function' && !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; }
+}
+// 共有の画面を出すボタンを、もう一度押してもらう（send：保存ではなく、相手に送るとき）
+function askShare(file, send) {
   return new Promise((resolve) => {
     let result = 'declined';
     const d = pwa.saveDialog;
     pwa.saveName.textContent = file.name;
     pwa.saveMsg.textContent = '';
+    $('#save-title').textContent = send ? 'バックアップを送る' : 'ファイルの保存';
+    $('#save-how').hidden = !!send;
+    $('#send-how').hidden = !send;
+    pwa.saveGo.textContent = send ? '送る' : '保存する';
     pwa.saveGo.disabled = false;
     pwa.saveGo.onclick = async () => {
       pwa.saveGo.disabled = true;
@@ -7557,7 +8021,7 @@ function askShare(file) {
       try { await navigator.share({ files: [file] }); result = 'saved'; closeDialog(d); }
       catch (e) {
         if (e && e.name === 'AbortError') { result = 'declined'; closeDialog(d); }
-        else pwa.saveMsg.textContent = '保存できませんでした。もう一度「保存する」を押してください';
+        else pwa.saveMsg.textContent = send ? '送れませんでした。もう一度「送る」を押してください' : '保存できませんでした。もう一度「保存する」を押してください';
       } finally { pwa.saveGo.disabled = false; }
     };
     d.addEventListener('close', () => { pwa.saveGo.onclick = null; resolve(result); }, { once: true });
