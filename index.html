@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="6b4285c16e37"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="20d06c0824bf"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +86,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16p
 /* Inputs */
 input[type="text"],input[type="search"],select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 10px;min-height:42px;width:100%;min-width:0}
 input[type="text"]:focus,input[type="search"]:focus,select:focus{border-color:var(--fc);outline:none;box-shadow:0 0 0 3px var(--fc-soft)}
-input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+/* 長くなりうる文字の項目（備考など）：折り返して全体が見える欄。高さは中身に合わせ、6行を超えたら欄の中でスクロール */
+textarea.text-area{display:block;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 10px;min-height:42px;max-height:calc(9em + 18px);width:100%;min-width:0;resize:none;overflow-y:hidden;overflow-wrap:anywhere}
+textarea.text-area:focus{border-color:var(--fc);outline:none;box-shadow:0 0 0 3px var(--fc-soft)}
+textarea.text-area:disabled{opacity:.55}
+.len-note{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+.len-note:empty{display:none}
+.len-note.is-max{color:var(--danger-text);font-weight:700}
 input:disabled,select:disabled{opacity:.55}
 .num-input{text-align:right;font-variant-numeric:tabular-nums}
 
@@ -817,6 +824,11 @@ dialog.modal::backdrop{background:rgba(10,14,18,.5)}
 .title-btn svg{flex:none;opacity:0;color:var(--fc-btn);transform:translateY(1px)}
 tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
 .title-btn:hover .clamp{text-decoration:underline;text-underline-offset:3px}
+/* 「…」で省いた文字：押すと全文を表示（タッチの画面ではポインターを合わせられないため） */
+.clamp.can-open{cursor:pointer}
+.clamp.can-open:hover{text-decoration:underline dotted;text-underline-offset:3px}
+.clamp.can-open:focus-visible{outline:2px solid var(--fc);outline-offset:2px;border-radius:3px}
+.ledger td.is-open .clamp{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible;white-space:normal;text-overflow:clip}
 .title-btn:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
 .to-top:focus-visible{outline:3px solid #ffffff;outline-offset:-5px}
 /* PC：画面の主役は一覧。背ラベル・メニュー・ファイル・お知らせは左の細い欄にまとめ、右は上から下まで台紙にする。
@@ -947,7 +959,9 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   /* 備考を出力に表示するかのチェックは、見出しの右に置いて高さを増やさない */
   .item-wide .field.has-out{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:6px 10px}
   .item-wide .has-out .note-out{display:contents}
-  .item-wide .has-out > input,.item-wide .has-out .note-out-hint{grid-column:1 / -1}
+  .item-wide .has-out > textarea,.item-wide .has-out > .len-note,.item-wide .has-out .note-out-hint{grid-column:1 / -1}
+  .item-wide textarea.text-area{max-height:42px}   /* 15項目を1画面に収めるため、入力していないときは1行（続きは欄の中でスクロール）。入力中は4行まで */
+  .item-wide textarea.text-area:focus{max-height:calc(6em + 18px)}
   .item-wide .has-out .check{grid-column:2;grid-row:1;min-height:0;gap:6px;font-size:13px;line-height:1.3}
   .item-wide .has-out .check input{width:18px;height:18px}
   .item-wide .note-out-of{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -1606,7 +1620,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第3.4版　2026年12月13日</p>
+        <p class="m-meta">第3.5版　2026年12月15日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1792,6 +1806,8 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
             <li>数値項目には、計算式も入力できます。使用できる記号は「＋」「−」「×」（または「*」）「÷」（または「/」）「（ ）」です（例：「12+3」「2.5×4」「(10-2)÷4」）。入力欄の下に計算結果が表示され、登録時には計算結果が保存されます。</li>
             <li>小数も入力できます（例：「2.5」）。入力した小数は、小数点以下4桁まで表示されます。</li>
             <li>数値項目は全角・半角のいずれでも入力できます。桁区切りのカンマ、「円」「¥」などの記号は自動的に除去されます（例：「¥12,800」「12800円」は、いずれも 12800 として登録されます）。</li>
+            <li>文字の項目は、200文字まで入力できます。残りが50文字を切ると、入力欄の下に残りの文字数が表示されます。200文字を超える文章を貼り付けた場合は、入りきらなかった文字数が表示されます。品名以外の文字の項目（備考など）は、入力欄の幅で折り返して全体を表示します。改行は入力できません。</li>
+            <li>出力（PDF・画像）では、長い品名・備考も省略せずにすべて印字します。長い文字が入っている項目は列の幅が広がり、ほかの列は中身が収まる幅になります。1ページに収まらない場合は、次のページに「続き」として印字します。</li>
             <li>登録先のファイルは、入力画面下部の<span class="ui">ファイル</span>で変更できます。</li>
             <li id="m-note-out" tabindex="-1">備考の内容を出力（PDF・Excel・CSV・画像）に表示するかどうかを、備品ごとに選択できます。備考の入力欄の下にある<span class="ui">備考の内容を出力に表示する</span>（初期値はオン）をオフにすると、その備品の備考は空欄で出力されます。備考の列は、設定にかかわらず共通で出力されます。登録後は、修正画面で変更できます。アプリの一覧表には、常に備考の内容が表示されます。</li>
           </ul>
@@ -1886,10 +1902,10 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <h4>6.3　備品が多い場合の表示</h4>
           <ul>
             <li>パソコンでは、一覧表の中だけがスクロールします。列の見出しと合計行（件数を含む）、ファイル名・検索欄は常に表示されます。</li>
-            <li>項目が多く、一覧表が横に収まらない場合は、検索欄の左に「右にも項目 →」と表示されます。一覧表を横にスクロール（下端のスクロールバー、またはShiftキーを押しながらマウスホイール）すると、残りの項目を確認できます。No.と品名は左端に固定され、どの備品の行かが分かります。</li>
+            <li>項目が多く、一覧表が横に収まらない場合は、一覧表の見出しの右端に「右に続き →」と表示されます。一覧表を横にスクロール（下端のスクロールバー、またはShiftキーを押しながらマウスホイール）すると、残りの項目を確認できます。No.と品名は左端に固定され、どの備品の行かが分かります。</li>
             <li>スマートフォンでは、品名と数量を1行目に、その他の項目をその下にまとめた簡潔な表示になります。品名をタップすると修正画面が開きます。削除は修正画面から行います。</li>
             <li>一覧を下へ進むと、画面右下に<span class="ui">一覧の先頭へ</span>が表示されます。クリックすると一覧の先頭に戻り、検索欄にカーソルが移ります。</li>
-            <li>長い品名・備考は2行までを表示します。項目が8つ以上ある場合は、品名以外の文字の項目を1行で表示し、収まらない部分を「…」で省略します。全文は、マウスポインターを合わせるか、修正画面で確認できます。</li>
+            <li>長い品名・備考は2行までを表示します。項目が8つ以上ある場合は、品名以外の文字の項目を1行で表示し、収まらない部分を「…」で省略します。「…」で省略された文字をクリック（タップ）すると全文を表示し、もう一度クリックすると元に戻ります。マウスポインターを合わせても全文を確認できます。</li>
             <li>備品を登録すると、一覧のその行が表示され、一時的に色付けされます。</li>
           </ul>
           <p class="m-note"><span class="m-note-label">補足</span>出力には、検索条件にかかわらず、そのファイルのすべての備品が選択中の並び順で含まれます。絞り込み中は、出力画面で絞り込んだ備品のみを出力することもできます（<a href="#m-pdf" data-jump="m-pdf">7章</a>）。</p>
@@ -3487,10 +3503,10 @@ function rowEl(row, no, C, titleF) {
     const isTitle = titleF && f.id === titleF.id;
     let td;
     if (f.kind === 'text' && isTitle && state.canWrite) {
-      td = h('td', { class: 'c-title', title: c.text.length > 24 ? c.text : null },
+      td = h('td', { class: 'c-title', 'data-f': f.id, title: c.text.length > 24 ? c.text : null },
         h('button', { type: 'button', class: 'title-btn', 'data-act': 'edit', 'data-id': it.id, 'aria-label': `${c.text || '品名なし'}（修正）` },
           h('span', { class: 'clamp', text: c.text }), icon('M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z', 14)));
-    } else if (f.kind === 'text') td = h('td', { class: isTitle ? 'c-title' : 'c-text', 'data-label': isTitle ? null : f.label, title: c.text.length > (isTitle ? 24 : 8) ? c.text : null }, h('span', { class: 'clamp', text: c.text }));
+    } else if (f.kind === 'text') td = h('td', { class: isTitle ? 'c-title' : 'c-text', 'data-f': f.id, 'data-label': isTitle ? null : f.label, title: c.text.length > (isTitle ? 24 : 8) ? c.text : null }, h('span', { class: 'clamp', text: c.text }));
     else if (c.err) td = h('td', { class: 'num', 'data-label': f.label }, h('span', { class: 'cell-err', title: c.err, text: '計算エラー' }));
     else td = h('td', { class: 'num' + (f.kind === 'formula' ? ' c-calc' : ''), text: fmtNum(c.num, f), 'data-label': f.label, 'data-unit': f.unit || null });
     if (!isTitle && !c.err && (f.kind === 'text' ? !c.text : c.num == null)) td.classList.add('is-empty');
@@ -3529,6 +3545,32 @@ function renderSearchNote(viaHits) {
   const names = [...byVia].map(([via, ps]) => `${via}：${ps.join('・')}`).join('／') + (more ? ' など' : '');
   el.searchNote.textContent = `商品名で登録した備品も表示しています（${names}）`;
 }
+// 長い文字：一覧では2行（項目が多いときは1行）までにして「…」で省く。省いたものは押すと全文を表示し、もう一度押すと戻す。
+// 開いた欄は覚えておき、表を描き直しても開いたままにする（このページを開いている間だけ）
+const openCells = new Set();
+const cellKey = (td) => `${td.closest('tr[data-id]').dataset.id}|${td.dataset.f}`;
+let cutFrame = 0;
+function markCutSoon() { cancelAnimationFrame(cutFrame); cutFrame = requestAnimationFrame(markCut); }
+function markCut() {
+  for (const td of el.rows.querySelectorAll('td[data-f]')) {
+    const sp = td.querySelector(':scope > .clamp');
+    if (!sp || !sp.textContent) continue;
+    const open = openCells.has(cellKey(td));
+    td.classList.toggle('is-open', open);
+    const cut = open || sp.scrollHeight > sp.clientHeight + 1 || sp.scrollWidth > sp.clientWidth + 1;
+    sp.classList.toggle('can-open', cut);
+    if (cut) { sp.setAttribute('role', 'button'); sp.tabIndex = 0; sp.setAttribute('aria-expanded', String(open)); }
+    else { sp.removeAttribute('role'); sp.removeAttribute('tabindex'); sp.removeAttribute('aria-expanded'); }
+  }
+}
+function toggleCell(sp) {
+  const k = cellKey(sp.closest('td[data-f]'));
+  if (openCells.has(k)) openCells.delete(k); else openCells.add(k);
+  markCut();
+}
+let cutTimer = 0;
+window.addEventListener('resize', () => { clearTimeout(cutTimer); cutTimer = setTimeout(markCut, 150); });
+
 function renderTable(cur, rows, C) {
   if (!isLoaded() || !cur || !rows.length) renderSearchNote([]);
   if (!isLoaded() || !cur) { el.sheet.classList.remove('has-foot'); el.tableWrap.hidden = true; setEmpty('読み込み中'); return; }
@@ -3565,6 +3607,7 @@ function renderTable(cur, rows, C) {
   // 検索中・まとめて操作中は、たたんだ種類も開いて表示する（見つけた備品・選ぶ備品が隠れないように）
   const grouped = state.group ? withGroupHeads(shown, C, cols, { fileId: cur.id, selOn, titleF, canFold: !match && !selOn, why: selOn ? 'まとめて操作中' : '検索中' }) : shown;
   el.rows.replaceChildren(...grouped.map((r) => r.grp || rowEl(r, numbering.get(r.it.id), C, titleF)));
+  markCutSoon();
   if (keepQty) {
     const n = el.rows.querySelector(`.qty-in[data-id="${CSS.escape(keepQty.id)}"]`);
     if (n) { n.value = keepQty.value; n.focus({ preventScroll: true }); try { n.setSelectionRange(keepQty.s, keepQty.e); } catch (e) {} }
@@ -4036,6 +4079,28 @@ function evalArith(s) {
 const numInputError = (f, r) => (r.zero ? `${f.label}：0で割ることはできません` : `${f.label}は数値か計算式（例：12+3、2.5×4）で入力してください`);
 
 function itemInput(f) { return document.getElementById('if-' + f.id); }
+const TEXT_MAX = 200;   // 文字の項目に入る文字数
+const textInputs = () => [...el.itemFields.querySelectorAll('input[id^="if-"], textarea[id^="if-"]')];
+// 欄の高さを中身に合わせる（上限は CSS の max-height。超えたら欄の中でスクロール）
+function fitArea(t) {
+  t.style.height = 'auto';
+  const want = t.scrollHeight + t.offsetHeight - t.clientHeight;
+  t.style.height = want + 'px';
+  t.style.overflowY = want > (parseFloat(getComputedStyle(t).maxHeight) || Infinity) + 1 ? 'auto' : 'hidden';
+}
+// 残りの文字数：残り50文字を切ったら出す。貼り付けで入りきらなかったときは、その文字数を知らせる
+function lenNote(t) {
+  const p = document.getElementById('if-len-' + t.id.slice(3));
+  if (!p) return;
+  const n = t.value.length, cut = Number(t.dataset.cut || 0);
+  p.classList.toggle('is-max', cut > 0 || n >= TEXT_MAX);
+  p.textContent = cut > 0 ? `${TEXT_MAX}文字を超えた分（${cut}文字）は入りませんでした` : n >= TEXT_MAX ? `${TEXT_MAX}文字までです` : n > TEXT_MAX - 50 ? `あと${TEXT_MAX - n}文字` : '';
+}
+function fitText() {
+  if (!el.itemDialog.open) return;
+  for (const t of el.itemFields.querySelectorAll('textarea.text-area')) fitArea(t);
+  for (const t of el.itemFields.querySelectorAll('[id^="if-"][maxlength]')) lenNote(t);
+}
 
 function readItemForm(C) {
   const values = {}, errors = [];
@@ -4077,6 +4142,7 @@ function syncNoteOut() {
 
 function updateItemCalc() {
   syncNoteOut();
+  if (el.itemDialog.open) fitText(); else requestAnimationFrame(fitText);   // 開く直前は大きさを測れないので、開いたあとに合わせる
   const C = calc();
   const { values } = readItemForm(C);
   const res = computeRow(values, C);
@@ -4120,8 +4186,12 @@ function openItemDialog(id) {
     const raw = it ? it.values[f.id] : undefined;
     const label = h('label', { for: 'if-' + f.id }, f.label, f.required ? h('span', { class: 'req', text: '必須' }) : null);
     if (f.kind === 'text') {
-      return h('div', { class: 'field wide' + (titleF && f.id === titleF.id ? ' is-title' : '') + (isNoteField(f) ? ' has-out' : '') }, label,
-        h('input', { type: 'text', id: 'if-' + f.id, maxlength: '200', value: raw == null ? '' : String(raw) }),
+      // 品名は1行の欄。ほかの文字の項目（備考など）は、長くても全体が見えるよう折り返す欄にする（改行は入れない）
+      const isT = titleF && f.id === titleF.id, v = raw == null ? '' : String(raw);
+      return h('div', { class: 'field wide' + (isT ? ' is-title' : '') + (isNoteField(f) ? ' has-out' : '') }, label,
+        isT ? h('input', { type: 'text', id: 'if-' + f.id, maxlength: String(TEXT_MAX), value: v, 'aria-describedby': 'if-len-' + f.id })
+          : h('textarea', { id: 'if-' + f.id, class: 'text-area', maxlength: String(TEXT_MAX), rows: 1, enterKeyHint: 'done', value: v, 'aria-describedby': 'if-len-' + f.id }),
+        h('p', { class: 'len-note', id: 'if-len-' + f.id, 'aria-live': 'polite' }),
         isNoteField(f) ? noteOutRow(f, !(it && noteHidden(it, f))) : null);
     }
     if (f.kind === 'number') {
@@ -4148,13 +4218,49 @@ function openItemDialog(id) {
 }
 
 el.itemFields.addEventListener('input', (e) => {
-  if (e.target.matches('input')) { e.target.removeAttribute('aria-invalid'); updateItemCalc(); }
+  const t = e.target;
+  if (t.tagName === 'TEXTAREA') {
+    if (/[\r\n]/.test(t.value)) {   // 改行は入れない（1行の文字として出力や共有に使うため）
+      const at = t.value.slice(0, t.selectionStart).replace(/\s*[\r\n]+\s*/g, ' ');
+      t.value = (at + t.value.slice(t.selectionStart).replace(/\s*[\r\n]+\s*/g, ' ')).slice(0, TEXT_MAX);
+      t.setSelectionRange(Math.min(at.length, t.value.length), Math.min(at.length, t.value.length));
+    }
+    fitArea(t);
+  }
+  if (t.matches('[id^="if-"][maxlength]')) { if (t.dataset.cutKeep) delete t.dataset.cutKeep; else delete t.dataset.cut; lenNote(t); }
+  if (t.matches('input, textarea')) { t.removeAttribute('aria-invalid'); updateItemCalc(); }
 });
+// 貼り付け：入りきらない分があれば知らせる。改行は空白にする
+el.itemFields.addEventListener('paste', (e) => {
+  const t = e.target;
+  if (!t.matches || !t.matches('[id^="if-"][maxlength]')) return;
+  const raw = (e.clipboardData && e.clipboardData.getData('text')) || '';
+  const one = raw.replace(/\s*[\r\n]+\s*/g, ' ');
+  const room = TEXT_MAX - (t.value.length - Math.abs((t.selectionEnd || 0) - (t.selectionStart || 0)));
+  if (one.length > room) { t.dataset.cut = String(one.length - Math.max(0, room)); t.dataset.cutKeep = '1'; }
+  if (one !== raw && t.tagName === 'TEXTAREA') {
+    e.preventDefault();
+    t.setRangeText(one.slice(0, Math.max(0, room)), t.selectionStart, t.selectionEnd, 'end');
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
+// 折り返す欄でも、Enter はほかの欄と同じく登録・保存（日本語の変換を確定するEnterは除く）
+el.itemFields.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'TEXTAREA' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  const b = el.itemSaveNext.hidden ? el.itemSave : el.itemSaveNext;
+  if (!b.disabled) el.itemForm.requestSubmit(b);
+});
+window.addEventListener('resize', () => fitText());
+// 入力中だけ欄を高くする画面（項目が多いとき）があるので、入ったとき・出たときに高さを合わせ直す
+el.itemFields.addEventListener('focusin', (e) => { if (e.target.tagName === 'TEXTAREA') fitArea(e.target); });
+el.itemFields.addEventListener('focusout', (e) => { if (e.target.tagName === 'TEXTAREA') fitArea(e.target); });
 
 el.itemForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!itemCtx || !state.canWrite) return;
-  const keepOpen = e.submitter && e.submitter.id === 'item-save-next';
+  // 修正の画面では「続けて登録」は隠れている。Enter で隠れたボタンが押されたことになっても、保存して閉じる
+  const keepOpen = e.submitter && e.submitter.id === 'item-save-next' && !el.itemSaveNext.hidden;
   const C = calc();
   const { values, errors } = readItemForm(C);
   el.itemFields.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
@@ -4186,7 +4292,7 @@ el.itemForm.addEventListener('submit', async (e) => {
     render();
     if (keepOpen) {
       // 複製のときは同じ内容を残して、続けて別の備品として登録できるようにする
-      if (!itemCtx.dupOf) { el.itemFields.querySelectorAll('input[id^="if-"]').forEach((x) => { x.value = ''; }); setFormHide([]); }
+      if (!itemCtx.dupOf) { textInputs().forEach((x) => { x.value = ''; delete x.dataset.cut; }); setFormHide([]); }
       el.itemError.textContent = '';
       el.itemNote.textContent = itemCtx.dupOf ? '登録しました。同じ内容が残っているので、違うところを直して続けて登録できます。' : '';
       updateItemCalc();
@@ -4648,6 +4754,7 @@ const GOTHIC = '"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo"
 const P_INK = '#1b1f23', P_SUB = '#4f5862', P_LINE = '#c3cad0', P_HEAD = '#eceff2', P_SOFT = '#f4f6f8';
 const ROW = { padX: 2, padY: 1.9, minRow: 7.6, lhName: 4.3, lhText: 3.8, totalH: 9.5 };
 const FIXED_GLYPHS = 'No.0123456789,-¥…／（）作成確認承認件数合計エラー続き作成日年月 /　';
+const NO_LINE_END = '（「『【〔〈《([{‘“';   // 行の終わりに置かない文字（開きかっこ）
 const NO_LINE_START = '、。，．・：；？！ー）」』】〕〉》’”ぁぃぅぇぉっゃゅょァィゥェォッャュョ';
 
 function painter(ctx) {
@@ -4666,7 +4773,7 @@ function painter(ctx) {
   };
 }
 
-// 文字単位で折り返し（行頭禁則は簡易対応）。maxLines を超えたら末尾を「…」に
+// 文字単位で折り返し（行頭・行末の禁則は簡易対応）。maxLines を超えたら末尾を「…」に
 function wrapText(g, text, maxW, maxLines) {
   const chars = Array.from(String(text || '').replace(/\s+/g, ' ').trim());
   if (!chars.length) return [];
@@ -4674,7 +4781,13 @@ function wrapText(g, text, maxW, maxLines) {
   let cur = '';
   for (const ch of chars) {
     const next = cur + ch;
-    if (cur && g.width(next) > maxW && !NO_LINE_START.includes(ch)) { lines.push(cur); cur = ch === ' ' ? '' : ch; }
+    if (cur && g.width(next) > maxW && !NO_LINE_START.includes(ch)) {
+      const arr = Array.from(cur);
+      let carry = '';
+      while (arr.length > 1 && NO_LINE_END.includes(arr[arr.length - 1])) carry = arr.pop() + carry;   // 開きかっこは次の行へ
+      lines.push(arr.join(''));
+      cur = carry + (ch === ' ' ? '' : ch);
+    }
     else cur = next;
   }
   if (cur) lines.push(cur);
@@ -4705,16 +4818,64 @@ function pdfGeom(orient, size = 'A4') {
   return { orient: land ? 'landscape' : 'portrait', PW, PH, left: 15, right: PW - 15, limit: PH - 16, footY: PH - 8, firstTop: 64, contTop: 27 };
 }
 
-function pdfColumns(C, G) {
+function pdfColumns(C, G, rows = [], g = null) {
   const fields = pdfFields(C);
   const noW = 10;
   const avail = G.right - G.left - noW;
   const weight = (f) => (f.kind === 'text' ? (f.id === 'name' ? 3.2 : 2) : 1.3);
   const sum = fields.reduce((s, f) => s + weight(f), 0) || 1;
-  const cols = [{ label: 'No.', w: noW }].concat(fields.map((f) => ({ f, label: unitLabel(f), w: (avail * weight(f)) / sum })));
+  let ws = fields.map((f) => (avail * weight(f)) / sum);
+  if (g && rows.length) {
+    // 中身を1行で書いたときの幅（数値は合計も含める）
+    const totals = totalsOf(rows, C), pad = ROW.padX * 2 + 0.5;
+    const want = fields.map((f) => {
+      let m = 0;
+      if (f.kind === 'text') {
+        g.font(f.id === 'name' ? 9 : 8, 400);
+        for (const r of rows) { const t = cellOf(r, f).text; if (t) m = Math.max(m, g.width(t.replace(/\s+/g, ' '))); }
+      } else {
+        g.font(9, 700);
+        for (const r of rows) { const cv = cellOf(r, f); if (!cv.err && cv.num != null) m = Math.max(m, g.width(fmtNum(cv.num, f))); }
+        const t = totals.get(f.id);
+        if (t) m = Math.max(m, g.width(fmtNum(t.sum, f) || '0'));
+      }
+      return m + pad;
+    });
+    // 3行ほどで収まらない文字の項目があるときだけ、中身に合わせて幅を配り直す（ふだんは従来どおりの幅）。
+    // 数値の列は中身の幅を確保し、文字の列は長いものから同じ幅まで縮める。短い文字（保管場所など）は1行のまま
+    if (fields.some((f, i) => f.kind === 'text' && want[i] - pad > 2.7 * (ws[i] - pad))) {
+      const minW = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], f.id === 'name' ? 28 : 22) : want[i]));
+      const fixed = fields.reduce((s, f, i) => s + (f.kind === 'text' ? 0 : want[i]), 0);
+      const textW = (L) => fields.reduce((s, f, i) => s + (f.kind === 'text' ? Math.min(want[i], Math.max(minW[i], L)) : 0), 0);
+      let lo = 0, hi = avail;
+      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (fixed + textW(mid) > avail) hi = mid; else lo = mid; }
+      let out = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], Math.max(minW[i], lo)) : want[i]));
+      const total = out.reduce((a, b) => a + b, 0);
+      if (total > avail) out = out.map((w) => (w * avail) / total);   // 項目がとても多く、最小の幅でも収まらないとき
+      else out = out.map((w, i) => w + ((avail - total) * weight(fields[i])) / sum);
+      ws = out;
+    }
+  }
+  const cols = [{ label: 'No.', w: noW }].concat(fields.map((f, i) => ({ f, label: unitLabel(f), w: ws[i] })));
   let x = G.left;
   for (const c of cols) { c.x = x; x += c.w; }
   return cols;
+}
+
+function splitRow(r, room) {
+  let tailH = ROW.minRow;
+  const head = [], tail = [];
+  for (const c of r.cells) {
+    if (c.lines) {
+      const lh = c.big ? ROW.lhName : ROW.lhText, n = Math.max(1, Math.floor((room - ROW.padY * 2) / lh));
+      head.push({ lines: c.lines.slice(0, n), big: c.big });
+      const rest = c.lines.slice(n);
+      tail.push({ lines: rest, big: c.big });
+      tailH = Math.max(tailH, rest.length * lh + ROW.padY * 2);
+    } else if (c.no != null) { head.push(c); tail.push({ no: '続き' }); }
+    else { head.push(c); tail.push({ blank: true }); }
+  }
+  return [{ cells: head, h: room }, { cells: tail, h: tailH }];
 }
 
 function layoutPdf(rows, cols, g, G) {
@@ -4729,7 +4890,7 @@ function layoutPdf(rows, cols, g, G) {
       if (c.f.kind === 'text') {
         const big = c.f.id === 'name';
         g.font(big ? 9 : 8, 400);
-        const lines = wrapText(g, cv.text, c.w - ROW.padX * 2, 3);
+        const lines = wrapText(g, cv.text, c.w - ROW.padX * 2, Infinity);   // 帳票なので省かない
         h = Math.max(h, lines.length * (big ? ROW.lhName : ROW.lhText) + ROW.padY * 2);
         return { lines, big };
       }
@@ -4747,7 +4908,15 @@ function layoutPdf(rows, cols, g, G) {
   };
   for (const r of prepared) {
     if (y + r.h > G.limit && page.rows.length) turn();
-    r.y = y; page.rows.push(r); y += r.h;
+    // 1ページに収まらないほど長い行は、ページの終わりで分けて、次のページに「続き」として印字する
+    let rest = r;
+    while (y + rest.h > G.limit) {
+      const [head, tail] = splitRow(rest, G.limit - y);
+      head.y = y; page.rows.push(head); y += head.h;
+      turn();
+      rest = tail;
+    }
+    rest.y = y; page.rows.push(rest); y += rest.h;
   }
   const hasTotals = cols.some((c) => c.f && c.f.total && c.f.kind !== 'text');
   if (hasTotals) {
@@ -4824,6 +4993,8 @@ function drawRow(g, r, cols, G) {
   const mid = r.y + r.h / 2;
   r.cells.forEach((cell, i) => {
     const c = cols[i];
+    if (cell.blank) return;
+    if (cell.no === '続き') { g.font(7, 400); g.color(P_SUB); g.text(cell.no, c.x + c.w / 2, r.y + ROW.padY + 2, 'center'); return; }
     if (cell.no != null) { g.font(8.5, 400); g.color(P_SUB); g.text(cell.no, c.x + c.w / 2, mid, 'center'); return; }
     if (cell.lines) {
       const lh = cell.big ? ROW.lhName : ROW.lhText;
@@ -4905,7 +5076,6 @@ async function renderPages(file, rows, C, opts = {}) {
   const meta = pdfMeta(file, opts);
   const q = QUALITY[opts.quality] || QUALITY.std;
   const G = pdfGeom(resolveOrient(opts.orient || file.orient || 'auto', C), opts.size || 'A4');
-  const cols = pdfColumns(C, G);
   const totals = totalsOf(rows, C);
   const summary = [{ label: '件数', value: `${num(rows.length)}件` }].concat(
     C.schema.filter((f) => totals.has(f.id)).map((f) => ({ label: f.label, value: `${fmtNum(totals.get(f.id).sum, f) || '0'}${f.unit}` })));
@@ -4913,7 +5083,9 @@ async function renderPages(file, rows, C, opts = {}) {
   const sample = [meta.title, meta.org, meta.dateJa, FIXED_GLYPHS, ...C.schema.map((f) => unitLabel(f)), ...texts].join('');
   await ensureFonts(sample);
   MMPX = q.dpi / 25.4;
-  const lay = layoutPdf(rows, cols, painter(document.createElement('canvas').getContext('2d')), G);
+  const pg = painter(document.createElement('canvas').getContext('2d'));
+  const cols = pdfColumns(C, G, rows, pg);   // 文字の幅を測るので、字体を読み込んでから
+  const lay = layoutPdf(rows, cols, pg, G);
   if (opts.maxHeightPx) {
     const totalMm = lay.pages.length * G.PH + (lay.pages.length - 1) * 6;
     MMPX = Math.min(MMPX, opts.maxHeightPx / totalMm);
@@ -5031,7 +5203,14 @@ async function buildXlsx(file, rows, C, opts = {}) {
       cell.z = extra > 0 ? '#,##0.' + '0'.repeat(d + extra) : fixed;
     }
   });
-  ws['!cols'] = [{ wch: 6 }, ...fields.map((f) => ({ wch: f.kind === 'text' ? (f.id === 'name' ? 30 : 20) : 13 }))];
+  const wide = (s) => { let n = 0; for (const ch of String(s)) n += ch.charCodeAt(0) > 0xff ? 2 : 1; return n; };   // 全角は2文字分
+  const wchOf = (f) => {
+    if (f.kind !== 'text') return 13;
+    let m = 0;
+    for (const r of rows) { const v = plainValue(r, f); if (typeof v === 'string') m = Math.max(m, wide(v)); }
+    return f.id === 'name' ? Math.min(60, Math.max(30, m + 2)) : Math.min(80, Math.max(20, m + 2));
+  };
+  ws['!cols'] = [{ wch: 6 }, ...fields.map((f) => ({ wch: wchOf(f) }))];
   const wb = X.utils.book_new();
   const sheetName = (file.name.replace(/[\[\]:*?\/\\]/g, '_').slice(0, 31)) || '備品一覧';
   X.utils.book_append_sheet(wb, ws, sheetName);
@@ -7596,6 +7775,10 @@ el.thead.addEventListener('change', (e) => {
   render();
 });
 el.rows.addEventListener('change', (e) => { if (e.target.classList.contains('sel-box')) toggleSel(e.target.dataset.id, e.target.checked); });
+el.rows.addEventListener('click', (e) => { const sp = e.target.closest('.clamp.can-open'); if (sp && !state.selecting) toggleCell(sp); });
+el.rows.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('can-open')) { e.preventDefault(); toggleCell(e.target); }
+});
 // 選んでいる間は、行（カード）のどこを押しても選べる。品名を押したときも、修正の画面ではなく選択にする
 el.rows.addEventListener('click', (e) => {
   if (!state.selecting) return;
@@ -7764,7 +7947,7 @@ const LS_DRAFT = 'bihin-daicho:draft';
 const idraft = { timer: 0, base: '', bar: $('#if-draft'), text: $('#if-draft-text'), restore: $('#if-draft-restore'), discard: $('#if-draft-discard'), pending: null };
 function formSnapshot() {
   const values = {};
-  el.itemFields.querySelectorAll('input[id^="if-"]').forEach((x) => { values[x.id.slice(3)] = x.value; });
+  textInputs().forEach((x) => { values[x.id.slice(3)] = x.value; });
   return { values, fileId: el.itemFile.value, hide: formHide() };
 }
 const draftHide = (d) => hidePart(d.hide).hide || [];   // 以前の版の下書きには hide がない
@@ -7804,7 +7987,7 @@ function restoreDraft(d) {
   if (!d) return;
   for (const [k, v] of Object.entries(d.values)) {
     const inp = document.getElementById('if-' + k);
-    if (inp && inp.tagName === 'INPUT' && typeof v === 'string') inp.value = v.slice(0, 200);
+    if (inp && (inp.tagName === 'INPUT' || inp.tagName === 'TEXTAREA') && typeof v === 'string') inp.value = v.slice(0, TEXT_MAX);
   }
   setFormHide(draftHide(d));
   if (d.fileId && [...el.itemFile.options].some((o) => o.value === d.fileId)) el.itemFile.value = d.fileId;
