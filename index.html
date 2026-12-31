@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="20d06c0824bf"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>備品台帳</title><meta name="description" content="備品の名称・金額・個数をファイルごとに登録し、PDF・Excel・CSV・画像で出力できる備品台帳"><meta name="theme-color" content="#2d6cbd"><meta name="app-build" content="9f116cdaf64d"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='1' y='27' width='28' height='1.9' rx='.95' fill='%23b8c2cc'/%3E%3Crect x='2.5' y='6' width='7.5' height='21' rx='2' fill='%233b7bd4'/%3E%3Crect x='11.25' y='3' width='7.5' height='24' rx='2' fill='%2334a271'/%3E%3Crect x='20' y='8' width='7.5' height='19' rx='2' fill='%23ec8a32'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="備品台帳"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>備品台帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,6 +284,7 @@ th.c-act{background:var(--fc-soft)}
 .confirm-text{font-size:14px;font-weight:700;color:var(--danger-text);margin-right:4px}
 tfoot td{background:var(--fc-soft);color:var(--ink);font-weight:700;border-top:3px double var(--fc);border-bottom:0;font-size:17px}
 tfoot .ft-label{font-family:var(--round);color:var(--fc-ink);font-size:16px}
+.ft-count{margin-left:.5em;color:var(--ink);font-variant-numeric:tabular-nums}
 .empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r-lg);padding:28px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
 .empty > svg{flex:none;color:var(--fc)}
 .empty-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -999,7 +1000,7 @@ tbody tr:hover .title-btn svg,.title-btn:focus-visible svg{opacity:.8}
   .ledger tbody td[data-label]::before{font-size:12px}
   .ledger td[data-unit]::after{content:attr(data-unit);font-size:12px;font-weight:400;color:var(--ink-2)}
   /* first line: name and quantity (the name takes the rest of the line, so the details always start on a new line) */
-  .ledger .c-title{order:-2;display:block;flex:1 1 calc(100% - 152px);min-width:0;margin:0;padding:0;border:0;font-size:17px;line-height:1.4}
+  .ledger .c-title{order:-2;display:block;flex:1 1 max(var(--title-min, 0px), calc(100% - max(152px, var(--qty-w, 0px))));min-width:0;margin:0;padding:0;border:0;font-size:17px;line-height:1.4}
   .ledger td.c-qty{order:-1;flex:0 0 auto;padding:0 0 2px}
   .ledger td.c-qty::before{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .ledger .c-text{flex:1 1 100%;min-width:0}
@@ -1620,7 +1621,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
     </div>
     <div class="manual-body" id="manual-body">
       <div class="manual-inner">
-        <p class="m-meta">第3.5版　2026年12月15日</p>
+        <p class="m-meta">第3.6版　2026年12月31日</p>
         <p class="m-lead" id="m-top" tabindex="-1">本書は、備品台帳（以下「本アプリ」）の操作方法を説明するものです。初めて利用する方は、「1 はじめに」と「2 画面構成」からお読みください。</p>
 
         <nav class="m-toc" aria-label="目次">
@@ -1733,7 +1734,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td class="c-n">10</td><td><span class="ui">出力</span></td><td>表示中のファイルを出力します。形式（PDF・Excel・CSV・画像）や用紙サイズを選択できます（<a href="#m-pdf" data-jump="m-pdf">7章</a>）。</td></tr>
               <tr><td class="c-n">11</td><td><span class="ui">その他</span></td><td><span class="ui">まとめて操作</span>（<a href="#m-bulk" data-jump="m-bulk">5.2</a>）と<span class="ui">ファイル設定</span>（<a href="#m-filesettings" data-jump="m-filesettings">3.3</a>）を開きます。スマートフォンでは「…」と表示されます。</td></tr>
               <tr><td class="c-n">12</td><td>一覧表</td><td>登録済みの備品です。数量は「−」「＋」または数値の直接入力で調整できます。行末の鉛筆アイコンで修正、ごみ箱アイコンで削除します（<a href="#m-edit" data-jump="m-edit">5章</a>）。</td></tr>
-              <tr><td class="c-n">13</td><td>合計行</td><td>件数と、「合計」を有効にした項目の合計を表示します。スマートフォンでは、一覧の上にも集計欄を表示します。</td></tr>
+              <tr><td class="c-n">13</td><td>合計行</td><td>件数（登録した備品の数）と、「合計」を有効にした項目の合計を表示します。数量は合計しません。スマートフォンでは、一覧の上にも集計欄を表示します。</td></tr>
             </tbody>
           </table>
           <h4>メニューの内容</h4>
@@ -1804,6 +1805,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
           <ul>
             <li>入力が必須の項目は<span class="ui">品名</span>のみです。その他の項目は省略でき、数量は登録後に一覧表で調整できます（<a href="#m-edit" data-jump="m-edit">5章</a>）。</li>
             <li>数値項目には、計算式も入力できます。使用できる記号は「＋」「−」「×」（または「*」）「÷」（または「/」）「（ ）」です（例：「12+3」「2.5×4」「(10-2)÷4」）。入力欄の下に計算結果が表示され、登録時には計算結果が保存されます。</li>
+            <li>数量などを分数で入力した場合（例：「1/2」「1と1/2」「2分の1」）は、一覧・修正画面・出力（PDF・画像・Excel）でも、入力したとおりの分数で表示します。計算には小数（1/2なら0.5）を使います。一覧の「＋」「−」で増減すると、分数のまま1ずつ増減します（例：「1/2」→「1と1/2」）。CSVには小数で出力します。</li>
             <li>小数も入力できます（例：「2.5」）。入力した小数は、小数点以下4桁まで表示されます。</li>
             <li>数値項目は全角・半角のいずれでも入力できます。桁区切りのカンマ、「円」「¥」などの記号は自動的に除去されます（例：「¥12,800」「12800円」は、いずれも 12800 として登録されます）。</li>
             <li>文字の項目は、200文字まで入力できます。残りが50文字を切ると、入力欄の下に残りの文字数が表示されます。200文字を超える文章を貼り付けた場合は、入りきらなかった文字数が表示されます。品名以外の文字の項目（備考など）は、入力欄の幅で折り返して全体を表示します。改行は入力できません。</li>
@@ -1866,7 +1868,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
         <section class="m-sec" aria-labelledby="m-find">
           <h3 id="m-find" tabindex="-1"><span class="m-num">6</span>一覧の検索・並べ替え・絞り込み</h3>
           <ul>
-            <li><strong>検索</strong>：検索欄に語句を入力すると、文字項目（品名、備考等）にその語句を含む備品のみを表示します。絞り込み中は合計行が「合計（n件）」と表示され、表示中の備品のみを集計します。</li>
+            <li><strong>検索</strong>：検索欄に語句を入力すると、文字項目（品名、備考等）にその語句を含む備品のみを表示します。絞り込み中は合計行の件数が表示中の備品の数になり、表示中の備品のみを集計します。</li>
             <li><strong>表記の違い</strong>：ひらがな・カタカナ、全角・半角、大文字・小文字、伸ばす音（「プリンター」「プリンタ」）、ハイフン・空白の有無は区別せずに検索します。また、よく使う備品の言い換え（例：「パソコン」と「PC」、「椅子」「いす」「チェア」、「机」「デスク」、「モニター」「ディスプレイ」、「複合機」「コピー機」）も同じものとして検索します。医療・看護の現場でよく使う言い換え（例：「SpO2」「サチュレーション」と「パルスオキシメーター」、「点滴台」「IVスタンド」と「点滴スタンド」、「ステート」と「聴診器」、「アンビュー」と「バッグバルブマスク」、「バルーンカテーテル」と「膀胱留置カテーテル」、「Pトイレ」と「ポータブルトイレ」、「ME機器」と「医療機器」、「皮下注」「筋注」と「注射器」、「ダーマトスコープ」と「ダーモスコープ」）にも対応しています。</li>
             <li><strong>商品名</strong>：病棟でよく登録される物は、一般名で検索すると、商品名で登録した備品も表示します（例：「血圧計」でエレマーノ、「SpO2」でパルソックス、「輸液ポンプ」でテルフュージョン、「紫外線治療器」でジェイトラック、「ラベルプリンター」でテプラ）。皮膚科などで使う治療機器・創傷被覆材や、パソコン・事務機器・家電の主な商品名も対象です。商品名で一致した備品は、候補に「血圧計の商品名」のように表示され、一覧の上にも「商品名で登録した備品も表示しています」と表示されます。商品名で検索した場合は、その商品のみを表示します。</li>
             <li><strong>入力の途中</strong>：登録済みの言葉は、読みや漢字の途中まで入力した段階（例：「けつあつ」「血圧」）から、該当する備品と商品名を表示します。</li>
@@ -1979,7 +1981,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td>種類</td><td>「文字」「数値」「計算式」から選択します。品名は「文字」で固定です。登録時に入力が必須となるのは品名のみで、その他の項目は省略できます。</td></tr>
               <tr><td>単位</td><td>見出しに併記されます（円、個、% など）。</td></tr>
               <tr><td>小数</td><td>表示する小数点以下の桁数です。</td></tr>
-                            <tr><td>合計</td><td>有効にすると、集計欄および合計行に合計を表示します。</td></tr>
+                            <tr><td>合計</td><td>有効にすると、集計欄および合計行に合計を表示します。数量は、画面では合計せずに件数を表示し、出力（PDF・Excel）ではこの設定どおりに合計します。</td></tr>
               <tr><td>PDF</td><td>有効にすると、PDF・画像の帳票に列として出力します。Excel・CSVには常にすべての項目を出力します。</td></tr>
             </tbody>
           </table>
@@ -2178,7 +2180,7 @@ dialog.manual .modal-head h2{font-family:var(--font);font-size:19px;letter-spaci
               <tr><td>QRコードの画像を読み取れない</td><td>送る途中で画像が大きく縮小された、またはQRコードの一部が欠けている</td><td>送る側で<span class="ui">画像で保存</span>した画像を、高画質（オリジナル）で送ってもらってください。読み取れない場合は、リンクを使用してください。</td></tr>
               <tr><td>「このアプリのQRコードではありません」と表示される</td><td>本アプリ以外で作成されたQRコードを読み取った</td><td>送る側の<span class="ui">データ共有</span>で表示したQRコードを読み取ってください。</td></tr>
               <tr><td>画面下部に「アプリの新しい版が公開されました」と表示される</td><td>公開版が更新された</td><td><span class="ui">再読み込み</span>をクリックしてください。登録内容はそのまま残ります。</td></tr>
-              <tr><td>数量の欄に入力した値が元に戻る</td><td>数値・計算式として読めない文字、0での割り算、または負の数を入力した</td><td>0以上の数値、または「＋」「−」「×」「÷」「（ ）」を使った計算式を入力してください。全角でも入力できます。</td></tr>
+              <tr><td>数量の欄に入力した値が元に戻る</td><td>数値・計算式として読めない文字、0での割り算、または負の数を入力した</td><td>0以上の数値、分数（「1/2」「2分の1」など）、または「＋」「−」「×」「÷」「（ ）」を使った計算式を入力してください。全角でも入力できます。</td></tr>
               <tr><td>リンクを開いても取り込みの画面が出ない</td><td>リンクが途中で切れている、またはLINE等のアプリ内のブラウザで開いている</td><td>リンクをもう一度送ってもらうか、QRコードを使用してください。アプリ内のブラウザで開いた場合は、「ブラウザで開く」を選択するか、<span class="ui">受け取る</span>にリンクを貼り付けてください（<a href="#m-share" data-jump="m-share">10章</a>）。</td></tr>
               <tr><td>ホーム画面のアイコンから開くと、データが空になっている</td><td>iPhone・iPad・Macでは、ホーム画面（Dock）のアプリとSafariとで、データが別々に保存される</td><td>Safari側のデータをリンクまたはバックアップで移してください（<a href="#m-home-move" data-jump="m-home-move">11.2</a>）。</td></tr>
               <tr><td><span class="ui">ホーム画面に追加</span>が表示されない</td><td>claude.ai上の版・ローカル版で開いている、またはホーム画面から開いている</td><td>公開版（https://vvkumav.github.io/bihin-daicho/）をブラウザで開いてください。ホーム画面から開いている場合は、すでに追加済みです。</td></tr>
@@ -2615,6 +2617,59 @@ function fmtNum(v, f) {
   return (v === 0 ? 0 : v).toLocaleString('ja-JP', { minimumFractionDigits: d, maximumFractionDigits: max });
 }
 const withUnit = (v, f) => { const s = fmtNum(v, f); return s ? s + (f.unit || '') : ''; };
+// 分数：数量などを「1/2」「1と1/2」「2分の1」のように分数で入力したときは、その書き方を備品の frac に残し、
+// 一覧・修正画面・出力でも同じ書き方で見せる。値は小数のまま持ち、計算・並べ替えに使う。
+// 値がほかの操作で変わって書き方と合わなくなったときは、小数で見せる
+const FRAC_RES = [
+  [/^(\d+)\s*\/\s*(\d+)$/, (m) => ({ a: 0, n: +m[1], d: +m[2], s: 'p' })],                       // 1/2
+  [/^(\d+)\s*(?:と|\s)\s*(\d+)\s*\/\s*(\d+)$/, (m) => ({ a: +m[1], n: +m[2], d: +m[3], s: 'm' })],   // 1と1/2、1 1/2
+  [/^(\d+)\s*分の\s*(\d+)$/, (m) => ({ a: 0, n: +m[2], d: +m[1], s: 'j' })],                      // 2分の1
+  [/^(\d+)\s*と\s*(\d+)\s*分の\s*(\d+)$/, (m) => ({ a: +m[1], n: +m[3], d: +m[2], s: 'jm' })],    // 1と2分の1
+];
+const fracFmt = (p) => (p.s === 'p' ? `${p.n}/${p.d}` : p.s === 'm' ? `${p.a}と${p.n}/${p.d}` : p.s === 'j' ? `${p.d}分の${p.n}` : `${p.a}と${p.d}分の${p.n}`);
+function fracParse(t) {
+  t = String(t ?? '').trim();
+  if (!t || t.length > 30) return null;
+  for (const [re, mk] of FRAC_RES) {
+    const m = re.exec(t);
+    if (!m) continue;
+    const p = mk(m);
+    if (!(p.d >= 2 && p.d <= 9999 && p.n >= 1 && p.n <= 999999 && p.a <= 999999)) return null;
+    return { ...p, v: fix(p.a + p.n / p.d), text: fracFmt(p) };
+  }
+  return null;
+}
+const fracMatch = (p, v) => !!p && typeof v === 'number' && Math.abs(p.v - v) <= 1e-9 * Math.max(1, Math.abs(v));
+// 記録（備品や変更前後の内容）の値に合う分数の書き方。なければ null
+function fracOfRec(rec, f) {
+  const t = rec && rec.frac ? rec.frac[f.id] : null;
+  if (!t) return null;
+  const p = fracParse(t);
+  return fracMatch(p, rec.values ? rec.values[f.id] : null) ? p : null;
+}
+const numShow = (rec, f, v) => { const p = fracOfRec(rec, f); return p ? p.text : fmtNum(v, f); };
+// 保存する frac：値に合う書き方だけを残す（合わないもの・壊れたものは捨てる）
+function fracPart(map, values) {
+  const out = {};
+  if (map && typeof map === 'object') for (const [k, t] of Object.entries(map).slice(0, MAX_FIELDS)) {
+    if (!ID_RE.test(k) || typeof t !== 'string') continue;
+    const p = fracParse(t);
+    if (fracMatch(p, values ? values[k] : null)) out[k] = p.text;
+  }
+  return Object.keys(out).length ? { frac: out } : {};
+}
+// 分数のまま 1 増やす・減らす（1/2 → 1と1/2 → 2と1/2）。「3/2」のように書いたときは、その書き方のまま
+function fracStep(p, delta) {
+  if (!p) return null;
+  const N = p.a * p.d + p.n + delta * p.d;
+  if (N <= 0) return { v: 0, frac: null };
+  if (N % p.d === 0) return { v: N / p.d, frac: null };
+  const improper = p.s === 'p' && p.n > p.d;
+  const jp = p.s === 'j' || p.s === 'jm';
+  const a = improper ? 0 : Math.floor(N / p.d), n = improper ? N : N % p.d;
+  const q = { a, n, d: p.d, s: a ? (jp ? 'jm' : 'm') : (jp ? 'j' : 'p') };
+  return { v: fix(a + n / p.d), frac: fracFmt(q) };
+}
 const unitLabel = (f) => (f.unit ? `${f.label}（${f.unit}）` : f.label);
 
 let toastTimer = 0;
@@ -2768,6 +2823,7 @@ function normItem(id, d) {
     fileId: typeof d.fileId === 'string' && d.fileId ? d.fileId : MAIN,
     values,
     ...hidePart(d.hide),
+    ...fracPart(d.frac, values),
     createdAt: Number(d.createdAt) || 0,
     updatedAt: Number(d.updatedAt) || 0,
   };
@@ -3079,6 +3135,14 @@ function cellOf(row, f) {
   return { num: row.vals[f.id] ?? null };
 }
 function rowsFor(items, C) { return items.map((it) => ({ it, ...computeRow(it.values, C) })); }
+// メイン画面（一覧の合計行・小計・スマートフォンの集計欄）の合計。数量は単位や分数がまちまちなので合計せず、件数を出す。
+// 出力（PDF・Excel）は「合計」の設定どおり
+function screenTotals(rows, C) {
+  const t = totalsOf(rows, C);
+  const q = qtyFieldOf(C);
+  if (q) t.delete(q.id);
+  return t;
+}
 function totalsOf(rows, C) {
   const out = new Map();
   for (const f of C.schema) {
@@ -3458,7 +3522,7 @@ function renderHeader(cur) {
 
 function renderTotals(rows, C) {
   if (!isLoaded()) { el.totals.hidden = true; return; }
-  const totals = totalsOf(rows, C);
+  const totals = screenTotals(rows, C);
   const pair = (label, value, unit, warn) => h('div', null,
     h('dt', { text: label }),
     h('dd', null, value, unit ? h('span', { class: 'unit', text: unit }) : null, warn ? h('span', { class: 'warn', text: warn }) : null));
@@ -3498,7 +3562,15 @@ function rowEl(row, no, C, titleF) {
     h('td', { class: 'c-no', text: String(no) }));
   const qtyF = state.canWrite ? qtyFieldOf(C) : null;
   for (const f of C.schema) {
-    if (qtyF && f.id === qtyF.id) { tr.append(qtyCell(row, f, name)); continue; }
+    if (qtyF && f.id === qtyF.id) {
+      const td = qtyCell(row, f, name);
+      tr.append(td);
+      // スマートフォンのカード：数量の欄が広いとき（「1と1/2」など）も、品名が読める幅（8文字ほど）が残るなら同じ段に、
+      // 残らないなら品名の下の段に置く（品名を「…」で切らない）
+      const w = td.querySelector('.qty-in').dataset.w;
+      if (w) { tr.style.setProperty('--qty-w', `calc(${w}em + 112px)`); tr.style.setProperty('--title-min', '8em'); }   // 欄の文字＋ボタン2つ＋枠＋すき間
+      continue;
+    }
     const c = cellOf(row, f);
     const isTitle = titleF && f.id === titleF.id;
     let td;
@@ -3508,7 +3580,7 @@ function rowEl(row, no, C, titleF) {
           h('span', { class: 'clamp', text: c.text }), icon('M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z', 14)));
     } else if (f.kind === 'text') td = h('td', { class: isTitle ? 'c-title' : 'c-text', 'data-f': f.id, 'data-label': isTitle ? null : f.label, title: c.text.length > (isTitle ? 24 : 8) ? c.text : null }, h('span', { class: 'clamp', text: c.text }));
     else if (c.err) td = h('td', { class: 'num', 'data-label': f.label }, h('span', { class: 'cell-err', title: c.err, text: '計算エラー' }));
-    else td = h('td', { class: 'num' + (f.kind === 'formula' ? ' c-calc' : ''), text: fmtNum(c.num, f), 'data-label': f.label, 'data-unit': f.unit || null });
+    else td = h('td', { class: 'num' + (f.kind === 'formula' ? ' c-calc' : ''), text: numShow(it, f, c.num), 'data-label': f.label, 'data-unit': f.unit || null });
     if (!isTitle && !c.err && (f.kind === 'text' ? !c.text : c.num == null)) td.classList.add('is-empty');
     tr.append(td);
   }
@@ -3612,13 +3684,11 @@ function renderTable(cur, rows, C) {
     const n = el.rows.querySelector(`.qty-in[data-id="${CSS.escape(keepQty.id)}"]`);
     if (n) { n.value = keepQty.value; n.focus({ preventScroll: true }); try { n.setSelectionRange(keepQty.s, keepQty.e); } catch (e) {} }
   }
-  const totals = totalsOf(shown, C);
-  const firstIdx = C.schema.findIndex((f) => totals.has(f.id));
-  el.sheet.classList.toggle('has-foot', firstIdx >= 0);
+  // 合計行：件数と、合計する項目の合計（合計する項目がなくても件数は出す）
+  const foot = sumRow(shown, C, selOn, titleF, '合計', null, true);
+  el.sheet.classList.toggle('has-foot', !!foot);
   el.tableWrap.classList.toggle('title-first', !!titleF && C.schema[0] === titleF);
   el.tableWrap.classList.toggle('dense', C.schema.length >= 8);   // PC では上部の合計の帯の代わりになる
-  // 品名が先頭なら、「合計」はNo.と品名の上だけに置く（横にスクロールしても品名と一緒に左に残る）
-  const foot = firstIdx < 0 ? null : sumRow(shown, C, selOn, titleF, `合計（${shown.length}件）`);
   if (foot) el.tfoot.replaceChildren(foot); else el.tfoot.replaceChildren();
   // 登録した備品の行を見える位置まで送り、少しのあいだ色を付ける
   if (reveal) {
@@ -3651,7 +3721,7 @@ function withGroupHeads(shown, C, cols, o) {
     if (reveal && part.some((r) => r.it.id === reveal.id)) fold.delete(c.key);   // 登録した備品が見えるように開く
     const closed = o.canFold && fold.has(c.key);
     groups++; if (closed) closedN++;
-    const totals = totalsOf(part, C);
+    const totals = screenTotals(part, C);
     const sums = C.schema.filter((f) => totals.has(f.id)).map((f) => `${f.label} ${fmtNum(totals.get(f.id).sum, f) || '0'}${f.unit || ''}`).join('・');
     const title = [h('span', { class: 'grp-name', text: c.label }), h('span', { class: 'grp-count', text: `${part.length}件` })];
     const lead = o.canFold
@@ -3663,7 +3733,7 @@ function withGroupHeads(shown, C, cols, o) {
           h('span', { class: 'grp-kinds', text: kindsInside(part, C) }),
           sums ? h('span', { class: 'grp-meta', text: sums }) : null)))) });
     if (!closed) out.push(...part);
-    const sum = sumRow(part, C, o.selOn, o.titleF, `小計（${part.length}件）`, 'grp-sum' + (closed ? ' is-closed' : ''));
+    const sum = sumRow(part, C, o.selOn, o.titleF, '小計', 'grp-sum' + (closed ? ' is-closed' : ''));
     if (sum) { sum.dataset.cat = c.key; out.push({ grp: sum }); }
     i = j;
   }
@@ -3671,13 +3741,16 @@ function withGroupHeads(shown, C, cols, o) {
   return out;
 }
 // 合計の行（表の合計・種類ごとの小計）。「合計」は品名が先頭ならNo.と品名の上、合計する項目の列にそろえて値
-function sumRow(rows, C, selOn, titleF, label, cls) {
-  const totals = totalsOf(rows, C);
+// 品名が先頭なら、「合計」はNo.と品名の上だけに置く（横にスクロールしても品名と一緒に左に残る）。
+// always：合計する項目がなくても、件数だけの行を出す
+function sumRow(rows, C, selOn, titleF, word, cls, always = false) {
+  const totals = screenTotals(rows, C);
   const firstIdx = C.schema.findIndex((f) => totals.has(f.id));
-  if (firstIdx < 0) return null;
+  const labelTd = (span) => h('td', { class: 'ft-label', colspan: String(span) }, word, h('span', { class: 'ft-count', text: `${rows.length}件` }));
+  if (firstIdx < 0) return always ? h('tr', { class: cls || null }, labelTd((selOn ? 1 : 0) + 2 + C.schema.length)) : null;
   const titleFirst = !!titleF && C.schema[0] === titleF;
   const labelSpan = (titleFirst ? 2 : firstIdx + 1) + (selOn ? 1 : 0);
-  const tr = h('tr', { class: cls || null }, h('td', { class: 'ft-label', colspan: String(labelSpan), text: label }),
+  const tr = h('tr', { class: cls || null }, labelTd(labelSpan),
     titleFirst && firstIdx > 1 ? h('td', { class: 'ft-blank', colspan: String(firstIdx - 1) }) : null);
   C.schema.slice(firstIdx).forEach((f) => {
     const t = totals.get(f.id);
@@ -4035,6 +4108,9 @@ function parseNumInput(raw, f) {
   let s = String(raw ?? '').replace(/[０-９．－＋，（）＊／]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
     .replace(/[−–]/g, '-').replace(/[×xX]/g, '*').replace(/÷/g, '/');
   if (f.unit) s = s.split(f.unit).join('');
+  // 分数（1/2、1と1/2、1 1/2、2分の1）：書き方を残す。「1 1/2」を空白を詰めて 11/2 と読まないよう、先に調べる
+  const fr = fracParse(s.replace(/[個点枚台本冊脚式]+\s*$/, ''));
+  if (fr) return { n: fr.v, expr: true, frac: fr.text };
   s = s.replace(/[,、¥￥円個点枚台本冊脚式\s]/g, '').replace(/^=/, '');
   if (s === '') return { empty: true };
   const ok = (n, expr) => (Number.isFinite(n) && Math.abs(n) < 1e15 ? { n: fix(n), expr } : { bad: true });
@@ -4103,7 +4179,7 @@ function fitText() {
 }
 
 function readItemForm(C) {
-  const values = {}, errors = [];
+  const values = {}, errors = [], frac = {};
   for (const f of C.schema) {
     if (f.kind === 'formula') continue;
     const inp = itemInput(f);
@@ -4116,10 +4192,10 @@ function readItemForm(C) {
       const r = parseNumInput(inp.value, f);
       if (r.bad) errors.push({ f, msg: numInputError(f, r) });
       else if (r.empty) { if (f.required) errors.push({ f, msg: `${f.label}を入力してください` }); }
-      else values[f.id] = r.n;
+      else { values[f.id] = r.n; if (r.frac) frac[f.id] = r.frac; }
     }
   }
-  return { values, errors };
+  return { values, errors, frac };
 }
 
 // 備考の入力欄の下：出力（PDF・Excelなど）に内容を表示するか。オフでも備考の列はそのまま出し、この備品の欄だけ空欄にする
@@ -4197,7 +4273,7 @@ function openItemDialog(id) {
     if (f.kind === 'number') {
       return h('div', { class: 'field' }, label,
         h('div', { class: 'input-unit' },
-          h('input', { type: 'text', id: 'if-' + f.id, class: 'num-input', inputmode: f.id === 'qty' ? null : 'decimal', value: raw == null || raw === '' ? '' : String(raw), 'aria-describedby': 'if-eval-' + f.id }),
+          h('input', { type: 'text', id: 'if-' + f.id, class: 'num-input', inputmode: f.id === 'qty' ? null : 'decimal', value: raw == null || raw === '' ? '' : fracOfRec(it, f) ? fracOfRec(it, f).text : String(raw), 'aria-describedby': 'if-eval-' + f.id }),
           h('span', { text: f.unit || '', 'aria-hidden': f.unit ? null : 'true' })),
         h('p', { class: 'num-eval', id: 'if-eval-' + f.id, 'aria-live': 'polite' }));
     }
@@ -4262,7 +4338,7 @@ el.itemForm.addEventListener('submit', async (e) => {
   // 修正の画面では「続けて登録」は隠れている。Enter で隠れたボタンが押されたことになっても、保存して閉じる
   const keepOpen = e.submitter && e.submitter.id === 'item-save-next' && !el.itemSaveNext.hidden;
   const C = calc();
-  const { values, errors } = readItemForm(C);
+  const { values, errors, frac } = readItemForm(C);
   el.itemFields.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
   if (errors.length) {
     errors.forEach((er) => itemInput(er.f).setAttribute('aria-invalid', 'true'));
@@ -4275,7 +4351,7 @@ el.itemForm.addEventListener('submit', async (e) => {
   const target = list.find((f) => f.id === el.itemFile.value) || cur;
   const now = Date.now();
   const orig = itemCtx.id ? state.items.find((x) => x.id === itemCtx.id) : null;
-  const data = { fileId: target.id, values, ...hidePart(formHide()), createdAt: orig ? orig.createdAt : now, updatedAt: now };
+  const data = { fileId: target.id, values, ...hidePart(formHide()), ...fracPart(frac, values), createdAt: orig ? orig.createdAt : now, updatedAt: now };
   el.itemSave.disabled = el.itemSaveNext.disabled = true;
   try {
     if (orig) {
@@ -4339,10 +4415,12 @@ el.rows.addEventListener('click', (e) => {
     const f = qtyFieldOf(calc());
     if (!f) return;
     const cur = Number(it.values[f.id]) || 0;
-    const next = b.dataset.act === 'qty-inc' ? fix(cur + 1) : Math.max(0, fix(cur - 1));
+    // 分数で入力した数は、分数のまま増やす・減らす
+    const st = fracStep(fracOfRec(it, f), b.dataset.act === 'qty-inc' ? 1 : -1);
+    const next = st ? st.v : b.dataset.act === 'qty-inc' ? fix(cur + 1) : Math.max(0, fix(cur - 1));
     // 0 になって − が押せなくなったら、フォーカスは ＋ へ
     pendingFocus = sel(b.dataset.act === 'qty-dec' && next <= 0 ? 'qty-inc' : b.dataset.act);
-    setQty(id, next);
+    setQty(id, next, st ? st.frac : null);
   }
 });
 
@@ -4835,25 +4913,29 @@ function pdfColumns(C, G, rows = [], g = null) {
         for (const r of rows) { const t = cellOf(r, f).text; if (t) m = Math.max(m, g.width(t.replace(/\s+/g, ' '))); }
       } else {
         g.font(9, 700);
-        for (const r of rows) { const cv = cellOf(r, f); if (!cv.err && cv.num != null) m = Math.max(m, g.width(fmtNum(cv.num, f))); }
+        for (const r of rows) { const cv = cellOf(r, f); if (!cv.err && cv.num != null) m = Math.max(m, g.width(numShow(r.it, f, cv.num))); }
         const t = totals.get(f.id);
         if (t) m = Math.max(m, g.width(fmtNum(t.sum, f) || '0'));
       }
-      return m + pad;
+      // 見出し（項目名）が2行で読める幅も確保する。中身が空や短い列でも、細くなりすぎないように
+      g.font(8, 700);
+      const lw = g.width(unitLabel(f));
+      const head = Math.min(lw + 1.6, Math.max(lw / 2 + 2.6, 9));
+      return Math.max(m + pad, head);
     });
     // 3行ほどで収まらない文字の項目があるときだけ、中身に合わせて幅を配り直す（ふだんは従来どおりの幅）。
     // 数値の列は中身の幅を確保し、文字の列は長いものから同じ幅まで縮める。短い文字（保管場所など）は1行のまま
-    if (fields.some((f, i) => f.kind === 'text' && want[i] - pad > 2.7 * (ws[i] - pad))) {
-      const minW = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], f.id === 'name' ? 28 : 22) : want[i]));
+    // 項目が多く、どの列も最小の幅にしても用紙に収まらないときは、従来どおりの幅のまま（長い文字は行を増やして全部印字する）
+    const minW = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], f.id === 'name' ? 28 : 22) : want[i]));
+    const fits = minW.reduce((a, b) => a + b, 0) <= avail;
+    if (fits && fields.some((f, i) => f.kind === 'text' && want[i] - pad > 2.7 * (ws[i] - pad))) {
       const fixed = fields.reduce((s, f, i) => s + (f.kind === 'text' ? 0 : want[i]), 0);
       const textW = (L) => fields.reduce((s, f, i) => s + (f.kind === 'text' ? Math.min(want[i], Math.max(minW[i], L)) : 0), 0);
       let lo = 0, hi = avail;
       for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (fixed + textW(mid) > avail) hi = mid; else lo = mid; }
-      let out = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], Math.max(minW[i], lo)) : want[i]));
+      const out = fields.map((f, i) => (f.kind === 'text' ? Math.min(want[i], Math.max(minW[i], lo)) : want[i]));
       const total = out.reduce((a, b) => a + b, 0);
-      if (total > avail) out = out.map((w) => (w * avail) / total);   // 項目がとても多く、最小の幅でも収まらないとき
-      else out = out.map((w, i) => w + ((avail - total) * weight(fields[i])) / sum);
-      ws = out;
+      ws = out.map((w, i) => w + ((avail - total) * weight(fields[i])) / sum);
     }
   }
   const cols = [{ label: 'No.', w: noW }].concat(fields.map((f, i) => ({ f, label: unitLabel(f), w: ws[i] })));
@@ -4894,7 +4976,7 @@ function layoutPdf(rows, cols, g, G) {
         h = Math.max(h, lines.length * (big ? ROW.lhName : ROW.lhText) + ROW.padY * 2);
         return { lines, big };
       }
-      return cv.err ? { err: true } : { num: fmtNum(cv.num, c.f) };
+      return cv.err ? { err: true } : { num: numShow(r.it, c.f, cv.num) };
     });
     return { cells, h };
   });
@@ -5202,6 +5284,12 @@ async function buildXlsx(file, rows, C, opts = {}) {
       const extra = f.kind === 'number' && m ? m[1].length - d : 0;
       cell.z = extra > 0 ? '#,##0.' + '0'.repeat(d + extra) : fixed;
     }
+    // 分数で入力した数は、Excelの分数の表示形式にする（値は数値のまま）
+    if (f.kind === 'number') rows.forEach((row, i) => {
+      const p = fracOfRec(row.it, f);
+      const cell = p && ws[X.utils.encode_cell({ r: headRow + 1 + i, c: j + 1 })];
+      if (cell && cell.t === 'n') cell.z = p.s === 'p' ? `?/${p.d}` : `# ?/${p.d}`;
+    });
   });
   const wide = (s) => { let n = 0; for (const ch of String(s)) n += ch.charCodeAt(0) > 0xff ? 2 : 1; return n; };   // 全角は2文字分
   const wchOf = (f) => {
@@ -5455,6 +5543,7 @@ function sharePayload() {
   const cols = [];
   for (let k = 0; k < width; k++) cols.push(rows.map((r) => r[k]));
   const hide = inputs.map((f, k) => [k + 1, ...items.flatMap((it, i) => (noteHidden(it, f) ? [i] : []))]).filter((x) => x.length > 1);
+  const fr = items.flatMap((it, i) => (it.frac ? inputs.flatMap((f, k) => { const p = fracOfRec(it, f); return p ? [[k + 1, i, p.text]] : []; }) : []));
   return {
     data: {
       app: SHARE_APP, v: 3,
@@ -5462,6 +5551,7 @@ function sharePayload() {
       f: files.map((f) => [f.id, f.name, f.title === FILE_DEFAULTS.title ? null : f.title, f.org || null, f.stamps ? 1 : 0, f.orient, f.color || null, f.createdAt || 0]),
       c: cols,
       ...(hide.length ? { h: hide } : {}),
+      ...(fr.length ? { fr } : {}),
     },
     fileCount: files.length, itemCount: items.length,
   };
@@ -5498,12 +5588,17 @@ function readShare(o) {
     const id = Array.isArray(x) ? inputIds[x[0] - 1] : null;
     if (id) for (const i of x.slice(1, 20001)) if (Number.isInteger(i)) hideOf.set(i, [...(hideOf.get(i) || []), id]);
   }
+  const fracOfI = new Map();
+  for (const x of o.v === 3 && Array.isArray(o.fr) ? o.fr.slice(0, 100000) : []) {
+    const id = Array.isArray(x) ? inputIds[x[0] - 1] : null;
+    if (id && Number.isInteger(x[1]) && typeof x[2] === 'string') fracOfI.set(x[1], { ...(fracOfI.get(x[1]) || {}), [id]: x[2] });
+  }
   for (const [i, r] of itemRows.slice(0, 20000).entries()) {
     if (!Array.isArray(r) || !Number.isInteger(r[0]) || !files[r[0]]) continue;
     let values;
     if (v2) { values = {}; inputIds.forEach((id, k) => { if (r[k + 1] != null) values[id] = r[k + 1]; }); }
     else values = r[2];
-    items.push(normItem('', { fileId: files[r[0]].id, values, hide: hideOf.get(i), createdAt: v2 ? 0 : r[1] }));
+    items.push(normItem('', { fileId: files[r[0]].id, values, hide: hideOf.get(i), frac: fracOfI.get(i), createdAt: v2 ? 0 : r[1] }));
   }
   const ok = files.filter(Boolean);
   if (!ok.length) throw new ShareError('受け取れるファイルがありません');
@@ -6598,7 +6693,7 @@ async function applyShare(p, mode, onStep) {
   const schema = mode === 'replace' ? p.schema : mergeSchema(p.schema, state.schema);
   const fileData = (f) => ({ name: f.name, title: f.title, org: f.org, stamps: f.stamps, orient: f.orient, color: f.color, createdAt: f.createdAt || now, updatedAt: now });
   // 登録日時のない備品（版2）は、並び順を保ったまま現在時刻の直前に並べる
-  const incoming = p.items.map((it, k) => ({ id: newId(), data: { fileId: it.fileId, values: it.values, ...hidePart(it.hide), createdAt: it.createdAt || now - p.items.length + k, updatedAt: now } }));
+  const incoming = p.items.map((it, k) => ({ id: newId(), data: { fileId: it.fileId, values: it.values, ...hidePart(it.hide), ...fracPart(it.frac, it.values), createdAt: it.createdAt || now - p.items.length + k, updatedAt: now } }));
   const doomedItems = state.items.filter((it) => mode === 'replace' || recv.has(fileIdOf(it, ids)));
   const doomedFiles = mode === 'replace' ? state.files.filter((f) => !recv.has(f.id)) : [];
   // 先に新しい内容を書き、そのあとで古い備品を消す（共有版で途中で止まっても内容が失われないように）
@@ -6835,26 +6930,47 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sha
 // 一覧の数量を、修正画面を開かずに −／＋ や直接入力で調整する
 function qtyFieldOf(C) { const f = C.byId.get('qty'); return f && f.kind === 'number' ? f : null; }
 const qtyPending = new Map();   // 共有版：続けて押したときは、少し待って最後の値だけを保存する
+// 一覧の数量の欄に出す文字：分数で入力したものはその書き方、ほかは入力した数のまま
+function qtyText(it, f) {
+  const v = it.values[f.id];
+  if (v == null || v === '') return '';
+  const p = fracOfRec(it, f);
+  return p ? p.text : String(v);
+}
+// 「1と1/2」のように長い書き方のときは、欄を広げて全部見せる
+function fitQtyIn(inp) {
+  let w = 0;
+  for (const ch of inp.value) w += ch.charCodeAt(0) > 0xff ? 1 : 0.62;
+  const long = inp.value.length > 3;
+  inp.style.minWidth = long ? `calc(${w.toFixed(2)}em + 12px)` : '';
+  if (long) inp.dataset.w = w.toFixed(2); else delete inp.dataset.w;
+}
 function qtyCell(row, f, name) {
   const id = row.it.id;
   const v = cellOf(row, f).num;
   const who = name || '備品';
+  const inp = h('input', { type: 'text', class: 'qty-in', 'data-id': id, enterkeyhint: 'done', value: qtyText(row.it, f), placeholder: '0', autocomplete: 'off', 'aria-label': `${who}の${f.label}` });
+  fitQtyIn(inp);
   return h('td', { class: 'num c-qty', 'data-label': unitLabel(f) },
     h('div', { class: 'qty', role: 'group', 'aria-label': `${who}の${f.label}` },
       h('button', { type: 'button', class: 'qty-btn', 'data-act': 'qty-dec', 'data-id': id, disabled: !(v > 0), 'aria-label': `${who}の${f.label}を1減らす` }, icon('M6 12h12', 18)),
-      h('input', { type: 'text', class: 'qty-in', 'data-id': id, enterkeyhint: 'done', value: v == null ? '' : String(v), placeholder: '0', autocomplete: 'off', 'aria-label': `${who}の${f.label}` }),
+      inp,
       h('button', { type: 'button', class: 'qty-btn', 'data-act': 'qty-inc', 'data-id': id, 'aria-label': `${who}の${f.label}を1増やす` }, icon('M12 6v12M6 12h12', 18))));
 }
-function setQty(id, next) {
+function setQty(id, next, frac = null) {
   const f = qtyFieldOf(calc());
   const it = state.items.find((x) => x.id === id);
   if (!f || !it || !state.canWrite) return;
   const before = itemRec(it);
   const values = { ...it.values };
   if (next == null) delete values[f.id]; else values[f.id] = next;
+  const fr = { ...(it.frac || {}) };
+  if (frac) fr[f.id] = frac; else delete fr[f.id];
+  const fp = fracPart(fr, values);
   it.values = values;            // 画面には先に反映する
+  if (fp.frac) it.frac = fp.frac; else delete it.frac;
   it.updatedAt = Date.now();
-  const data = { fileId: it.fileId, values, ...hidePart(it.hide), createdAt: it.createdAt, updatedAt: it.updatedAt };
+  const data = { fileId: it.fileId, values, ...hidePart(it.hide), ...fp, createdAt: it.createdAt, updatedAt: it.updatedAt };
   noteQty(it, before, recOf('item', id, data), f);
   if (!db) { hist.mute++; try { api.updateItem(id, data); } finally { hist.mute--; } render(); return; }
   render();
@@ -6879,20 +6995,26 @@ async function flushQty(id) {
 function flushAllQty() { for (const id of [...qtyPending.keys()]) flushQty(id); }
 // 保存待ちの数量は、共有データが届いても画面上は押した値のままにする
 function applyPendingQty() {
-  for (const [id, p] of qtyPending) { const it = state.items.find((x) => x.id === id); if (it) it.values = p.data.values; }
+  for (const [id, p] of qtyPending) {
+    const it = state.items.find((x) => x.id === id);
+    if (!it) continue;
+    it.values = p.data.values;
+    if (p.data.frac) it.frac = p.data.frac; else delete it.frac;
+  }
 }
 function commitQtyInput(inp) {
   const f = qtyFieldOf(calc());
   const it = state.items.find((x) => x.id === inp.dataset.id);
   if (!f || !it) return;
   const cur = it.values[f.id] ?? null;
-  const show = (v) => (v == null ? '' : String(v));
+  const curText = qtyText(it, f);
   const r = parseNumInput(inp.value, f);
-  if (r.bad || (!r.empty && r.n < 0)) { toast(r.bad ? numInputError(f, r) : `${f.label}は0以上で入力してください`, 'error'); inp.value = show(cur); return; }
+  if (r.bad || (!r.empty && r.n < 0)) { toast(r.bad ? numInputError(f, r) : `${f.label}は0以上で入力してください`, 'error'); inp.value = curText; fitQtyIn(inp); return; }
   const next = r.empty ? null : r.n;
-  inp.value = show(next);
-  if (cur === next) return;
-  setQty(it.id, next);
+  inp.value = next == null ? '' : r.frac || String(next);
+  fitQtyIn(inp);
+  if (cur === next && inp.value === curText) return;
+  setQty(it.id, next, r.frac || null);
 }
 el.rows.addEventListener('change', (e) => { const inp = e.target.closest('.qty-in'); if (inp) commitQtyInput(inp); });
 el.rows.addEventListener('keydown', (e) => {
@@ -6902,7 +7024,7 @@ el.rows.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') {
     const f = qtyFieldOf(calc());
     const it = state.items.find((x) => x.id === inp.dataset.id);
-    if (f && it) inp.value = it.values[f.id] == null ? '' : String(it.values[f.id]);
+    if (f && it) { inp.value = qtyText(it, f); fitQtyIn(inp); }
     inp.blur();
   }
 });
@@ -6929,7 +7051,7 @@ function stableJson(v) {
     ? Object.keys(x).sort().reduce((o, key) => { o[key] = x[key]; return o; }, {})
     : x));
 }
-function itemRec(it) { return it ? cloneData({ fileId: it.fileId, values: it.values, ...hidePart(it.hide), createdAt: it.createdAt, updatedAt: it.updatedAt }) : null; }
+function itemRec(it) { return it ? cloneData({ fileId: it.fileId, values: it.values, ...hidePart(it.hide), ...fracPart(it.frac, it.values), createdAt: it.createdAt, updatedAt: it.updatedAt }) : null; }
 function fileRec(f) { return f ? cloneData({ name: f.name, title: f.title, org: f.org, stamps: f.stamps, orient: f.orient, color: f.color, createdAt: f.createdAt, updatedAt: f.updatedAt }) : null; }
 // 書き込む内容を、記録する形にそろえる（null は「ない」）
 function recOf(k, id, data) {
@@ -7030,7 +7152,8 @@ function editLabel(orig, data, C) {
   for (const f of C.schema) {
     if (f.kind === 'formula') continue;
     const x = orig.values[f.id] ?? '', y = data.values[f.id] ?? '';
-    if (x !== y) parts.push(`${f.label} ${shortValue(x, f)} → ${shortValue(y, f)}`);
+    const fx = fracOfRec(orig, f), fy = fracOfRec(data, f);
+    if (x !== y || (fx ? fx.text : '') !== (fy ? fy.text : '')) parts.push(`${f.label} ${fx ? fx.text : shortValue(x, f)} → ${fy ? fy.text : shortValue(y, f)}`);
     if (noteHidden(orig, f) !== noteHidden(data, f)) parts.push(`${f.label}を出力に${noteHidden(data, f) ? '表示しない' : '表示する'}`);
   }
   const shown = parts.slice(0, 3).join('、') + (parts.length > 3 ? ` ほか${parts.length - 3}件` : '');
@@ -7047,7 +7170,7 @@ function schemaLabel(before, after) {
   return `項目と計算式の変更（${d || '並び順'}）`;
 }
 function qtyLabel(name, b, a, f) {
-  const show = (r) => { const v = r && r.values ? r.values[f.id] : null; return v == null ? '空欄' : fmtNum(v, f); };
+  const show = (r) => { const v = r && r.values ? r.values[f.id] : null; return v == null ? '空欄' : numShow(r, f, v); };
   return `${f.label}の変更：${name}（${show(b)} → ${show(a)}）`;
 }
 // 数量の −／＋／直接入力。同じ備品を続けて変えたときは、直前の記録にまとめる
@@ -7814,7 +7937,7 @@ bulk.dup.addEventListener('click', async () => {
   const items = selectedItems();
   if (!items.length || bulk.busy) return;
   const now = Date.now(), ids = realIds();
-  const list = items.map((it, i) => ({ k: 'item', id: newId(), to: { fileId: fileIdOf(it, ids), values: cloneData(it.values), ...hidePart(it.hide), createdAt: now + i, updatedAt: now } }));
+  const list = items.map((it, i) => ({ k: 'item', id: newId(), to: { fileId: fileIdOf(it, ids), values: cloneData(it.values), ...hidePart(it.hide), ...fracPart(it.frac, it.values), createdAt: now + i, updatedAt: now } }));
   try {
     const g = await runBulk(`まとめて複製：${items.length}件（${nameList(items)}）`, list);
     reveal = { id: list[0].id, until: Date.now() + 5000 };
@@ -7891,20 +8014,24 @@ bulk.form.addEventListener('submit', async (e) => {
   } else {
     const f = bulkFieldDef();
     if (!f) return;
-    let v;
+    let v, vFrac = null;
     if (f.kind === 'text') v = bulk.value.value.trim().slice(0, 200);
     else {
       const r = parseNumInput(bulk.value.value, f);
       if (r.bad) { bulk.error.textContent = numInputError(f, r); bulk.value.focus(); return; }
       v = r.empty ? '' : r.n;
+      vFrac = r.frac || null;
     }
     if (v === '' && f.required) { bulk.error.textContent = `${f.label}を入力してください`; bulk.value.focus(); return; }
     list = items.map((it) => {
       const values = { ...it.values };
       if (v === '') delete values[f.id]; else values[f.id] = v;
-      return { k: 'item', id: it.id, to: { ...itemRec(it), values, updatedAt: now } };
+      const fr = { ...(it.frac || {}) };
+      if (vFrac) fr[f.id] = vFrac; else delete fr[f.id];
+      const { frac: _old, ...rec } = itemRec(it);
+      return { k: 'item', id: it.id, to: { ...rec, values, ...fracPart(fr, values), updatedAt: now } };
     });
-    label = `まとめて変更：${items.length}件の${f.label}を「${v === '' ? '空欄' : shortValue(v, f)}」に（${nameList(items)}）`;
+    label = `まとめて変更：${items.length}件の${f.label}を「${v === '' ? '空欄' : vFrac || shortValue(v, f)}」に（${nameList(items)}）`;
     done = `${items.length}件の${f.label}を変更しました`;
   }
   bulk.go.disabled = true;
